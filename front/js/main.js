@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { DB, ingest, loadData } from './data.js';
+import { DB, loadData } from './data.js';
 import {
   S,
   YR,
@@ -25,6 +25,7 @@ import {
   heat,
   hh,
   highlightCalendarKey,
+  highlightCalDay,
   highlightCityHover,
   highlightHeatCell,
   highlightHeatmapMatch,
@@ -41,6 +42,7 @@ import {
 } from './charts.js';
 import { DUR, cancelTween, fadeIn, lerp, reduced, tween } from './motion.js';
 import { createTour } from './tour.js';
+import { initZoom } from './zoom.js';
 
 const ALL_PARTS = {
   brush: true,
@@ -598,6 +600,12 @@ $('#calyr').onchange = (e) => {
   draw({ cal: true });
 };
 
+$('#cal').addEventListener('pointerover', (e) => {
+  const d = e.target.closest('.cal-day');
+  if (d) highlightCalDay(d);
+});
+$('#cal').addEventListener('pointerleave', () => highlightCalDay(null));
+
 $('#cal').onclick = (e) => {
   const t = e.target.closest('[data-cal-month]');
   if (!t || t.classList.contains('nodata')) return;
@@ -827,29 +835,9 @@ const tour = createTour({
     draw(FULL_BRUSH);
   },
 });
+initZoom();
 $('#openGuide')?.addEventListener('click', () => tour.start());
 $('#landGuide')?.addEventListener('click', () => tour.start());
-
-// Offline CSV loader
-$('#file').onchange = async (e) => {
-  try {
-    const texts = {};
-    for (const f of e.target.files) {
-      for (const k of Object.keys(CONFIG.FILES)) {
-        if (f.name.toLowerCase() === CONFIG.FILES[k].toLowerCase()) texts[k] = await f.text();
-      }
-    }
-    if (['daily', 'hourDow', 'corr'].some((k) => !texts[k])) {
-      throw new Error('Select daily.csv, hour_dow_pm25.csv, correlations.csv (and optionally hour_month_pm25.csv)');
-    }
-    ingest(texts);
-    setup();
-    setBanner();
-    draw(ALL_PARTS);
-  } catch (err) {
-    setBanner(`Could not read files: ${err.message}`, true);
-  }
-};
 
 $('#leg').style.background = `linear-gradient(90deg,${[10, 15, 25, 35, 55, 80]
   .map((v, i) => `${col(v)} ${i * 20}%`)
@@ -864,7 +852,7 @@ loadData()
   .catch((err) => {
     document.body.classList.remove('loading');
     setBanner(
-      `No data loaded (${err.message}). Run "python3 -m http.server 8000" from the repo root and open http://127.0.0.1:8000/ — or use "Load CSVs".`,
+      `No data loaded (${err.message}). Run "python3 -m http.server 8000" from the repo root and open http://127.0.0.1:8000/ — or open the project on GitHub.`,
       true
     );
   });

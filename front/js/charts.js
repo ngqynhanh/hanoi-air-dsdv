@@ -846,7 +846,7 @@ function buildCalendar(svg, yr) {
     `<line x1="0" y1="0" x2="0" y2="5" stroke="var(--ink)" stroke-opacity="0.35" stroke-width="1.3"/></pattern></defs>`;
 
   ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'].forEach((lbl, idx) => {
-    if (lbl) s += `<text x="${L - 6}" y="${T + idx * step + cell - 2}" text-anchor="end" style="font-size:9.5px">${lbl}</text>`;
+    if (lbl) s += `<text class="cal-dl" data-dow="${idx}" x="${L - 6}" y="${T + idx * step + cell - 2}" text-anchor="end" style="font-size:9.5px">${lbl}</text>`;
   });
 
   const monthCols = new Array(12).fill(null);
@@ -857,7 +857,7 @@ function buildCalendar(svg, yr) {
   }
   monthCols.forEach((wk, mo) => {
     if (wk === null) return;
-    s += `<text x="${L + wk * step}" y="14" data-cal-month="${mo}" style="cursor:pointer;font-size:10px;font-weight:600;fill:var(--ink-2)">${MNAME[mo]}</text>`;
+    s += `<text class="cal-ml" data-mo="${mo}" x="${L + wk * step}" y="14" data-cal-month="${mo}" style="cursor:pointer;font-size:10px;font-weight:600;fill:var(--ink-2)">${MNAME[mo]}</text>`;
   });
 
   const list = [];
@@ -878,6 +878,7 @@ function buildCalendar(svg, yr) {
     s += `<rect class="cal-hatch" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="1.5" fill="url(#cal-hatch)" pointer-events="none" style="display:none"/>`;
   }
 
+  s += `<rect id="cal-ring" x="-2" y="-2" width="${cell + 4}" height="${cell + 4}" rx="3" fill="none" stroke="var(--ink)" stroke-width="2" pointer-events="none" opacity="0"/>`;
   svg.setAttribute('viewBox', `0 0 ${L + totalWeeks * step + 8} ${T + 7 * step + 6}`);
   svg.innerHTML = s;
   const rects = svg.querySelectorAll('.cal-day');
@@ -1041,11 +1042,11 @@ export function corr() {
     el.classList.toggle('active-bar', S.wx === v[1]);
     const bar = el.querySelector('.track i');
     bar.style.width = `${Math.abs(r) * 100}%`;
-    bar.style.background = r >= 0 ? 'rgb(194,59,59)' : 'rgb(43,108,176)';
+    bar.style.background = r >= 0 ? '#cd6b5d' : '#5b8cc4';
     el.querySelector('.num').textContent = `${r >= 0 ? '+' : ''}${r.toFixed(2)}`;
   });
   $('#rkCap').textContent = rk.length
-    ? `Top 10 with ${varLabel(S.cv)} in ${S.c} (${cmName()}, ${lvName()}). Click any row to focus it.`
+    ? `Top 10 for ${varLabel(S.cv)} in ${S.c} (${cmName()}, ${lvName()}).`
     : 'No correlation data for this city.';
 
   // Progressive disclosure for the full matrix
@@ -1089,6 +1090,13 @@ export function corr() {
 let scReady = false;
 const scNodes = new Map();
 const SVGNS = 'http://www.w3.org/2000/svg';
+const WX_SHORT = {
+  temperature_2m: 'Temperature',
+  relative_humidity_2m: 'Humidity',
+  wind_speed_10m: 'Wind',
+  boundary_layer_height: 'Mixing height',
+  precipitation: 'Rain',
+};
 
 export function scatter() {
   const svg = $('#sc');
@@ -1101,7 +1109,7 @@ export function scatter() {
   const pills = $('#wxpills');
   if (pills) {
     if (!pills.children.length) {
-      pills.innerHTML = CONFIG.WEATHER_DAILY.map(([k, lbl]) => `<button type="button" data-wx="${k}">${lbl}</button>`).join('');
+      pills.innerHTML = CONFIG.WEATHER_DAILY.map(([k, lbl]) => `<button type="button" data-wx="${k}">${WX_SHORT[k] || lbl}</button>`).join('');
     }
     [...pills.children].forEach((b) => b.classList.toggle('on', b.dataset.wx === S.wx));
   }
@@ -1109,7 +1117,7 @@ export function scatter() {
   if (sp) {
     if (!sp.children.length) {
       sp.innerHTML = Object.entries(SEASONS)
-        .map(([name, info]) => `<button type="button" class="season-pill" data-season="${name}"><i style="background:${info.color}"></i>${info.label}</button>`)
+        .map(([name, info]) => `<button type="button" class="season-pill" data-season="${name}" title="${info.label}. Click to filter the dashboard."><i style="background:${info.color}"></i>${name}</button>`)
         .join('');
     }
     [...sp.children].forEach((b) => {
@@ -1222,8 +1230,8 @@ export function scatter() {
   }
 
   const [pairR] = DB.CR.get(`${S.c}|daily_mean|${S.cm}|pm2_5|${wxKey}`) || [NaN];
-  const rText = Number.isFinite(pairR) ? ` · Full-period ${cmName()} = ${pairR.toFixed(2)}` : '';
-  $('#sccap').textContent = `${fi(activeCount)} matching days in ${S.c} (${rangeLabel()})${rText}. Click any season above to filter the dashboard.`;
+  const rText = Number.isFinite(pairR) ? ` · ${cmName()} = ${pairR.toFixed(2)}` : '';
+  $('#sccap').textContent = `${fi(activeCount)} days in ${S.c}${rText}.`;
 }
 
 /* ============================================================================
@@ -1893,4 +1901,26 @@ export function clearLinkedHighlights() {
     el.style.stroke = 'none';
     el.style.strokeWidth = '0';
   });
+}
+
+/* Hover marker for the daily calendar: a ring on the day, its weekday and month labels emphasised, the rest softened. */
+export function highlightCalDay(rect) {
+  const svg = $('#cal');
+  if (!svg) return;
+  const ring = svg.querySelector('#cal-ring');
+  svg.querySelectorAll('.cal-dl.hot, .cal-ml.hot').forEach((t) => t.classList.remove('hot'));
+  svg.querySelectorAll('.cal-day.hot').forEach((c) => c.classList.remove('hot'));
+  if (!rect || !ring) {
+    svg.classList.remove('hov');
+    if (ring) ring.setAttribute('opacity', '0');
+    return;
+  }
+  svg.classList.add('hov');
+  rect.classList.add('hot');
+  ring.style.transform = `translate(${rect.getAttribute('x')}px, ${rect.getAttribute('y')}px)`;
+  ring.setAttribute('opacity', '1');
+  const dl = svg.querySelector(`.cal-dl[data-dow="${rect.dataset.calDow}"]`);
+  const ml = svg.querySelector(`.cal-ml[data-mo="${rect.dataset.calMo}"]`);
+  if (dl) dl.classList.add('hot');
+  if (ml) ml.classList.add('hot');
 }

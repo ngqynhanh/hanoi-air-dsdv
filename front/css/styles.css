@@ -1855,3 +1855,300 @@ footer .link {
 #chips button:disabled {
   border-color: var(--chip-c, var(--ink));
 }
+
+/* =====================================================================
+   Header polish, quieter weather cards, calendar hover, enlarge box
+   ===================================================================== */
+.brand {
+  gap: 9px;
+  line-height: 1;
+}
+
+.brand svg {
+  flex: none;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.brand-name {
+  display: block;
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.nav-actions {
+  gap: 8px;
+}
+
+.icon-link {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--ink);
+  border: 1px solid var(--rule-2);
+  border-radius: 6px;
+  background: var(--surface);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.icon-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-link:hover {
+  border-color: var(--ink);
+  background: var(--surface-alt);
+}
+
+/* Weather: fewer boxes, one row of controls per card */
+details.more {
+  margin: 4px 0 10px;
+}
+
+details.more summary {
+  display: inline-block;
+  padding: 2px 0;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+details.more summary::-webkit-details-marker {
+  display: none;
+}
+
+details.more summary::before {
+  content: '+';
+  display: inline-block;
+  width: 14px;
+  color: var(--muted);
+}
+
+details.more[open] summary::before {
+  content: '\2212';
+}
+
+details.more summary:hover {
+  color: var(--ink);
+}
+
+details.more .inline-tools {
+  margin: 6px 0 4px;
+}
+
+#rk .bar {
+  border-bottom: 0;
+  padding: 6px 4px;
+}
+
+#rk .bar .track {
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--surface-alt) 70%, transparent);
+}
+
+#rk .bar .track i {
+  border-radius: 3px;
+}
+
+.wx-seg {
+  margin: 6px 0 8px;
+}
+
+.wx-seg button {
+  padding: 3px 9px;
+  font-size: 12.5px;
+}
+
+.season-pills {
+  gap: 2px 10px;
+  margin: 0 0 6px;
+}
+
+.season-pill {
+  gap: 6px;
+  padding: 2px 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--ink-2);
+}
+
+.season-pill.on {
+  background: none;
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+}
+
+.season-pill:hover:not(:disabled) {
+  border-color: transparent;
+  border-bottom-color: var(--rule-2);
+}
+
+.season-pill.on:hover:not(:disabled) {
+  border-bottom-color: var(--ink);
+}
+
+/* Daily calendar hover marker */
+#cal-ring {
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+#cal.hov .cal-day:not(.hot) {
+  filter: saturate(0.55);
+}
+
+#cal .cal-day {
+  transition:
+    fill var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out),
+    stroke var(--dur-fast) var(--ease-out),
+    filter var(--dur-fast) var(--ease-out);
+}
+
+#cal .cal-dl,
+#cal .cal-ml {
+  transition: fill var(--dur-fast) var(--ease-out);
+}
+
+#cal .cal-dl.hot,
+#cal .cal-ml.hot {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+/* Enlarge button and box */
+.card[data-zoomable] {
+  position: relative;
+}
+
+.card[data-zoomable] .card-top {
+  padding-right: 40px;
+}
+
+.zoom-btn svg,
+.zoom-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.zoom-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--muted);
+  background: none;
+  border-color: transparent;
+}
+
+.zoom-btn:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--surface-alt);
+  border-color: transparent;
+}
+
+.zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  padding: 3vh 3vw;
+}
+
+.zoom[hidden] {
+  display: none;
+}
+
+.zoom-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 26, 18, 0.34);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+.zoom.open .zoom-backdrop {
+  opacity: 1;
+}
+
+.zoom-box {
+  position: relative;
+  width: min(1200px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 26px 30px 24px;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px var(--rule-2),
+    0 30px 80px rgba(20, 16, 8, 0.35);
+  opacity: 0;
+  transform: translateY(12px) scale(0.975);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.zoom.open .zoom-box {
+  opacity: 1;
+  transform: none;
+}
+
+.zoom-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--ink-2);
+  background: var(--surface-alt);
+  border-color: transparent;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.zoom-body .card-top {
+  padding-right: 44px;
+}
+
+.zoom-body h3 {
+  font-size: 22px;
+}
+
+.zoom-body svg {
+  width: 100%;
+  height: auto;
+  max-height: calc(94vh - 200px);
+}
+
+.zoom-body #tr,
+.zoom-body #sc {
+  max-height: calc(94vh - 200px) !important;
+  width: 100% !important;
+}
+
+body.zooming {
+  overflow: hidden;
+}

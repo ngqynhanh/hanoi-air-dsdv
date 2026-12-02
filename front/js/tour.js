@@ -28,6 +28,7 @@ export function createTour(ctx) {
   const hover = (el, fx = 0.5, fy = 0.5) => {
     if (!el) return;
     const r = el.getBoundingClientRect();
+    el.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }));
     el.dispatchEvent(
       new PointerEvent('pointermove', { bubbles: true, clientX: r.left + r.width * fx, clientY: r.top + r.height * fy })
     );
