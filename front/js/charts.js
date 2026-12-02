@@ -25,7 +25,8 @@ export function seasonOfMonth(m0) {
   return 'Autumn';
 }
 
-const CMP_PAL = ['#0072b2', '#009e73', '#cc79a7', '#7f8790'];
+// Overlay lines avoid red/orange (pollution colours) and the primary blue.
+const CMP_PAL = ['#0d8f83', '#b7508a', '#8a6f3b'];
 
 const PM_STOPS = [
   [10, [79, 143, 122]],
@@ -265,6 +266,41 @@ export function brush() {
 let heatKey = null;
 let heatRefs = null;
 
+export function highlightHeatCell(r, h) {
+  if (!heatRefs || !heatRefs.hover) return;
+  const cell = heatRefs.cells[r * 24 + h];
+  if (!cell) return;
+  const x = Number(cell.getAttribute('x'));
+  const y = Number(cell.getAttribute('y'));
+  const w = Number(cell.getAttribute('width'));
+  const ht = Number(cell.getAttribute('height'));
+  const [out, inn] = heatRefs.hover.children;
+  const set = (el, grow) => {
+    el.style.x = `${x - grow}px`;
+    el.style.y = `${y - grow}px`;
+    el.style.width = `${w + grow * 2}px`;
+    el.style.height = `${ht + grow * 2}px`;
+  };
+  set(out, 1.6);
+  set(inn, 0.4);
+  heatRefs.hover.style.opacity = '1';
+  heatRefs.hours.forEach((el, i) => {
+    el.classList.toggle('hl', i === h);
+    el.style.display = i === h || el.dataset.always === '1' ? '' : 'none';
+  });
+  heatRefs.rowLbl.forEach((el, i) => el.classList.toggle('hl', i === r));
+}
+
+export function clearHeatCell() {
+  if (!heatRefs || !heatRefs.hover) return;
+  heatRefs.hover.style.opacity = '0';
+  heatRefs.hours.forEach((el) => {
+    el.classList.remove('hl');
+    el.style.display = el.dataset.always === '1' ? '' : 'none';
+  });
+  heatRefs.rowLbl.forEach((el) => el.classList.remove('hl'));
+}
+
 function buildHeat(svg, rows, cw, ch, L, T) {
   let s =
     `<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
@@ -280,10 +316,13 @@ function buildHeat(svg, rows, cw, ch, L, T) {
       s += `<rect class="hm-hatch" ${pos} fill="url(#hatch)" pointer-events="none" style="display:none"/>`;
     }
   });
+  // Hover marker: two stacked outlines (white inside, ink outside) so it reads on every cell colour.
+  s += `<g id="hm-hover" pointer-events="none" style="opacity:0"><rect class="hv-out"/><rect class="hv-in"/></g>`;
   svg.setAttribute('viewBox', `0 0 ${L + 24 * cw + 6} ${T + rows.length * ch + 4}`);
   svg.setAttribute('preserveAspectRatio', 'xMinYMin meet');
   svg.innerHTML = s;
   heatRefs = {
+    hover: svg.querySelector('#hm-hover'),
     hours: [...svg.querySelectorAll('.lbl.hr')],
     rowLbl: [...svg.querySelectorAll('.lbl.row')],
     cells: [...svg.querySelectorAll('.hm-cell')],
@@ -335,6 +374,7 @@ export function heat() {
   heatRefs.hours.forEach((el, h) => {
     const isSelH = S.h === h;
     el.style.display = h % 3 === 0 || isSelH ? '' : 'none';
+    el.dataset.always = h % 3 === 0 || isSelH ? '1' : '0';
     el.classList.toggle('sel', isSelH);
   });
 
@@ -434,7 +474,7 @@ function partialNote(ds) {
 }
 
 export const trendNames = () => [S.c, ...[...S.cmp].filter((x) => x !== S.c)];
-export const lineColor = (j) => (j === 0 ? 'var(--ink)' : CMP_PAL[(j - 1) % CMP_PAL.length]);
+export const lineColor = (j) => (j === 0 ? 'var(--accent)' : CMP_PAL[(j - 1) % CMP_PAL.length]);
 
 const TW = 560;
 const TH = 248;

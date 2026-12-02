@@ -16,6 +16,7 @@ import {
   calendar,
   cards,
   activeScopeLabel,
+  clearHeatCell,
   clearLinkedHighlights,
   col,
   corr,
@@ -25,6 +26,7 @@ import {
   hh,
   highlightCalendarKey,
   highlightCityHover,
+  highlightHeatCell,
   highlightHeatmapMatch,
   insights,
   map,
@@ -277,28 +279,7 @@ const tip = $('#tip');
   });
 });
 
-/* ============================================================================
-   Theme toggle
-   ============================================================================ */
 const root = document.documentElement;
-function setTheme(t) {
-  root.dataset.theme = t;
-  try {
-    localStorage.setItem('airlens-theme', t);
-  } catch {
-    /* ignore */
-  }
-  $('#theme').textContent = t === 'dark' ? '☀' : '☾';
-  $('#theme').title = t === 'dark' ? 'Switch to light paper theme' : 'Switch to dark ink theme';
-}
-let savedTheme = null;
-try {
-  savedTheme = localStorage.getItem('airlens-theme');
-} catch {
-  /* ignore */
-}
-setTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-$('#theme').onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
 
 /* ============================================================================
    How-to-read Modal Dialog
@@ -602,8 +583,14 @@ $('#hm').onclick = (e) => {
 $('#hm').addEventListener('pointerover', (e) => {
   const t = e.target.closest('[data-hm-hover]');
   if (t) highlightHeatmapMatch(Number(t.dataset.hmHover));
+  const c = e.target.closest('.hm-cell');
+  if (c && !c.classList.contains('nodata')) highlightHeatCell(Number(c.dataset.r), Number(c.dataset.h));
+  else clearHeatCell();
 });
-$('#hm').addEventListener('pointerleave', clearLinkedHighlights);
+$('#hm').addEventListener('pointerleave', () => {
+  clearLinkedHighlights();
+  clearHeatCell();
+});
 
 // Calendar year & click-to-zoom month (F11)
 $('#calyr').onchange = (e) => {
