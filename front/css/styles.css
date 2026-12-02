@@ -12,7 +12,7 @@
   --muted: #656c74;
   --rule: #ded8cb;
   --rule-strong: #161a1d;
-  --accent: #b8442a;
+  --accent: #2f5d8a; /* UI chrome only: red/orange is reserved for PM2.5 levels */
   --on-accent: #ffffff;
   --sea: #ebe7dc;
   --land: #f6f4ee;
@@ -21,6 +21,10 @@
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --maxw: 1200px;
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   box-sizing: border-box;
 }
 
@@ -34,7 +38,7 @@
   --muted: #8a929b;
   --rule: #2b323a;
   --rule-strong: #eceae4;
-  --accent: #e06b4f;
+  --accent: #7fb0e0;
   --on-accent: #111417;
   --sea: #14191f;
   --land: #1f252c;
@@ -144,6 +148,12 @@ input {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
+.tabs button {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
 .nav-actions {
   margin-left: auto;
   display: flex;
@@ -167,7 +177,11 @@ select,
   border: 1px solid var(--rule);
   border-radius: 4px;
   cursor: pointer;
-  transition: border-color 0.12s ease;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
 }
 
 button:hover:not(:disabled),
@@ -188,12 +202,34 @@ button:disabled {
   cursor: default;
 }
 
-#chips button:disabled {
-  opacity: 0.92;
-  background: var(--surface-alt);
-  color: var(--accent);
-  border-color: var(--accent);
+/* Overlay chips: a swatch of the line colour instead of a solid accent fill */
+#chips button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid var(--chip-c, var(--muted));
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+#chips button.on {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--chip-c, var(--ink));
   font-weight: 600;
+}
+
+#chips button.on::before {
+  background: var(--chip-c, var(--ink));
+}
+
+#chips button:disabled {
+  opacity: 1;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-color: var(--ink);
+  font-weight: 700;
 }
 
 button.icon-btn {
@@ -249,8 +285,10 @@ button.icon-btn {
 }
 
 .provenance-line.is-error {
-  color: var(--accent);
+  color: var(--ink);
   font-weight: 600;
+  border-left: 3px solid var(--ink);
+  padding-left: 8px;
 }
 
 /* ---------- Main Container & Slim Control Bar ---------- */
@@ -355,8 +393,22 @@ main {
 }
 
 .chip-primary {
-  border-color: var(--accent);
+  border-color: var(--ink);
   font-weight: 600;
+}
+
+/* Highlight-only (not a filter): dashed outline, no fill */
+.chip-ghost {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--muted);
+  color: var(--ink-2);
+}
+
+.chip-ghost em {
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--muted);
 }
 
 .chip button {
@@ -403,6 +455,7 @@ main {
 }
 
 .sc {
+  transition: background-color var(--dur-fast) var(--ease-out);
   padding: 10px 14px;
   border-bottom: 1px solid var(--rule);
   border-right: 1px solid var(--rule);
@@ -496,11 +549,60 @@ main[data-tab='timing'] .grid-when {
   grid-template-columns: 1fr;
 }
 
-main[data-tab='timing'] #hm {
-  max-height: 255px;
-  width: auto;
-  max-width: 100%;
-  margin: 0;
+main[data-tab='timing'] .sec-head-full {
+  display: none;
+}
+
+/* When tab: heatmap on the left, legend + note on the right, so the calendar
+   starts inside a 1280x800 window without scrolling. */
+@media (min-width: 920px) {
+  main[data-tab='timing'] .card-hm {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+  main[data-tab='timing'] .card-hm > .card-top,
+  main[data-tab='timing'] .card-hm > .cap:not(#hnote) {
+    grid-column: 1 / -1;
+  }
+  main[data-tab='timing'] #hm {
+    grid-column: 1;
+    grid-row: 3 / span 3;
+    height: 190px;
+    width: 100%;
+  }
+  main[data-tab='timing'] #leg {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+  }
+  main[data-tab='timing'] #legl {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  main[data-tab='timing'] #hnote {
+    grid-column: 2;
+    grid-row: 5;
+  }
+}
+
+html:not([data-view='overview']) .lede {
+  display: none;
+}
+
+html:not([data-view='overview']) .masthead {
+  padding-top: 8px;
+  padding-bottom: 2px;
+}
+
+html:not([data-view='overview']) .masthead-row {
+  padding-bottom: 6px;
+}
+
+main[data-tab='timing'] .controls-wrap,
+main[data-tab='timing'] .cards {
+  margin-bottom: 8px;
 }
 
 main[data-tab='trends'] #compare,
@@ -535,6 +637,47 @@ main[data-tab='weather'] #when,
 main[data-tab='weather'] #compare,
 main[data-tab='weather'] #notes {
   display: none;
+}
+
+/* Overview keeps the filter bar compact: city + period only. Brush, trend
+   granularity and overlays live in the other tabs (martini glass: stem first). */
+main[data-tab='overview'] .ctl-brush,
+main[data-tab='overview'] .ctl-agg,
+main[data-tab='overview'] .ctl-cmp {
+  display: none;
+}
+
+main:not([data-tab='overview']) #story {
+  display: none;
+}
+
+/* ---------- Tab change: sections that appear fade/slide in ---------- */
+main > section,
+main > .cards,
+main .card {
+  animation: tab-in var(--dur) var(--ease-out) both;
+}
+
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.vt main > section,
+html.vt main > .cards,
+html.vt main .card {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur);
 }
 
 /* ---------- Editorial Sections & Chart Sheets ---------- */
@@ -624,6 +767,22 @@ section h2 {
 .card h3 {
   font-size: 15.5px;
   font-weight: 700;
+  line-height: 1.25;
+}
+
+.card .sub {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.seg-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
 }
 
 .cap {
@@ -687,7 +846,9 @@ svg text {
   border-bottom: 1px solid var(--rule);
   font-size: 13px;
   cursor: pointer;
-  transition: opacity 0.12s ease;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
 .bar:last-of-type {
@@ -720,6 +881,10 @@ svg text {
   display: block;
   height: 100%;
   border-radius: 2px;
+  transition:
+    width var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out);
 }
 
 .bar .num {
@@ -804,7 +969,185 @@ svg text {
 }
 
 .trend-line {
-  transition: opacity 0.12s ease, stroke-width 0.12s ease;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    stroke-width var(--dur-fast) var(--ease-out);
+}
+
+.tr-annot {
+  pointer-events: none;
+  animation: annot-in var(--dur) var(--ease-out) both;
+  animation-delay: var(--annot-delay, 0ms);
+}
+
+@keyframes annot-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Heatmap: cells are updated in place so colour changes can transition */
+#hm .hm-cell {
+  cursor: pointer;
+  transition:
+    fill var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out),
+    stroke var(--dur) var(--ease-out);
+}
+
+#hm .hm-cell.nodata {
+  cursor: default;
+}
+
+#hm .lbl {
+  cursor: pointer;
+  font-size: 10px;
+  transition: fill var(--dur-fast) var(--ease-out), opacity var(--dur) var(--ease-out);
+}
+
+#hm .lbl.hr {
+  font-size: 9.5px;
+}
+
+#hm .lbl.sel {
+  fill: var(--accent);
+  font-weight: 700;
+}
+
+/* Map markers enter one after another on first render */
+.mk-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mk-in var(--dur) var(--ease-out) both;
+}
+
+@keyframes mk-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- Loading skeleton (6.3: show something while data loads) ---------- */
+.skel b,
+.skel small,
+.skel span,
+.skel-line {
+  background: linear-gradient(90deg, var(--surface-alt) 25%, var(--rule) 50%, var(--surface-alt) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  color: transparent !important;
+  border-radius: 3px;
+}
+
+.skel-line {
+  width: min(520px, 100%);
+  min-height: 1.3em;
+}
+
+body.loading .card svg,
+body.loading #rank {
+  visibility: hidden;
+}
+
+body.loading .card {
+  min-height: 160px;
+  background-image: linear-gradient(90deg, transparent 25%, var(--surface-alt) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Overview story (stepper Q1 -> Q3) ---------- */
+.story {
+  margin-bottom: 16px;
+}
+
+.story-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.story-step {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 12px 14px;
+  min-width: 0;
+  opacity: 0.62;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.story-step.active {
+  opacity: 1;
+  border-color: var(--accent);
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+
+.story-q {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.story-a {
+  margin: 6px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--ink);
+  min-height: 3.9em;
+}
+
+.story-a b {
+  font-variant-numeric: tabular-nums;
+}
+
+.story-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.story-pos {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .story-steps {
+    grid-template-columns: 1fr;
+  }
+  .story-step:not(.active) {
+    display: none;
+  }
 }
 
 .pulse {
@@ -831,6 +1174,26 @@ svg text {
   }
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  #tip {
+    transform: none;
+  }
+  .skel b,
+  .skel small,
+  .skel span,
+  .skel-line,
+  body.loading .card {
+    animation: none;
   }
 }
 
@@ -897,7 +1260,16 @@ svg text {
 /* Tooltip */
 #tip {
   position: fixed;
-  display: none;
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    visibility 0s linear;
+  /* hide with a short grace period so moving across adjacent cells does not flicker */
+  transition-delay: 60ms, 60ms, calc(var(--dur-fast) + 60ms);
   pointer-events: none;
   background: #161a1d;
   color: #f8f6f1;
@@ -911,6 +1283,13 @@ svg text {
   white-space: pre-line;
   border: 1px solid #2b323a;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+}
+
+#tip.show {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
 }
 
 /* Guide Modal */

@@ -8,6 +8,7 @@ export const S = {
   yr: 'all', // 'all' | '2023' | ... | 'custom'
   agg: 'monthly', // 'daily' | 'monthly' | 'yearly'
   hmMode: 'dow', // 'dow' | 'month'
+  hmScale: 'abs', // 'abs' (WHO scale) | 'rel' (min-max of this city)
   row: null, // 0..6 weekday filter
   mon: null, // 0..11 calendar month filter
   season: null, // null | 'Winter' | 'Spring' | 'Summer' | 'Autumn'
@@ -54,6 +55,7 @@ export function resetState(meta) {
   S.r = [...YR.all];
   S.agg = 'monthly';
   S.hmMode = 'dow';
+  S.hmScale = 'abs';
   S.row = null;
   S.mon = null;
   S.season = null;
@@ -85,6 +87,7 @@ export function syncUrlFromState() {
   const defCmp = [...CONFIG.COMPARE].sort();
   if (cmpArr.join('|') !== defCmp.join('|')) params.set('cmp', cmpArr.join(','));
   if (S.hmMode !== 'dow') params.set('hm', S.hmMode);
+  if (S.hmScale !== 'abs') params.set('hs', S.hmScale);
   if (S.row != null) params.set('row', String(S.row));
   if (S.mon != null) params.set('mon', String(S.mon));
   if (S.season) params.set('season', S.season);
@@ -148,6 +151,9 @@ export function hydrateStateFromUrl(meta) {
 
   const hm = params.get('hm');
   if (hm === 'dow' || hm === 'month') S.hmMode = hm;
+
+  const hs = params.get('hs');
+  if (hs === 'abs' || hs === 'rel') S.hmScale = hs;
 
   const row = params.get('row');
   if (row !== null && Number.isInteger(+row) && +row >= 0 && +row <= 6) S.row = +row;

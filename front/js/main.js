@@ -28,9 +28,13 @@ import {
   map,
   mapInit,
   scatter,
+  lineColor,
   shortCity,
+  story,
   trend,
+  trendNames,
 } from './charts.js';
+import { DUR, cancelTween, lerp, reduced, tween } from './motion.js';
 
 const ALL_PARTS = {
   brush: true,
@@ -51,11 +55,15 @@ function renderControlsChrome() {
   // Apply active workspace view tab
   const mainEl = $('#workspace');
   if (mainEl) mainEl.dataset.tab = S.tab;
+  document.documentElement.dataset.view = S.tab;
   document.querySelectorAll('#tabs button').forEach((b) => {
     const active = b.dataset.tab === S.tab;
     b.classList.toggle('on', active);
     b.setAttribute('aria-selected', String(active));
+    b.tabIndex = active ? 0 : -1;
   });
+  if (mainEl) mainEl.setAttribute('aria-labelledby', `tab-${S.tab}`);
+  renderStoryNav();
 
   // Disable yearly aggregation if selection spans <= 1 year or < 366 days
   const yearlyOpt = $('#agg').querySelector('[value="yearly"]');
@@ -70,8 +78,12 @@ function renderControlsChrome() {
     b.classList.toggle('on', b.dataset.y === S.yr);
   });
 
+  const shownNames = trendNames();
   document.querySelectorAll('#chips button').forEach((b) => {
     const n = b.dataset.t;
+    const idx = shownNames.indexOf(n);
+    if (idx >= 0) b.style.setProperty('--chip-c', lineColor(idx));
+    else b.style.removeProperty('--chip-c');
     const on = S.cmp.has(n) || n === S.c;
     b.classList.toggle('on', on);
     b.disabled = n === S.c;
@@ -80,6 +92,10 @@ function renderControlsChrome() {
 
   document.querySelectorAll('#hmMode button').forEach((b) => {
     b.classList.toggle('on', b.dataset.hm === S.hmMode);
+  });
+
+  document.querySelectorAll('#hmScale button').forEach((b) => {
+    b.classList.toggle('on', b.dataset.hs === S.hmScale);
   });
 
   document.querySelectorAll('#thrGroup button').forEach((b) => {
@@ -119,7 +135,7 @@ function renderControlsChrome() {
   }
   if (S.h != null) {
     chips.push(
-      `<span class="chip">${hh(S.h)} <button type="button" data-clear="h" title="Clear hour">×</button></span>`
+      `<span class="chip chip-ghost" title="The hour is only highlighted on the heatmap; other charts are not filtered by hour">${hh(S.h)} <em>highlight only</em> <button type="button" data-clear="h" title="Clear hour highlight">×</button></span>`
     );
   }
   if (S.whoHighlight) {
@@ -140,9 +156,18 @@ function draw(parts = ALL_PARTS) {
   if (parts.corr) corr();
   if (parts.scatter) scatter();
   if (parts.map) map();
-  if (parts.cards) cards();
+  if (parts.cards) {
+    cards();
+    story();
+  }
   if (parts.insights) $('#ins').innerHTML = insights();
   syncUrlFromState();
+  try {
+    localStorage.setItem('airlens-city', S.c);
+  } catch {
+    /* ignore */
+  }
+  document.body.classList.remove('loading');
 }
 
 function setup() {
@@ -152,6 +177,15 @@ function setup() {
 
   resetState(DB.meta);
   hydrateStateFromUrl(DB.meta);
+  // "This is about me" (9.6): reopen on the city the reader looked at last time
+  if (!new URLSearchParams(location.search).has('city')) {
+    try {
+      const saved = localStorage.getItem('airlens-city');
+      if (saved && CONFIG.CITIES.some((c) => c.name === saved)) S.c = saved;
+    } catch {
+      /* ignore */
+    }
+  }
 
   $('#city').innerHTML = CONFIG.CITIES.map((c) => `<option value="${c.name}">${c.name}</option>`).join('');
   $('#cv').innerHTML = CONFIG.ALL_VARS.map(
@@ -190,11 +224,11 @@ const tip = $('#tip');
   document.addEventListener(ev, (e) => {
     const t = e.target.closest && e.target.closest('[data-tip]');
     if (!t || !t.dataset.tip) {
-      tip.style.display = 'none';
+      tip.classList.remove('show');
       return;
     }
     tip.textContent = t.dataset.tip;
-    tip.style.display = 'block';
+    tip.classList.add('show');
     const left = Math.max(8, Math.min(e.clientX + 12, window.innerWidth - tip.offsetWidth - 10));
     const top = Math.max(8, Math.min(e.clientY + 14, window.innerHeight - tip.offsetHeight - 8));
     tip.style.left = `${left}px`;
@@ -254,6 +288,7 @@ brushSvg?.addEventListener('pointerdown', (e) => {
   if (!DB.days) return;
   const h = e.target.closest('[data-handle]');
   if (!h) return;
+  cancelTween('snap');
   dragMode = h.dataset.handle;
   dragOriginDay = dayFromClientX(e.clientX);
   dragOriginRange = [...S.r];
@@ -293,8 +328,49 @@ brushSvg?.addEventListener('pointermove', (e) => {
   }
 });
 
+const FULL_BRUSH = { brush: true, heat: true, trend: true, cal: true, scatter: true, map: true, cards: true, insights: true };
+
+function monthStart(d) {
+  const m = DB.meta[d];
+  let i = d;
+  while (i > 0 && DB.meta[i - 1].y === m.y && DB.meta[i - 1].m === m.m) i--;
+  return i;
+}
+function monthEnd(d) {
+  const m = DB.meta[d];
+  let i = d;
+  while (i < DB.days - 1 && DB.meta[i + 1].y === m.y && DB.meta[i + 1].m === m.m) i++;
+  return i;
+}
+
+// Snap the released window to the nearest month boundaries, animated (6.4)
+function snapBrush() {
+  const [a, b] = S.r;
+  const s1 = monthStart(a);
+  const s2 = Math.min(monthEnd(a) + 1, DB.days - 1);
+  const e1 = monthEnd(b);
+  const e2 = Math.max(monthStart(b) - 1, 0);
+  const s = Math.abs(a - s1) <= Math.abs(s2 - a) ? s1 : s2;
+  const e = Math.abs(b - e1) <= Math.abs(e2 - b) ? e1 : e2;
+  if (e <= s || (s === a && e === b)) return;
+  tween(
+    'snap',
+    DUR.base,
+    (t) => {
+      S.r = [Math.round(lerp(a, s, t)), Math.round(lerp(b, e, t))];
+      brush();
+    },
+    () => {
+      S.r = [s, e];
+      draw(FULL_BRUSH);
+    }
+  );
+}
+
 const stopBrush = () => {
+  if (!dragMode) return;
   dragMode = null;
+  if (S.yr === 'custom') snapBrush();
 };
 brushSvg?.addEventListener('pointerup', stopBrush);
 brushSvg?.addEventListener('pointercancel', stopBrush);
@@ -302,19 +378,79 @@ brushSvg?.addEventListener('pointercancel', stopBrush);
 /* ============================================================================
    Workspace Tab Navigation & Controls
    ============================================================================ */
+function setTab(tab) {
+  if (tab === S.tab) return;
+  const apply = () => {
+    S.tab = tab;
+    renderControlsChrome();
+    syncUrlFromState();
+  };
+  if (document.startViewTransition && !reduced()) {
+    root.classList.add('vt');
+    const vt = document.startViewTransition(apply);
+    vt.finished.finally(() => root.classList.remove('vt'));
+  } else {
+    apply();
+  }
+  const main = $('#workspace');
+  if (main && main.getBoundingClientRect().top < 0) {
+    main.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+  }
+}
+
 $('#tabs')?.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-tab]');
   if (!btn) return;
-  S.tab = btn.dataset.tab;
-  renderControlsChrome();
-  syncUrlFromState();
+  setTab(btn.dataset.tab);
 });
 
-$('#jumpMap')?.addEventListener('click', () => {
-  S.tab = 'cities';
-  renderControlsChrome();
-  syncUrlFromState();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+$('#tabs')?.addEventListener('keydown', (e) => {
+  const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+  if (!keys.includes(e.key)) return;
+  const btns = [...document.querySelectorAll('#tabs [data-tab]')];
+  const i = btns.findIndex((b) => b.dataset.tab === S.tab);
+  let n = i;
+  if (e.key === 'ArrowRight') n = (i + 1) % btns.length;
+  else if (e.key === 'ArrowLeft') n = (i - 1 + btns.length) % btns.length;
+  else if (e.key === 'Home') n = 0;
+  else n = btns.length - 1;
+  e.preventDefault();
+  setTab(btns[n].dataset.tab);
+  btns[n].focus();
+});
+
+$('#jumpMap')?.addEventListener('click', () => setTab('cities'));
+
+/* Overview stepper (martini glass stem): Q1 -> Q2 -> Q3, then reader-driven */
+let storyStep = 0;
+function renderStoryNav() {
+  document.querySelectorAll('.story-step').forEach((el) => {
+    el.classList.toggle('active', Number(el.dataset.step) === storyStep);
+  });
+  const pos = $('#storyPos');
+  if (!pos) return;
+  pos.textContent = `${storyStep + 1} / 3`;
+  $('#storyPrev').disabled = storyStep === 0;
+  $('#storyNext').textContent = storyStep === 2 ? 'Explore on your own →' : 'Next';
+}
+$('#storyPrev')?.addEventListener('click', () => {
+  storyStep = Math.max(0, storyStep - 1);
+  renderStoryNav();
+});
+$('#storyNext')?.addEventListener('click', () => {
+  if (storyStep === 2) {
+    storyStep = 0;
+    setTab('all');
+    return;
+  }
+  storyStep += 1;
+  renderStoryNav();
+});
+document.querySelectorAll('.story-step').forEach((el) => {
+  el.addEventListener('click', () => {
+    storyStep = Number(el.dataset.step);
+    renderStoryNav();
+  });
 });
 
 $('#city').onchange = (e) => {
@@ -367,6 +503,13 @@ $('#hmMode').onclick = (e) => {
     cards: true,
     insights: true,
   });
+};
+
+$('#hmScale').onclick = (e) => {
+  const m = e.target.dataset.hs;
+  if (!m || m === S.hmScale) return;
+  S.hmScale = m;
+  draw({ heat: true });
 };
 
 $('#thrGroup').onclick = (e) => {
@@ -424,7 +567,7 @@ $('#hm').onclick = (e) => {
     return;
   }
   const cell = e.target.closest('[data-h]');
-  if (!cell) return;
+  if (!cell || cell.classList.contains('nodata')) return;
   const r = Number(cell.dataset.r);
   const h = Number(cell.dataset.h);
   const activeR = S.hmMode === 'month' ? S.mon : S.row;
@@ -691,6 +834,7 @@ loadData()
     draw(ALL_PARTS);
   })
   .catch((err) => {
+    document.body.classList.remove('loading');
     setBanner(
       `No data loaded (${err.message}). Run "python3 -m http.server 8000" from the repo root and open http://127.0.0.1:8000/ — or use "Load CSVs".`,
       true

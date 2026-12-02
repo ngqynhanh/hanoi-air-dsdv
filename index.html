@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AirLens — Exploring air quality in Vietnam</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 26%27%3E%3Ccircle cx=%2713%27 cy=%2713%27 r=%2710.5%27 fill=%27none%27 stroke=%27%23b8442a%27 stroke-width=%272.5%27/%3E%3Cpath d=%27M6.5 11c2-2 4-2 6 0s4 2 6 0M6.5 16c2-2 4-2 6 0s4 2 6 0%27 fill=%27none%27 stroke=%27%23b8442a%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 26%27%3E%3Ccircle cx=%2713%27 cy=%2713%27 r=%2710.5%27 fill=%27none%27 stroke=%27%232f5d8a%27 stroke-width=%272.5%27/%3E%3Cpath d=%27M6.5 11c2-2 4-2 6 0s4 2 6 0M6.5 16c2-2 4-2 6 0s4 2 6 0%27 fill=%27none%27 stroke=%27%232f5d8a%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="front/css/styles.css">
 </head>
-<body>
+<body class="loading">
   <header class="nav">
     <a class="brand" href="#top" id="top">
       <svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true">
@@ -21,12 +21,12 @@
     </a>
 
     <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard views">
-      <button type="button" role="tab" class="on" data-tab="overview">Overview</button>
-      <button type="button" role="tab" data-tab="timing">1 · When</button>
-      <button type="button" role="tab" data-tab="trends">2 · Trends</button>
-      <button type="button" role="tab" data-tab="cities">3 · Cities</button>
-      <button type="button" role="tab" data-tab="weather">4 · Weather</button>
-      <button type="button" role="tab" data-tab="all">All views</button>
+      <button type="button" role="tab" id="tab-overview" aria-controls="workspace" class="on" data-tab="overview">Overview</button>
+      <button type="button" role="tab" id="tab-timing" aria-controls="workspace" data-tab="timing">1 · When</button>
+      <button type="button" role="tab" id="tab-trends" aria-controls="workspace" data-tab="trends">2 · Trends</button>
+      <button type="button" role="tab" id="tab-cities" aria-controls="workspace" data-tab="cities">3 · Cities</button>
+      <button type="button" role="tab" id="tab-weather" aria-controls="workspace" data-tab="weather">4 · Weather</button>
+      <button type="button" role="tab" id="tab-all" aria-controls="workspace" data-tab="all">All views</button>
     </nav>
 
     <div class="nav-actions">
@@ -42,14 +42,40 @@
   <section class="masthead" aria-label="Headline summary">
     <div class="masthead-row">
       <div>
-        <h1>Air quality in Hanoi, explored over time</h1>
-        <p id="lede" class="lede">Loading hourly modelled PM2.5 and weather data…</p>
+        <h1 id="h1">Air quality in Hanoi, explored over time</h1>
+        <p id="lede" class="lede skel-line">Loading hourly modelled PM2.5 and weather data…</p>
       </div>
       <span id="banner" class="provenance-line">Loading dataset…</span>
     </div>
   </section>
 
-  <main id="workspace" data-tab="overview">
+  <main id="workspace" data-tab="overview" role="tabpanel">
+    <!-- STEM of the martini glass: three author-driven answers, then reader-driven exploration -->
+    <section id="story" class="story" aria-label="Three questions, three answers">
+      <ol class="story-steps">
+        <li class="story-step active" data-step="0">
+          <span class="story-q">Q1 · When is the air worst?</span>
+          <p class="story-a" id="q1a"></p>
+          <svg id="q1c" viewBox="0 0 240 56" role="img" aria-label="Average PM2.5 by hour of day"></svg>
+        </li>
+        <li class="story-step" data-step="1">
+          <span class="story-q">Q2 · Is it getting worse?</span>
+          <p class="story-a" id="q2a"></p>
+          <svg id="q2c" viewBox="0 0 240 56" role="img" aria-label="Monthly PM2.5 trend"></svg>
+        </li>
+        <li class="story-step" data-step="2">
+          <span class="story-q">Q3 · How does it compare?</span>
+          <p class="story-a" id="q3a"></p>
+          <svg id="q3c" viewBox="0 0 240 56" role="img" aria-label="Average PM2.5 by city"></svg>
+        </li>
+      </ol>
+      <div class="story-nav">
+        <button type="button" id="storyPrev">Back</button>
+        <span id="storyPos" class="story-pos">1 / 3</span>
+        <button type="button" id="storyNext" class="on">Next</button>
+      </div>
+    </section>
+
     <div class="controls-wrap" role="group" aria-label="Global filters">
       <div class="ctl">
         <label>
@@ -88,7 +114,12 @@
       </div>
     </div>
 
-    <div class="cards" id="cards" aria-label="Summary metrics"></div>
+    <div class="cards" id="cards" aria-label="Summary metrics">
+      <div class="sc skel"><small>&nbsp;</small><b>&nbsp;</b><span>&nbsp;</span></div>
+      <div class="sc skel"><small>&nbsp;</small><b>&nbsp;</b><span>&nbsp;</span></div>
+      <div class="sc skel"><small>&nbsp;</small><b>&nbsp;</b><span>&nbsp;</span></div>
+      <div class="sc skel"><small>&nbsp;</small><b>&nbsp;</b><span>&nbsp;</span></div>
+    </div>
 
     <!-- SECTION 01: WHEN & TRENDS -->
     <section id="when">
@@ -102,28 +133,40 @@
       <div class="grid-when">
         <div class="card card-hm">
           <div class="card-top">
-            <h3>PM2.5 by hour of day</h3>
-            <span class="seg" id="hmMode" role="group" aria-label="Heatmap vertical axis">
-              <button type="button" class="on" data-hm="dow">Weekday</button>
-              <button type="button" data-hm="month">Month</button>
+            <div>
+              <h3 id="hmTitle">PM2.5 by hour of day</h3>
+              <span class="sub" id="hmSub">PM2.5 by hour of day (µg/m³)</span>
+            </div>
+            <span class="seg-wrap">
+              <span class="seg" id="hmMode" role="group" aria-label="Heatmap vertical axis">
+                <button type="button" class="on" data-hm="dow">Weekday</button>
+                <button type="button" data-hm="month">Month</button>
+              </span>
+              <span class="seg" id="hmScale" role="group" aria-label="Colour scale">
+                <button type="button" class="on" data-hs="abs" title="Fixed scale: colours mean the same level in every city">Absolute (WHO)</button>
+                <button type="button" data-hs="rel" title="Stretch colours between this city's lowest and highest cell">Relative</button>
+              </span>
             </span>
           </div>
           <p class="cap">Click a cell or row to filter every chart; hover to highlight matching days.</p>
           <svg id="hm" role="img" aria-label="Hour by weekday or month heatmap"></svg>
           <div class="leg" id="leg"></div>
-          <div class="legl">
+          <div class="legl" id="legl">
             <span>10 (Least bad)</span>
             <span>15 WHO</span>
             <span>35</span>
             <span>55</span>
             <span>80+ µg/m³</span>
           </div>
-          <p class="cap" id="hnote" style="margin-top:6px;margin-bottom:0"></p>
+          <p class="cap" id="hnote" style="margin-top:6px;margin-bottom:0"><span id="hnBase"></span><span id="hnActive" hidden> · Active: <b id="hnActiveB"></b></span><span id="hnScale" hidden></span></p>
         </div>
 
         <div class="card card-tr">
           <div class="card-top">
-            <h3>Multi-city PM2.5 trend</h3>
+            <div>
+              <h3 id="trTitle">Multi-city PM2.5 trend</h3>
+              <span class="sub" id="trSub">Multi-city PM2.5 trend (µg/m³)</span>
+            </div>
             <span class="seg" id="thrGroup" role="group" aria-label="Reference threshold lines">
               <button type="button" class="on" data-thr="15">15 WHO</button>
               <button type="button" class="on" data-thr="35">35</button>
@@ -153,7 +196,7 @@
       <div class="sec-head">
         <div>
           <span class="sec-num">02 · City Comparison</span>
-          <h2>How does Hanoi compare across Vietnam?</h2>
+          <h2 id="cmpTitle">How does Hanoi compare across Vietnam?</h2>
         </div>
         <div class="sec-tools">
           <span class="seg" id="metricToggle" role="group" aria-label="Comparison metric">

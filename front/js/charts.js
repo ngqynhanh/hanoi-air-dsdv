@@ -1,6 +1,7 @@
 import { CONFIG } from './config.js';
 import { DB } from './data.js';
 import { S } from './state.js';
+import { DUR, EASE, cancelTween, flash, flip, lerp, reduced, setValue, tween } from './motion.js';
 
 export const $ = (sel) => document.querySelector(sel);
 export const f1 = (v) => v.toFixed(1);
@@ -261,6 +262,35 @@ export function brush() {
 /* ============================================================================
    F3 + F7: Hour x Weekday / Hour x Month heatmap
    ============================================================================ */
+let heatKey = null;
+let heatRefs = null;
+
+function buildHeat(svg, rows, cw, ch, L, T) {
+  let s =
+    `<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+    `<line x1="0" y1="0" x2="0" y2="5" stroke="var(--ink)" stroke-opacity="0.32" stroke-width="1.4"/></pattern></defs>`;
+  for (let h = 0; h < 24; h++) {
+    s += `<text class="lbl hr" x="${L + h * cw + cw / 2}" y="12" text-anchor="middle" data-hour-btn="${h}">${h}h</text>`;
+  }
+  rows.forEach((nm, r) => {
+    s += `<text class="lbl row" x="${L - 7}" y="${T + r * ch + ch / 2 + 3.5}" text-anchor="end" data-row-btn="${r}" data-hm-hover="${r}">${nm}</text>`;
+    for (let h = 0; h < 24; h++) {
+      const pos = `x="${L + h * cw}" y="${T + r * ch}" width="${cw - 1.5}" height="${ch - 1.5}" rx="1.5"`;
+      s += `<rect class="hm-cell" ${pos} data-r="${r}" data-h="${h}" data-hm-hover="${r}"/>`;
+      s += `<rect class="hm-hatch" ${pos} fill="url(#hatch)" pointer-events="none" style="display:none"/>`;
+    }
+  });
+  svg.setAttribute('viewBox', `0 0 ${L + 24 * cw + 6} ${T + rows.length * ch + 4}`);
+  svg.setAttribute('preserveAspectRatio', 'xMinYMin meet');
+  svg.innerHTML = s;
+  heatRefs = {
+    hours: [...svg.querySelectorAll('.lbl.hr')],
+    rowLbl: [...svg.querySelectorAll('.lbl.row')],
+    cells: [...svg.querySelectorAll('.hm-cell')],
+    hatch: [...svg.querySelectorAll('.hm-hatch')],
+  };
+}
+
 export function heat() {
   const svg = $('#hm');
   const mode = S.hmMode;
@@ -269,6 +299,7 @@ export function heat() {
 
   const hasData = cnt.some((row) => row.some((k) => k > 0));
   if (!hasData) {
+    heatKey = null;
     svg.setAttribute('viewBox', '0 0 540 160');
     svg.innerHTML = `<text x="270" y="84" text-anchor="middle" style="font-size:13px;fill:var(--muted)">Not enough hourly data for this selection.</text>`;
     return;
@@ -276,67 +307,103 @@ export function heat() {
 
   const cw = 21;
   const ch = mode === 'month' ? 19 : 26;
-  const L = 42;
-  const T = 18;
   const activeRow = mode === 'month' ? S.mon : S.row;
 
-  let s =
-    `<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
-    `<line x1="0" y1="0" x2="0" y2="5" stroke="var(--ink)" stroke-opacity="0.32" stroke-width="1.4"/></pattern></defs>`;
+  // Structure is built once per mode; every other draw only updates attributes
+  // on the existing nodes so CSS transitions can run.
+  if (heatKey !== mode || !heatRefs) {
+    buildHeat(svg, rows, cw, ch, 42, 18);
+    heatKey = mode;
+  }
 
-  for (let h = 0; h < 24; h++) {
-    const isSelH = S.h === h;
-    if (h % 3 === 0 || isSelH) {
-      s += `<text x="${L + h * cw + cw / 2}" y="12" text-anchor="middle" data-hour-btn="${h}" style="cursor:pointer;font-size:9.5px;${isSelH ? 'fill:var(--accent);font-weight:700' : ''}">${h}h</text>`;
+  const rel = S.hmScale === 'rel';
+  let lo = Infinity;
+  let hi = -Infinity;
+  if (rel) {
+    for (let r = 0; r < rows.length; r++) {
+      for (let h = 0; h < 24; h++) {
+        if (!cnt[r][h]) continue;
+        const v = sum[r][h] / cnt[r][h];
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+      }
     }
   }
+  const span = hi > lo ? hi - lo : 1;
+  const colorFor = rel ? (v) => col(10 + ((v - lo) / span) * 70) : col;
+
+  heatRefs.hours.forEach((el, h) => {
+    const isSelH = S.h === h;
+    el.style.display = h % 3 === 0 || isSelH ? '' : 'none';
+    el.classList.toggle('sel', isSelH);
+  });
 
   rows.forEach((nm, r) => {
     const isSelR = activeRow === r;
     const seasonHidden = mode === 'month' && S.season && !SEASONS[S.season].months.has(r);
     const expectedDays = expectedHoursForBucket(mode, r, yrs);
-    s += `<text x="${L - 7}" y="${T + r * ch + ch / 2 + 3.5}" text-anchor="end" data-row-btn="${r}" data-hm-hover="${r}" style="cursor:pointer;font-size:10px;${isSelR ? 'fill:var(--accent);font-weight:700' : ''};opacity:${seasonHidden ? 0.35 : 1}">${nm}</text>`;
+    const lbl = heatRefs.rowLbl[r];
+    lbl.classList.toggle('sel', isSelR);
+    lbl.style.opacity = seasonHidden ? 0.35 : 1;
 
     for (let h = 0; h < 24; h++) {
+      const i = r * 24 + h;
+      const rect = heatRefs.cells[i];
+      const hatch = heatRefs.hatch[i];
       const k = cnt[r][h];
-      const x = L + h * cw;
-      const y = T + r * ch;
-      const pos = `x="${x}" y="${y}" width="${cw - 1.5}" height="${ch - 1.5}" rx="1.5"`;
       if (!k) {
-        s += `<rect ${pos} fill="none" stroke="var(--rule)" data-tip="${nm} ${hh(h)}\nNot enough data"/>`;
+        rect.classList.add('nodata');
+        rect.style.fill = 'transparent';
+        rect.style.stroke = 'var(--rule)';
+        rect.style.strokeWidth = '1';
+        rect.style.opacity = '1';
+        rect.setAttribute('data-tip', `${nm} ${hh(h)}\nNot enough data`);
+        hatch.style.display = 'none';
         continue;
       }
+      rect.classList.remove('nodata');
       const v = sum[r][h] / k;
       const covRatio = expectedDays ? k / expectedDays : 1;
       const lowCov = covRatio < 0.8;
       const isCellSelected = isSelR && S.h === h;
       const isDimmed = (activeRow != null && !isSelR) || seasonHidden;
       const isHourHighlight = S.h === h && activeRow == null;
-      const strokeAttr = isCellSelected
-        ? 'stroke="var(--ink)" stroke-width="2"'
-        : isHourHighlight
-          ? 'stroke="var(--ink)" stroke-width="1.2"'
-          : '';
-      const tip =
+      rect.style.fill = colorFor(v);
+      rect.style.opacity = isDimmed ? 0.24 : 1;
+      rect.style.stroke = isCellSelected || isHourHighlight ? 'var(--ink)' : 'transparent';
+      rect.style.strokeWidth = isCellSelected ? '2' : isHourHighlight ? '1.2' : '0';
+      rect.setAttribute(
+        'data-tip',
         `${nm} · ${hh(h)}\n${f1(v)} µg/m³ (average)\n` +
-        `${fi(k)} hourly obs (${(covRatio * 100).toFixed(0)}% coverage)${lowCov ? ' *Low coverage' : ''}\nClick to filter linked charts\n${CONFIG.PROVENANCE}`;
-
-      s += `<rect ${pos} fill="${col(v)}" opacity="${isDimmed ? 0.24 : 1}" ${strokeAttr} data-r="${r}" data-h="${h}" data-hm-hover="${r}" style="cursor:pointer" data-tip="${tip}"/>`;
-      if (lowCov) {
-        s += `<rect ${pos} fill="url(#hatch)" pointer-events="none"/>`;
-      }
+          `${fi(k)} hourly obs (${(covRatio * 100).toFixed(0)}% coverage)${lowCov ? ' *Low coverage' : ''}\nClick to filter linked charts\n${CONFIG.PROVENANCE}`
+      );
+      hatch.style.display = lowCov ? '' : 'none';
     }
   });
 
-  svg.setAttribute('viewBox', `0 0 ${L + 24 * cw + 6} ${T + rows.length * ch + 4}`);
-  svg.innerHTML = s;
+  // Legend + note (text only, no markup rebuild)
+  const legSpans = $('#legl').children;
+  const legTxt = rel
+    ? [`${f1(lo)} lowest`, f1(lo + span * 0.25), f1(lo + span * 0.5), f1(lo + span * 0.75), `${f1(hi)} highest µg/m³`]
+    : ['10 (Least bad)', '15 WHO', '35', '55', '80+ µg/m³'];
+  legTxt.forEach((t, i) => {
+    if (legSpans[i]) legSpans[i].textContent = t;
+  });
 
   const scope = activeScopeLabel();
-  $('#hnote').innerHTML =
-    `${[...yrs].sort().join(', ')} · Hatched = &lt;80% coverage` +
-    (scope || S.h != null
-      ? ` · Active: <b>${[scope, S.h != null ? hh(S.h) : ''].filter(Boolean).join(' · ')}</b>`
-      : '');
+  $('#hnBase').textContent = `${[...yrs].sort().join(', ')} · Hatched = <80% coverage`;
+  const act = [scope, S.h != null ? `${hh(S.h)} (highlight only)` : ''].filter(Boolean).join(' · ');
+  $('#hnActive').hidden = !act;
+  $('#hnActiveB').textContent = act;
+  const sc = $('#hnScale');
+  sc.hidden = !rel;
+  sc.textContent = ' · Relative scale: colours compare cells within this city, not safety levels.';
+
+  const hs = hourStats(S.c);
+  $('#hmTitle').textContent = hs
+    ? `${S.c}: air is worst around ${hh(hs[0][0])} and cleanest around ${hh(hs[1][0])}${scope ? ` (${scope})` : ''}`
+    : `${S.c}: PM2.5 by hour of day`;
+  $('#hmSub').textContent = `PM2.5 by hour of day and ${mode === 'month' ? 'month' : 'weekday'} (µg/m³, ${rel ? 'relative' : 'absolute'} scale)`;
 }
 
 /* ============================================================================
@@ -366,22 +433,24 @@ function partialNote(ds) {
   return ds.length < exp ? ` (partial: ${ds.length}/${exp}d)` : '';
 }
 
-export function trend() {
+export const trendNames = () => [S.c, ...[...S.cmp].filter((x) => x !== S.c)];
+export const lineColor = (j) => (j === 0 ? 'var(--ink)' : CMP_PAL[(j - 1) % CMP_PAL.length]);
+
+const TW = 560;
+const TH = 248;
+const TL = 44;
+const TRM = 84;
+const TB = 24;
+
+let trShown = null; // what is currently on screen: { n, names, ser, mx }
+let trCur = null; // final model (used by hover handlers)
+let trHover = -1;
+let trSig = '';
+
+function trendModel() {
   const G = groups();
-  const names = [S.c, ...[...S.cmp].filter((x) => x !== S.c)];
-  const svg = $('#tr');
-  const W = 560;
-  const H = 248;
-  const L = 44;
-  const RM = 84;
-  const B = 24;
-
-  if (!G.length) {
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" style="font-size:13px;fill:var(--muted)">No observations match the current filter.</text>`;
-    return;
-  }
-
+  const names = trendNames();
+  if (!G.length) return { ok: false, msg: 'No observations match the current filter.' };
   const ser = names.map((c) =>
     G.map(([, ds]) => {
       let s = 0;
@@ -397,20 +466,27 @@ export function trend() {
       return { v: o ? s / o : NaN, o };
     })
   );
-
   const vals = ser.flat().map((p) => p.v).filter(Number.isFinite);
-  if (!vals.length) {
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" style="font-size:13px;fill:var(--muted)">Not enough data in this date range.</text>`;
-    return;
-  }
+  if (!vals.length) return { ok: false, msg: 'Not enough data in this date range.' };
+  return { ok: true, G, names, ser, mx: Math.max(60, ...vals) * 1.1 };
+}
 
-  const mx = Math.max(60, ...vals) * 1.1;
-  const X = (i) => L + (G.length > 1 ? (i * (W - L - RM)) / (G.length - 1) : (W - L - RM) / 2);
-  const Y = (v) => H - B - (v / mx) * (H - B - 14);
+function polyLen(pts) {
+  let len = 0;
+  for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  return len;
+}
 
-  let s = '';
+/**
+ * Build the SVG body for one frame. `ser`/`mx` may be interpolated values;
+ * `grow[j]` (0..1) draws line j in with a dash offset (overlay switched on).
+ */
+function trendMarkup(m, ser, mx, grow, opts = {}) {
+  const { G, names } = m;
+  const X = (i) => TL + (G.length > 1 ? (i * (TW - TL - TRM)) / (G.length - 1) : (TW - TL - TRM) / 2);
+  const Y = (v) => TH - TB - (v / mx) * (TH - TB - 14);
 
+  let st = '';
   const i2025Start = G.findIndex(([k]) => k.startsWith('2025'));
   let i2025End = -1;
   for (let i = G.length - 1; i >= 0; i--) {
@@ -422,75 +498,127 @@ export function trend() {
   if (i2025Start !== -1 && i2025End >= i2025Start) {
     const bx = X(i2025Start) - (G.length > 1 ? 3 : 18);
     const bw = Math.max(24, X(i2025End) - X(i2025Start) + (G.length > 1 ? 6 : 36));
-    const bandTxt = bw < 115 ? '2025*' : '2025 · verify shift';
-    s += `<rect x="${bx}" y="12" width="${bw}" height="${H - B - 12}" fill="var(--surface-alt)" opacity="0.78"/>`;
-    s += `<text x="${bx + bw / 2}" y="22" text-anchor="middle" style="font-size:9px;fill:var(--muted)">${bandTxt}</text>`;
+    const bandTxt = bw < 115 ? '2025*' : '2025: check for model shift';
+    st += `<rect x="${bx}" y="12" width="${bw}" height="${TH - TB - 12}" fill="var(--surface-alt)" opacity="0.78"/>`;
+    st += `<text x="${bx + bw / 2}" y="${TH - TB - 5}" text-anchor="middle" style="font-size:9px;fill:var(--muted)">${bandTxt}</text>`;
   }
 
   [15, 35, 55].forEach((t) => {
     if (!S.thr.has(t)) return;
     const y = Y(t);
     const lbl = t === 15 ? '15 WHO' : String(t);
-    s += `<line x1="${L}" x2="${W - RM}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-dasharray="4 3" opacity="0.55"/>`;
-    s += `<text x="${L - 5}" y="${y + 3.5}" text-anchor="end" style="font-size:9.5px">${lbl}</text>`;
+    st += `<line x1="${TL}" x2="${TW - TRM}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-dasharray="4 3" opacity="0.55"/>`;
+    st += `<text x="${TL - 5}" y="${y + 3.5}" text-anchor="end" style="font-size:9.5px">${lbl}</text>`;
   });
 
   const tickIdx = G.length === 1 ? [0] : [0, Math.floor((G.length - 1) / 2), G.length - 1];
   tickIdx.forEach((i, j) => {
     const anchor = G.length === 1 ? 'middle' : j === 0 ? 'start' : j === 2 ? 'end' : 'middle';
-    s += `<text x="${X(i)}" y="${H - 6}" text-anchor="${anchor}" style="font-size:10px">${G[i][0]}</text>`;
+    st += `<text x="${X(i)}" y="${TH - 6}" text-anchor="${anchor}" style="font-size:10px">${G[i][0]}</text>`;
   });
 
+  let dt = '';
+  (opts.ghost || []).forEach((g) => {
+    const gp = g.vals.map((v, i) => (Number.isFinite(v) ? [X(i), Y(v)] : null)).filter(Boolean);
+    if (gp.length > 1) {
+      dt += `<polyline fill="none" stroke="${g.color}" stroke-width="1.55" stroke-linejoin="round" opacity="${(0.82 * g.alpha).toFixed(2)}" pointer-events="none" points="${gp.map((q) => q.map((n) => n.toFixed(1)).join(',')).join(' ')}"/>`;
+    }
+  });
   const labs = [];
   names.forEach((c, j) => {
-    const color = j === 0 ? 'var(--accent)' : CMP_PAL[(j - 1) % CMP_PAL.length];
+    const color = lineColor(j);
     const pts = ser[j].map((p, i) => (Number.isFinite(p.v) ? [X(i), Y(p.v)] : null)).filter(Boolean);
     if (pts.length > 1) {
-      s += `<polyline class="trend-line" data-trend-city="${c}" fill="none" stroke="${color}" stroke-width="${j === 0 ? 2.8 : 1.55}" stroke-linejoin="round" opacity="${j === 0 ? 1 : 0.82}" points="${pts.map((q) => q.map((n) => n.toFixed(1)).join(',')).join(' ')}"/>`;
+      let dash = '';
+      if (grow && grow[j] != null && grow[j] < 1) {
+        const len = polyLen(pts);
+        dash = ` stroke-dasharray="${len.toFixed(1)} ${len.toFixed(1)}" stroke-dashoffset="${(len * (1 - grow[j])).toFixed(1)}"`;
+      }
+      dt += `<polyline class="trend-line" data-trend-city="${c}" fill="none" stroke="${color}" stroke-width="${j === 0 ? 2.8 : 1.55}" stroke-linejoin="round" opacity="${j === 0 ? 1 : 0.82}"${dash} points="${pts.map((q) => q.map((n) => n.toFixed(1)).join(',')).join(' ')}"/>`;
     } else if (pts.length === 1) {
-      s += `<circle class="trend-line" data-trend-city="${c}" cx="${pts[0][0]}" cy="${pts[0][1]}" r="4" fill="${color}"/>`;
+      dt += `<circle class="trend-line" data-trend-city="${c}" cx="${pts[0][0]}" cy="${pts[0][1]}" r="4" fill="${color}"/>`;
     }
     if (pts.length) {
-      labs.push({
-        c,
-        x: pts[pts.length - 1][0] + 6,
-        y: pts[pts.length - 1][1] + 3.5,
-        t: shortCity(c),
-        color,
-        b: j === 0,
-      });
+      labs.push({ c, x: pts[pts.length - 1][0] + 6, y: pts[pts.length - 1][1] + 3.5, t: shortCity(c), color, b: j === 0 });
     }
   });
-
   labs.sort((a, b) => a.y - b.y);
   labs.forEach((l, i) => {
     if (i > 0 && l.y < labs[i - 1].y + 13) l.y = labs[i - 1].y + 13;
-    l.y = Math.min(H - B - 2, Math.max(14, l.y));
-    s += `<text class="trend-label" data-c="${l.c}" data-city-hover="${l.c}" x="${l.x}" y="${l.y}" style="cursor:pointer;fill:${l.color};font-weight:${l.b ? 700 : 500};font-size:10.5px">${l.t}</text>`;
+    l.y = Math.min(TH - TB - 2, Math.max(14, l.y));
+    dt += `<text class="trend-label" data-c="${l.c}" data-city-hover="${l.c}" x="${l.x}" y="${l.y}" style="cursor:pointer;fill:${l.color};font-weight:${l.b ? 700 : 500};font-size:10.5px">${l.t}</text>`;
   });
 
-  s += `<line id="vl" y1="12" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="2 2" opacity="0"/>`;
-  s += `<rect id="ov" x="${L}" y="0" width="${W - L - RM}" height="${H - B}" fill="transparent" style="cursor:${S.agg !== 'daily' ? 'pointer' : 'crosshair'}" data-tip=""/>`;
+  let annot = '';
+  if (opts.annot) {
+    annot = `<g class="tr-annot" style="--annot-delay:${opts.annotDelay || 0}ms">`;
+    // Dry-season band (Dec-Apr) for daily/monthly views
+    if (S.agg !== 'yearly') {
+      let runStart = -1;
+      let first = true;
+      const inDry = (k) => {
+        const mo = Number(k.slice(5, 7));
+        return mo === 12 || mo <= 4;
+      };
+      for (let i = 0; i <= G.length; i++) {
+        const dry = i < G.length && inDry(G[i][0]);
+        if (dry && runStart < 0) runStart = i;
+        if (!dry && runStart >= 0) {
+          const half = G.length > 1 ? (TW - TL - TRM) / (G.length - 1) / 2 : 0;
+          const x0 = Math.max(TL, X(runStart) - half);
+          const x1 = Math.min(TW - TRM, X(i - 1) + half);
+          annot += `<rect x="${x0}" y="12" width="${Math.max(1, x1 - x0)}" height="${TH - TB - 12}" fill="var(--ink)" opacity="0.055"/>`;
+          if (first && x1 - x0 > 46) {
+            annot += `<text x="${x0 + 4}" y="${TH - TB - 17}" style="font-size:9px;fill:var(--ink-2)">dry season</text>`;
+            first = false;
+          }
+          runStart = -1;
+        }
+      }
+    }
+    // Peak of the selected city
+    let pk = -1;
+    ser[0].forEach((p, i) => {
+      if (Number.isFinite(p.v) && (pk < 0 || p.v > ser[0][pk].v)) pk = i;
+    });
+    if (pk >= 0) {
+      const px0 = X(pk);
+      const py0 = Y(ser[0][pk].v);
+      const right = px0 > TL + (TW - TL - TRM) * 0.55;
+      annot +=
+        `<circle cx="${px0}" cy="${py0}" r="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>` +
+        `<text x="${px0 + (right ? -7 : 7)}" y="${Math.max(11, py0 - 7)}" text-anchor="${right ? 'end' : 'start'}" style="font-size:10px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px">Peak ${G[pk][0]}: ${f1(ser[0][pk].v)}</text>`;
+    }
+    annot += `</g>`;
+  }
 
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.innerHTML = s;
+  const ov =
+    `<line id="vl" y1="12" y2="${TH - TB}" stroke="var(--ink)" stroke-dasharray="2 2" opacity="0"/>` +
+    `<rect id="ov" x="${TL}" y="0" width="${TW - TL - TRM}" height="${TH - TB}" fill="transparent" style="cursor:${S.agg !== 'daily' ? 'pointer' : 'crosshair'}" data-tip=""/>`;
 
-  const ov = $('#ov');
-  const vl = $('#vl');
-  let hoveredIdx = -1;
+  return `<g class="tr-static">${st}</g><g class="tr-data">${dt}</g>${annot}${ov}`;
+}
 
+function bindTrendHandlers(svg) {
+  if (svg.dataset.bound === '1') return;
+  svg.dataset.bound = '1';
   svg.onpointermove = (e) => {
+    const vl = svg.querySelector('#vl');
+    const ov = svg.querySelector('#ov');
+    if (!trCur || !vl || !ov) return;
     if (e.target.closest('.trend-label')) {
       vl.setAttribute('opacity', '0');
       return;
     }
+    const { G, names, ser } = trCur;
     const rect = svg.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * W;
-    const i = G.length > 1 ? Math.round(((x - L) / (W - L - RM)) * (G.length - 1)) : 0;
+    const x = ((e.clientX - rect.left) / rect.width) * TW;
+    const i = G.length > 1 ? Math.round(((x - TL) / (TW - TL - TRM)) * (G.length - 1)) : 0;
     if (i < 0 || i >= G.length) return;
-    hoveredIdx = i;
-    vl.setAttribute('x1', X(i));
-    vl.setAttribute('x2', X(i));
+    trHover = i;
+    const px0 = TL + (G.length > 1 ? (i * (TW - TL - TRM)) / (G.length - 1) : (TW - TL - TRM) / 2);
+    vl.setAttribute('x1', px0);
+    vl.setAttribute('x2', px0);
     vl.setAttribute('opacity', '0.55');
     const scope = activeScopeLabel();
     const clickHint = S.agg !== 'daily' ? `\nClick to zoom into ${G[i][0]}` : '';
@@ -501,29 +629,159 @@ export function trend() {
         .join('\n') +
       clickHint +
       `\n${CONFIG.PROVENANCE}`;
-
-    // Cross-highlight matching month/year in calendar if visible
     highlightCalendarKey(G[i][0]);
   };
   svg.onpointerleave = () => {
-    hoveredIdx = -1;
-    vl.setAttribute('opacity', '0');
+    trHover = -1;
+    const vl = svg.querySelector('#vl');
+    if (vl) vl.setAttribute('opacity', '0');
     clearLinkedHighlights();
   };
-  ov.onclick = () => {
-    if (hoveredIdx >= 0 && hoveredIdx < G.length && S.agg !== 'daily') {
-      const ds = G[hoveredIdx][1];
+  svg.addEventListener('click', (e) => {
+    if (!e.target.closest('#ov') || !trCur) return;
+    const { G } = trCur;
+    if (trHover >= 0 && trHover < G.length && S.agg !== 'daily') {
+      const ds = G[trHover][1];
       if (ds.length) {
-        svg.dispatchEvent(new CustomEvent('airlens:zoom-range', {
-          bubbles: true,
-          detail: { start: ds[0], end: ds[ds.length - 1], key: G[hoveredIdx][0] },
-        }));
+        svg.dispatchEvent(
+          new CustomEvent('airlens:zoom-range', {
+            bubbles: true,
+            detail: { start: ds[0], end: ds[ds.length - 1], key: G[trHover][0] },
+          })
+        );
       }
     }
+  });
+}
+
+export function trend() {
+  const svg = $('#tr');
+  const m = trendModel();
+  bindTrendHandlers(svg);
+
+  if (!m.ok) {
+    cancelTween('trend');
+    trShown = null;
+    trCur = null;
+    trSig = '';
+    svg.setAttribute('viewBox', `0 0 ${TW} ${TH}`);
+    svg.innerHTML = `<text x="${TW / 2}" y="${TH / 2}" text-anchor="middle" style="font-size:13px;fill:var(--muted)">${m.msg}</text>`;
+    return;
+  }
+
+  trCur = m;
+  const sig =
+    m.names.join('|') +
+    '#' + S.agg + [...S.thr].join(',') + '#' +
+    m.G.map((g) => g[0]).join(',') + '#' +
+    m.ser.map((s) => s.map((p) => (Number.isFinite(p.v) ? p.v.toFixed(2) : 'x')).join(',')).join(';');
+  if (sig === trSig && svg.querySelector('.tr-data')) {
+    trendText(m);
+    return;
+  }
+  trSig = sig;
+  svg.setAttribute('viewBox', `0 0 ${TW} ${TH}`);
+  const old = trShown;
+  const oldData = svg.querySelector('.tr-data');
+
+  // Same number of points: the lines slide. Otherwise: crossfade.
+  const sameCount = !!old && old.n === m.G.length && !reduced();
+  const overlays = m.names.slice(1);
+  const oldOverlays = old ? old.names.slice(1) : [];
+  // Slot mapping: primary slot always follows the primary city (slides Hanoi -> Da Nang);
+  // overlays are matched by name.
+  const src = (j) => {
+    if (!old) return -1;
+    if (j === 0) return 0;
+    const k = old.names.indexOf(m.names[j]);
+    return k > 0 ? k : -1;
+  };
+  const added = m.names.map((_, j) => src(j) < 0 && j > 0 && !!old);
+  const removedAny = !!old && oldOverlays.some((n) => !overlays.includes(n));
+
+  const ghosts = removedAny
+    ? oldOverlays
+        .filter((n) => !overlays.includes(n))
+        .map((n) => {
+          const k = old.names.indexOf(n);
+          return { vals: old.ser[k].map((p) => p.v), color: lineColor(k) };
+        })
+    : [];
+
+  const frame = (t, final) => {
+    const ser = m.ser.map((s, j) => {
+      const k = src(j);
+      if (k < 0 || !old) return s;
+      return s.map((p, i) => {
+        const a = old.ser[k][i] ? old.ser[k][i].v : NaN;
+        return { v: Number.isFinite(a) && Number.isFinite(p.v) ? lerp(a, p.v, t) : p.v, o: p.o };
+      });
+    });
+    const mx = old ? lerp(old.mx, m.mx, t) : m.mx;
+    const grow = added.map((a) => (a ? t : null));
+    const ghost = sameCount && !final ? ghosts.map((g) => ({ ...g, alpha: 1 - t })) : [];
+    svg.innerHTML = trendMarkup(m, ser, mx, grow, {
+      ghost,
+      ...(final ? { annot: true, annotDelay: sameCount ? 0 : 140 } : {}),
+    });
+    trShown = { n: m.G.length, names: m.names, ser, mx };
   };
 
+  cancelTween('trend');
+  if (sameCount) {
+    tween('trend', DUR.slow, (t) => frame(t, t >= 1));
+  } else {
+    frame(1, true);
+    if (old && oldData && !reduced()) {
+      fadeGhost(svg, oldData);
+      const nd = svg.querySelector('.tr-data');
+      if (nd && nd.animate) nd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR.base, easing: EASE });
+    }
+  }
+
+  trendText(m);
+}
+
+function trendText(m) {
+  // Descriptive title from the data (9.5)
+  const ser0 = m.ser[0];
+  let pk = -1;
+  ser0.forEach((p, i) => {
+    if (Number.isFinite(p.v) && (pk < 0 || p.v > ser0[pk].v)) pk = i;
+  });
+  let title = `PM2.5 in ${S.c}`;
+  if (pk >= 0) {
+    const key = m.G[pk][0];
+    if (S.agg === 'yearly') {
+      title = `${S.c}: PM2.5 is highest in ${key}`;
+    } else {
+      const mo = Number(key.slice(5, 7)) - 1;
+      const dry = mo === 11 || mo <= 3;
+      title = `${S.c}: PM2.5 peaks in ${MNAME[mo]} ${key.slice(0, 4)}${dry ? ', in the dry season (Dec–Apr)' : ''}`;
+    }
+  }
+  $('#trTitle').textContent = title;
+  $('#trSub').textContent = `Multi-city PM2.5 trend (µg/m³, ${S.agg} average)`;
+
   const scope = activeScopeLabel();
-  $('#tcap').textContent = `Average PM2.5 (µg/m³), ${S.agg}${scope ? ' · ' + scope : ''}.${S.agg !== 'daily' ? ' Click any point to zoom in; click a city label to focus it.' : ''}`;
+  $('#tcap').textContent =
+    `Average PM2.5 (µg/m³), ${S.agg}${scope ? ' · ' + scope : ''}.` +
+    (S.row != null || S.mon != null || S.season ? ' Filtered by the weekday/month/season chips above.' : '') +
+    (S.h != null ? ` The ${hh(S.h)} hour is highlighted on the heatmap only; this chart is not filtered by hour.` : '') +
+    (S.agg !== 'daily' ? ' Click any point to zoom in; click a city label to focus it.' : '');
+}
+
+function fadeGhost(svg, oldData) {
+  if (reduced() || !oldData.animate) return;
+  const ghost = oldData.cloneNode(true);
+  ghost.classList.add('tr-ghost');
+  ghost.setAttribute('pointer-events', 'none');
+  const nd = svg.querySelector('.tr-data');
+  if (!nd) return;
+  svg.insertBefore(ghost, nd);
+  const a = ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR.base, easing: EASE, fill: 'forwards' });
+  a.onfinish = () => ghost.remove();
+  a.oncancel = () => ghost.remove();
 }
 
 /* ============================================================================
@@ -806,9 +1064,11 @@ const merc = (lo, la) => [(lo * Math.PI) / 180, -Math.log(Math.tan(Math.PI / 4 +
 const polys = (f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates);
 let px = () => [0, 0];
 let MP = null;
+let mkShown = false;
 
 export function mapInit() {
   const svg = $('#mp');
+  mkShown = false;
   if (!DB.geo) {
     svg.innerHTML = `<text x="20" y="40">Map outline not loaded (${CONFIG.GEO_URL}).</text>`;
     return;
@@ -897,6 +1157,49 @@ function cityMonthlySparkline(city) {
   );
 }
 
+function updateRank(ord, A, valOf, colorOf, isPct, mx) {
+  const box = $('#rank');
+  if (box.dataset.ready !== '1') {
+    box.innerHTML = CONFIG.CITIES.map(
+      (c) =>
+        `<div class="bar" data-c="${c.name}" data-city-hover="${c.name}"><span><b></b> ${c.name}</span><span class="track"><i></i></span><span class="num"></span></div>`
+    ).join('');
+    box.dataset.ready = '1';
+  }
+  const rows = new Map([...box.children].map((el) => [el.dataset.c, el]));
+  const ranked = ord.map((i) => CONFIG.CITIES[i].name);
+  const hidden = CONFIG.CITIES.map((c) => c.name).filter((n) => !ranked.includes(n));
+
+  // FLIP: rows slide to their new rank instead of jumping
+  flip([...rows.values()], () => {
+    ranked.concat(hidden).forEach((n) => box.appendChild(rows.get(n)));
+    hidden.forEach((n) => {
+      rows.get(n).style.display = 'none';
+    });
+    ranked.forEach((n) => {
+      rows.get(n).style.display = '';
+    });
+  });
+
+  ord.forEach((i, k) => {
+    const n = CONFIG.CITIES[i].name;
+    const el = rows.get(n);
+    const v = valOf(A[i]);
+    const on = n === S.c || S.cmp.has(n);
+    const tip = isPct
+      ? `${n}\n${f1(v)}% of days > 55 µg/m³ (mean ${f1(A[i].m)} µg/m³)\n${fi(A[i].o)} hourly observations\n${CONFIG.PROVENANCE}`
+      : `${n}\n${f1(v)} µg/m³ average\n${fi(A[i].o)} hourly observations\n${CONFIG.PROVENANCE}`;
+    el.classList.toggle('active-bar', n === S.c);
+    el.setAttribute('data-tip', tip);
+    el.querySelector('b').textContent = `${k + 1}.`;
+    const bar = el.querySelector('.track i');
+    bar.style.width = `${Math.max(2, (v / mx) * 100)}%`;
+    bar.style.background = n === S.c ? colorOf(v) : 'var(--muted)';
+    bar.style.opacity = on ? 1 : 0.4;
+    el.querySelector('.num').textContent = isPct ? `${f1(v)}%` : f1(v);
+  });
+}
+
 export function map() {
   const isPct = S.metric === 'above55';
   const A = CONFIG.CITIES.map((c) => avg(c.name));
@@ -955,27 +1258,21 @@ export function map() {
         `</g>`;
     });
     $('#mk').innerHTML = s;
+    if (!mkShown) {
+      mkShown = true;
+      $('#mk')
+        .querySelectorAll(':scope > g')
+        .forEach((g, i) => {
+          g.classList.add('mk-in');
+          g.style.animationDelay = `${i * 40}ms`;
+        });
+    }
   }
 
   const mx = Math.max(isPct ? 1 : 10, ...ord.map((i) => valOf(A[i])));
-  $('#rank').innerHTML = ord
-    .map((i, k) => {
-      const n = CONFIG.CITIES[i].name;
-      const v = valOf(A[i]);
-      const on = n === S.c || S.cmp.has(n);
-      const display = isPct ? `${f1(v)}%` : `${f1(v)}`;
-      const tip = isPct
-        ? `${n}\n${f1(v)}% of days > 55 µg/m³ (mean ${f1(A[i].m)} µg/m³)\n${fi(A[i].o)} hourly observations\n${CONFIG.PROVENANCE}`
-        : `${n}\n${f1(v)} µg/m³ average\n${fi(A[i].o)} hourly observations\n${CONFIG.PROVENANCE}`;
-      return (
-        `<div class="bar ${n === S.c ? 'active-bar' : ''}" data-c="${n}" data-city-hover="${n}" data-tip="${tip}">` +
-        `<span><b>${k + 1}.</b> ${n}</span>` +
-        `<span class="track"><i style="width:${Math.max(2, (v / mx) * 100)}%;background:${n === S.c ? colorOf(v) : 'var(--muted)'};opacity:${on ? 1 : 0.4}"></i></span>` +
-        `<span class="num">${display}</span>` +
-        `</div>`
-      );
-    })
-    .join('');
+  updateRank(ord, A, valOf, colorOf, isPct, mx);
+  const cmpTitle = $('#cmpTitle');
+  if (cmpTitle) cmpTitle.textContent = `How does ${S.c} compare across Vietnam?`;
 
   const ci = CONFIG.CITIES.findIndex((c) => c.name === S.c);
   const a = A[ci];
@@ -1024,8 +1321,16 @@ export function cards() {
   const scope = activeScopeLabel();
   const scopeTag = scope ? ` (${scope})` : '';
 
+  const h1 = $('#h1');
+  if (h1) {
+    h1.textContent =
+      hs && Number.isFinite(a.m)
+        ? `${c}: PM2.5 peaks at ${hh(hs[0][0])}, and ${Math.round(a.aboveWhoPct)}% of days break the WHO limit`
+        : `Air quality in ${c}, explored over time`;
+  }
   const lede = $('#lede');
   if (lede) {
+    lede.classList.remove('skel-line');
     if (Number.isFinite(a.m)) {
       lede.innerHTML =
         `In <b>${c}</b> (${rangeLabel()}${scope ? ', ' + scope : ''}), PM2.5 averaged ` +
@@ -1036,38 +1341,177 @@ export function cards() {
     }
   }
 
-  const makeCard = (title, value, note, actionAttr = '', isActive = false) =>
-    `<div class="sc ${actionAttr ? 'clickable' : ''} ${isActive ? 'sc-on' : ''}" ${actionAttr}>` +
-    `<small>${title}</small><b>${value}</b><span>${note}</span>` +
-    `</div>`;
-
-  $('#cards').innerHTML =
-    makeCard(
-      'Average PM2.5',
-      a.o ? `${f1(a.m)} µg/m³` : 'n/a',
-      a.o ? `${fi(a.o)} obs (${((a.o / (a.t * 24 || 1)) * 100).toFixed(0)}% coverage)` : 'No data'
-    ) +
-    makeCard(
+  const box = ensureCards();
+  const specs = [
+    ['Average PM2.5', a.o ? `${f1(a.m)} µg/m³` : 'n/a', a.o ? `${fi(a.o)} obs (${((a.o / (a.t * 24 || 1)) * 100).toFixed(0)}% coverage)` : 'No data', {}, false],
+    [
       'Days > WHO (15)',
       Number.isFinite(a.aboveWhoPct) ? `${Math.round(a.aboveWhoPct)}%` : 'n/a',
       `${fi(a.validDays)} days · Click to spotlight`,
-      'data-card="who" tabindex="0" role="button"',
-      S.whoHighlight
-    ) +
-    makeCard(
+      { 'data-card': 'who', tabindex: '0', role: 'button' },
+      S.whoHighlight,
+    ],
+    [
       `Worst hour${scopeTag}`,
       hs ? hh(hs[0][0]) : 'n/a',
       hs ? `Peak ${f1(hs[0][1])} · Least bad ${hh(hs[1][0])} (${f1(hs[1][1])})` : 'No data',
-      hs ? `data-card="hour" data-hour-val="${hs[0][0]}" tabindex="0" role="button"` : '',
-      hs && S.h === hs[0][0]
-    ) +
-    makeCard(
+      hs ? { 'data-card': 'hour', 'data-hour-val': String(hs[0][0]), tabindex: '0', role: 'button' } : {},
+      hs && S.h === hs[0][0],
+    ],
+    [
       'Worst month',
       wm ? MNAME[wm[0]] : 'n/a',
       wm ? `Avg ${f1(wm[1])} µg/m³ · Click to filter` : 'Needs span > 1 month',
-      wm ? `data-card="month" data-month-val="${wm[0]}" tabindex="0" role="button"` : '',
-      wm && S.mon === wm[0]
-    );
+      wm ? { 'data-card': 'month', 'data-month-val': String(wm[0]), tabindex: '0', role: 'button' } : {},
+      wm && S.mon === wm[0],
+    ],
+  ];
+  specs.forEach(([title, value, note, attrs, active], i) => {
+    const el = box.children[i];
+    el.children[0].textContent = title;
+    const hadValue = el.children[1].textContent !== '';
+    if (setValue(el.children[1], value) && hadValue) flash(el);
+    el.children[2].textContent = note;
+    ['data-card', 'data-hour-val', 'data-month-val', 'tabindex', 'role'].forEach((k) => el.removeAttribute(k));
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    el.classList.toggle('clickable', !!attrs['data-card']);
+    el.classList.toggle('sc-on', !!active);
+  });
+}
+
+function ensureCards() {
+  const box = $('#cards');
+  if (box.dataset.ready !== '1') {
+    box.innerHTML = [0, 1, 2, 3].map(() => '<div class="sc"><small></small><b></b><span></span></div>').join('');
+    box.dataset.ready = '1';
+  }
+  return box;
+}
+
+/* ============================================================================
+   Overview "stem": three author-driven answers (Q1 when, Q2 trend, Q3 compare)
+   ============================================================================ */
+function miniLine(vals, refY) {
+  const W = 240;
+  const H = 56;
+  const v = vals.filter(Number.isFinite);
+  if (v.length < 2) return '';
+  const mx = Math.max(55, ...v) * 1.1;
+  const pts = vals
+    .map((x, i) => (Number.isFinite(x) ? `${((i * (W - 4)) / (vals.length - 1) + 2).toFixed(1)},${(H - 4 - (x / mx) * (H - 10)).toFixed(1)}` : null))
+    .filter(Boolean);
+  const y = (H - 4 - (refY / mx) * (H - 10)).toFixed(1);
+  return (
+    `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0.6"/>` +
+    `<text x="2" y="${Number(y) - 3}" style="font-size:8.5px">WHO 15</text>` +
+    `<polyline fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" points="${pts.join(' ')}"/>`
+  );
+}
+
+export function story() {
+  if (!$('#story')) return;
+  const c = S.c;
+
+  // Q1: hour of day
+  const { sum, cnt } = heatData(c, 'dow');
+  const byHour = Array.from({ length: 24 }, (_, h) => {
+    let t = 0;
+    let n = 0;
+    for (let r = 0; r < 7; r++) {
+      t += sum[r][h];
+      n += cnt[r][h];
+    }
+    return n ? t / n : NaN;
+  });
+  const okH = byHour.map((v, h) => [h, v]).filter((x) => Number.isFinite(x[1]));
+  if (okH.length) {
+    const w = okH.reduce((a, b) => (b[1] > a[1] ? b : a));
+    const b = okH.reduce((a, b2) => (b2[1] < a[1] ? b2 : a));
+    $('#q1a').innerHTML =
+      `<b>${c}</b> is worst at <b>${hh(w[0])}</b> (${f1(w[1])} µg/m³) and cleanest at <b>${hh(b[0])}</b> (${f1(b[1])})` +
+      `${b[1] > CONFIG.WHO ? ', still above the WHO limit of 15' : ''}.`;
+    const mx = Math.max(...okH.map((x) => x[1]));
+    $('#q1c').innerHTML = byHour
+      .map((v, h) => {
+        if (!Number.isFinite(v)) return '';
+        const bh = Math.max(2, (v / mx) * 48);
+        return `<rect x="${(h * 10).toFixed(1)}" y="${(52 - bh).toFixed(1)}" width="8.4" height="${bh.toFixed(1)}" rx="1" fill="${col(v)}" stroke="${h === w[0] ? 'var(--ink)' : 'none'}" stroke-width="1.5" data-tip="${hh(h)} · ${f1(v)} µg/m³"/>`;
+      })
+      .join('');
+  } else {
+    $('#q1a').textContent = 'Not enough hourly data.';
+    $('#q1c').innerHTML = '';
+  }
+
+  // Q2: change over time
+  const last = DB.meta[DB.days - 1];
+  const partLastYr = last.m < 11;
+  const ys = {};
+  const ms = Array(12).fill(0);
+  const mn = Array(12).fill(0);
+  const monthly = new Map();
+  for (let d = S.r[0]; d <= S.r[1]; d++) {
+    if (!inc(d)) continue;
+    const x = DB.P[c][d];
+    if (x !== x) continue;
+    const m = DB.meta[d];
+    const o = DB.O[c][d] || 24;
+    ms[m.m] += x * o;
+    mn[m.m] += o;
+    const k = m.date.slice(0, 7);
+    if (!monthly.has(k)) monthly.set(k, [0, 0]);
+    monthly.get(k)[0] += x * o;
+    monthly.get(k)[1] += o;
+    if (!partLastYr || m.m <= last.m) {
+      if (!ys[m.y]) ys[m.y] = [0, 0];
+      ys[m.y][0] += x * o;
+      ys[m.y][1] += o;
+    }
+  }
+  const yk = Object.keys(ys).sort();
+  const mv = ms.map((t, i) => (mn[i] ? [i, t / mn[i]] : null)).filter(Boolean);
+  if (mv.length) {
+    const worst = mv.reduce((a, b) => (b[1] > a[1] ? b : a));
+    if (yk.length > 1) {
+      const a0 = ys[yk[0]][0] / ys[yk[0]][1];
+      const a1 = ys[yk[yk.length - 1]][0] / ys[yk[yk.length - 1]][1];
+      const pct = (a1 / a0) * 100 - 100;
+      $('#q2a').innerHTML =
+        `Yearly average went from <b>${f1(a0)}</b> in ${yk[0]} to <b>${f1(a1)}</b> in ${yk[yk.length - 1]} ` +
+        `(<b>${pct >= 0 ? '+' : ''}${pct.toFixed(0)}%</b>). The worst month is <b>${MNAME[worst[0]]}</b>.`;
+    } else {
+      const best = mv.reduce((a, b) => (b[1] < a[1] ? b : a));
+      $('#q2a').innerHTML = `Worst month is <b>${MNAME[worst[0]]}</b> (${f1(worst[1])}); cleanest is <b>${MNAME[best[0]]}</b> (${f1(best[1])}).`;
+    }
+    $('#q2c').innerHTML = miniLine([...monthly.values()].map((b) => (b[1] ? b[0] / b[1] : NaN)), CONFIG.WHO);
+  } else {
+    $('#q2a').textContent = 'No data for this selection.';
+    $('#q2c').innerHTML = '';
+  }
+
+  // Q3: city comparison
+  const A = CONFIG.CITIES.map((ct) => ({ n: ct.name, m: avg(ct.name).m })).filter((x) => Number.isFinite(x.m));
+  A.sort((a, b) => b.m - a.m);
+  const me = A.findIndex((x) => x.n === c);
+  if (A.length && me >= 0) {
+    $('#q3a').innerHTML =
+      me === 0
+        ? `<b>${c}</b> has the highest average PM2.5 of the ${A.length} cities (<b>${f1(A[0].m)}</b>); next is ${A[1] ? `${A[1].n} (${f1(A[1].m)})` : 'n/a'}.`
+        : `<b>${c}</b> ranks <b>#${me + 1} of ${A.length}</b> (${f1(A[me].m)} µg/m³); ${A[0].n} is highest at ${f1(A[0].m)}.`;
+    const mx = Math.max(...A.map((x) => x.m));
+    $('#q3c').innerHTML = A.map((x, i) => {
+      const y = 4 + i * 13;
+      const w = Math.max(2, (x.m / mx) * 130);
+      return (
+        `<text x="0" y="${y + 8}" style="font-size:9.5px;${x.n === c ? 'font-weight:700;fill:var(--ink)' : ''}">${shortCity(x.n)}</text>` +
+        `<rect x="82" y="${y}" width="${w.toFixed(1)}" height="10" rx="2" fill="${col(x.m)}" stroke="${x.n === c ? 'var(--ink)' : 'none'}" stroke-width="1.5"/>` +
+        `<text x="${(86 + w).toFixed(1)}" y="${y + 8}" style="font-size:9.5px">${f1(x.m)}</text>`
+      );
+    }).join('');
+  } else {
+    $('#q3a').textContent = 'No data for this selection.';
+    $('#q3c').innerHTML = '';
+  }
 }
 
 /* ============================================================================
