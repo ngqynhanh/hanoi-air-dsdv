@@ -391,6 +391,8 @@ function setTab(tab) {
     vt.finished.finally(() => root.classList.remove('vt'));
   } else {
     apply();
+    const panel = $('#workspace');
+    if (panel.animate && !reduced()) panel.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: DUR.base, easing: 'ease-out' });
   }
   const main = $('#workspace');
   if (main && main.getBoundingClientRect().top < 0) {
@@ -431,14 +433,15 @@ function renderStoryNav() {
   if (!pos) return;
   pos.textContent = `${storyStep + 1} / 3`;
   $('#storyPrev').disabled = storyStep === 0;
-  $('#storyNext').textContent = storyStep === 2 ? 'Explore on your own →' : 'Next';
+  const wide = window.matchMedia('(min-width: 761px)').matches;
+  $('#storyNext').textContent = wide || storyStep === 2 ? 'Explore on your own →' : 'Next';
 }
 $('#storyPrev')?.addEventListener('click', () => {
   storyStep = Math.max(0, storyStep - 1);
   renderStoryNav();
 });
 $('#storyNext')?.addEventListener('click', () => {
-  if (storyStep === 2) {
+  if (storyStep === 2 || window.matchMedia('(min-width: 761px)').matches) {
     storyStep = 0;
     setTab('all');
     return;

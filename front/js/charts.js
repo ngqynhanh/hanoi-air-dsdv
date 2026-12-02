@@ -397,13 +397,13 @@ export function heat() {
   $('#hnActiveB').textContent = act;
   const sc = $('#hnScale');
   sc.hidden = !rel;
-  sc.textContent = ' · Relative scale: colours compare cells within this city, not safety levels.';
+  sc.textContent = ' · Colours compare cells within this city only. Switch to the fixed WHO scale to judge safety.';
 
   const hs = hourStats(S.c);
   $('#hmTitle').textContent = hs
     ? `${S.c}: air is worst around ${hh(hs[0][0])} and cleanest around ${hh(hs[1][0])}${scope ? ` (${scope})` : ''}`
     : `${S.c}: PM2.5 by hour of day`;
-  $('#hmSub').textContent = `PM2.5 by hour of day and ${mode === 'month' ? 'month' : 'weekday'} (µg/m³, ${rel ? 'relative' : 'absolute'} scale)`;
+  $('#hmSub').textContent = `PM2.5 by hour of day and ${mode === 'month' ? 'month' : 'weekday'} (µg/m³, ${rel ? "this city's range" : 'fixed WHO scale'})`;
 }
 
 /* ============================================================================
@@ -1159,7 +1159,8 @@ function cityMonthlySparkline(city) {
 
 function updateRank(ord, A, valOf, colorOf, isPct, mx) {
   const box = $('#rank');
-  if (box.dataset.ready !== '1') {
+  const firstRank = box.dataset.ready !== '1';
+  if (firstRank) {
     box.innerHTML = CONFIG.CITIES.map(
       (c) =>
         `<div class="bar" data-c="${c.name}" data-city-hover="${c.name}"><span><b></b> ${c.name}</span><span class="track"><i></i></span><span class="num"></span></div>`
@@ -1171,7 +1172,7 @@ function updateRank(ord, A, valOf, colorOf, isPct, mx) {
   const hidden = CONFIG.CITIES.map((c) => c.name).filter((n) => !ranked.includes(n));
 
   // FLIP: rows slide to their new rank instead of jumping
-  flip([...rows.values()], () => {
+  (firstRank ? (_els, fn) => fn() : flip)([...rows.values()], () => {
     ranked.concat(hidden).forEach((n) => box.appendChild(rows.get(n)));
     hidden.forEach((n) => {
       rows.get(n).style.display = 'none';

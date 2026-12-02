@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 26%27%3E%3Ccircle cx=%2713%27 cy=%2713%27 r=%2710.5%27 fill=%27none%27 stroke=%27%232f5d8a%27 stroke-width=%272.5%27/%3E%3Cpath d=%27M6.5 11c2-2 4-2 6 0s4 2 6 0M6.5 16c2-2 4-2 6 0s4 2 6 0%27 fill=%27none%27 stroke=%27%232f5d8a%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="front/css/styles.css">
 </head>
 <body class="loading">
@@ -54,17 +54,17 @@
     <section id="story" class="story" aria-label="Three questions, three answers">
       <ol class="story-steps">
         <li class="story-step active" data-step="0">
-          <span class="story-q">Q1 · When is the air worst?</span>
+          <span class="story-q">When is the air worst?</span>
           <p class="story-a" id="q1a"></p>
           <svg id="q1c" viewBox="0 0 240 56" role="img" aria-label="Average PM2.5 by hour of day"></svg>
         </li>
         <li class="story-step" data-step="1">
-          <span class="story-q">Q2 · Is it getting worse?</span>
+          <span class="story-q">Is it getting worse?</span>
           <p class="story-a" id="q2a"></p>
           <svg id="q2c" viewBox="0 0 240 56" role="img" aria-label="Monthly PM2.5 trend"></svg>
         </li>
         <li class="story-step" data-step="2">
-          <span class="story-q">Q3 · How does it compare?</span>
+          <span class="story-q">How does it compare?</span>
           <p class="story-a" id="q3a"></p>
           <svg id="q3c" viewBox="0 0 240 56" role="img" aria-label="Average PM2.5 by city"></svg>
         </li>
@@ -125,7 +125,7 @@
     <section id="when">
       <div class="sec-head sec-head-full">
         <div>
-          <span class="sec-num">01 · Timing &amp; Trajectory</span>
+          <span class="sec-num" hidden>01 · Timing &amp; Trajectory</span>
           <h2>When is the air worst, and is it getting worse?</h2>
         </div>
       </div>
@@ -143,8 +143,8 @@
                 <button type="button" data-hm="month">Month</button>
               </span>
               <span class="seg" id="hmScale" role="group" aria-label="Colour scale">
-                <button type="button" class="on" data-hs="abs" title="Fixed scale: colours mean the same level in every city">Absolute (WHO)</button>
-                <button type="button" data-hs="rel" title="Stretch colours between this city's lowest and highest cell">Relative</button>
+                <button type="button" class="on" data-hs="rel" title="Stretch colours between this city's lowest and highest cell, so the daily pattern shows">This city's range</button>
+                <button type="button" data-hs="abs" title="Fixed scale: the same colour means the same level in every chart">Fixed WHO scale</button>
               </span>
             </span>
           </div>
@@ -195,7 +195,7 @@
     <section id="compare">
       <div class="sec-head">
         <div>
-          <span class="sec-num">02 · City Comparison</span>
+          <span class="sec-num" hidden>02 · City Comparison</span>
           <h2 id="cmpTitle">How does Hanoi compare across Vietnam?</h2>
         </div>
         <div class="sec-tools">
@@ -227,7 +227,7 @@
     <section id="notes">
       <div class="sec-head">
         <div>
-          <span class="sec-num">03 · Live Takeaways</span>
+          <span class="sec-num" hidden>03 · Live Takeaways</span>
           <h2>What the current slice shows</h2>
         </div>
       </div>
@@ -240,7 +240,7 @@
     <section id="causes">
       <div class="sec-head">
         <div>
-          <span class="sec-num">04 · Weather &amp; Co-variation</span>
+          <span class="sec-num" hidden>04 · Weather &amp; Co-variation</span>
           <h2>What moves together with PM2.5?</h2>
         </div>
       </div>
