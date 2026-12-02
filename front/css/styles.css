@@ -4,19 +4,22 @@
    ========================================================================== */
 
 :root {
-  --bg: #fcfbf8;
-  --surface: #ffffff;
-  --surface-alt: #f3f0e9;
-  --ink: #121212;
-  --ink-2: #3e3e3e;
-  --muted: #636363;
-  --rule: #e2ded4;
-  --rule-strong: #121212;
-  --accent: #1f45c4; /* UI chrome only: red/orange is reserved for PM2.5 levels */
+  --bg: #f4f1ea;
+  --surface: #fffefb;
+  --surface-alt: #ece8dd;
+  --ink: #1b1a17;
+  --ink-2: #46433b;
+  --muted: #6a665b;
+  --rule: #e1dccf;
+  --rule-2: #cdc7b6;
+  --rule-strong: #1b1a17;
+  --card-shadow: 0 1px 2px rgba(62, 52, 28, 0.07), 0 0 0 1px #e1dccf;
+  --accent: #2a4aa8; /* UI chrome only: red/orange is reserved for PM2.5 levels */
+  --accent-soft: #e2e8f7;
   --on-accent: #ffffff;
-  --sea: #e6ebee;
-  --land: #ffffff;
-  --nodata: #d8d4ca;
+  --sea: #dfe6e8;
+  --land: #fffefb;
+  --nodata: #d6d1c3;
   --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: var(--font-sans);
@@ -37,7 +40,10 @@
   --ink-2: #b4c0c9;
   --muted: #8896a2;
   --rule: #25323b;
+  --rule-2: #34444f;
   --rule-strong: #e9eef2;
+  --card-shadow: none;
+  --accent-soft: rgba(127, 176, 224, 0.16);
   --accent: #7fb0e0;
   --on-accent: #0d1317;
   --sea: #091014;
@@ -143,7 +149,7 @@ select,
   font-weight: 500;
   color: var(--ink);
   background: var(--surface);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-2);
   border-radius: 6px;
   cursor: pointer;
   transition:
@@ -160,10 +166,17 @@ select:hover,
 }
 
 button.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.land-cta .on,
+.tour-card .primary {
   background: var(--accent);
   color: var(--on-accent);
   border-color: var(--accent);
-  font-weight: 600;
 }
 
 button:disabled {
@@ -222,6 +235,7 @@ main {
 
 .controls-wrap {
   background: var(--surface);
+  box-shadow: var(--card-shadow);
   border-radius: 10px;
   padding: 10px 14px 8px;
   margin-bottom: 12px;
@@ -359,8 +373,8 @@ main {
 .cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  border-top: 1px solid var(--rule-2);
+  border-bottom: 1px solid var(--rule-2);
   margin-bottom: 18px;
 }
 
@@ -629,6 +643,7 @@ section h2 {
 
 .card {
   background: var(--surface);
+  box-shadow: var(--card-shadow);
   border-radius: 10px;
   padding: 18px 20px 16px;
   min-width: 0;
@@ -971,6 +986,7 @@ body.loading .card {
 
 .story-step {
   background: var(--surface);
+  box-shadow: var(--card-shadow);
   border-radius: 10px;
   padding: 14px 16px 12px;
   min-width: 0;
@@ -1053,7 +1069,7 @@ body.loading .card {
   outline: none;
 }
 
-#mp g:focus-visible circle:nth-of-type(2) {
+#mp g:focus-visible .mk-dot {
   stroke: var(--accent);
   stroke-width: 3;
 }
@@ -1129,7 +1145,7 @@ body.loading .card {
   font-size: 11.5px;
   line-height: 1.45;
   border-radius: 4px;
-  z-index: 50;
+  z-index: 1200;
   max-width: 280px;
   white-space: pre-line;
   border: 1px solid #2b323a;
@@ -1277,6 +1293,7 @@ footer {
 }
 
 .toc {
+  background: color-mix(in srgb, var(--surface-alt) 38%, var(--bg));
   position: sticky;
   top: 48px;
   align-self: start;
@@ -1354,8 +1371,8 @@ footer {
 .spec {
   width: 100%;
   border-collapse: collapse;
-  border-top: 1px solid var(--rule-strong);
-  border-bottom: 1px solid var(--rule-strong);
+  border-top: 2px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-2);
   margin: 24px 0 8px;
 }
 
@@ -1588,4 +1605,237 @@ button.link:hover:not(:disabled) {
 
 .toc-nav::-webkit-scrollbar {
   display: none;
+}
+
+/* Calendar, scatter, matrix, map: in-place updates transition */
+#cal .cal-day {
+  cursor: pointer;
+  transition:
+    fill var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out),
+    stroke var(--dur-fast) var(--ease-out);
+}
+
+#cal .cal-day.nodata {
+  cursor: default;
+}
+
+#sc circle {
+  transition:
+    cx var(--dur-slow) var(--ease-out),
+    cy var(--dur-slow) var(--ease-out),
+    r var(--dur) var(--ease-out),
+    fill var(--dur) var(--ease-out),
+    fill-opacity var(--dur) var(--ease-out);
+}
+
+#ch .mx-cell {
+  transition:
+    fill var(--dur) var(--ease-out),
+    stroke var(--dur-fast) var(--ease-out);
+}
+
+#mp .mk-dot,
+#mp .mk-halo,
+#mp .pulse {
+  transition:
+    fill var(--dur) var(--ease-out),
+    r var(--dur) var(--ease-out),
+    stroke var(--dur-fast) var(--ease-out);
+}
+
+#mp g {
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+#mp .mk-lbl {
+  transition: stroke var(--dur-fast) var(--ease-out);
+}
+
+:root:not([data-theme='dark']) .tabs,
+:root:not([data-theme='dark']) .bar:hover {
+  background: var(--surface-alt);
+}
+
+:root:not([data-theme='dark']) .nav {
+  background: var(--surface);
+  border-bottom-color: var(--rule-2);
+}
+
+:root:not([data-theme='dark']) .chip {
+  background: var(--surface);
+  border-color: var(--rule-2);
+}
+
+:root:not([data-theme='dark']) .info {
+  background: var(--surface-alt);
+}
+
+/* =====================================================================
+   Guided tour
+   ===================================================================== */
+#tour[hidden] {
+  display: none;
+}
+
+.tour-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  cursor: default;
+}
+
+.tour-spot {
+  position: fixed;
+  z-index: 1001;
+  border-radius: 12px;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 0 100vmax rgba(7, 11, 16, 0.68);
+  transition:
+    left 0.5s var(--ease-out),
+    top 0.5s var(--ease-out),
+    width 0.5s var(--ease-out),
+    height 0.5s var(--ease-out);
+}
+
+.tour-cursor {
+  position: fixed;
+  left: -4px;
+  top: -3px;
+  z-index: 1300;
+  pointer-events: none;
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.2, 1);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+}
+
+.tour-cursor svg {
+  display: block;
+}
+
+.tour-ripple {
+  position: absolute;
+  left: 4px;
+  top: 3px;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  opacity: 0;
+}
+
+.tour-ripple.go {
+  animation: tour-ripple 0.5s ease-out;
+}
+
+@keyframes tour-ripple {
+  from {
+    opacity: 0.95;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(4.5);
+  }
+}
+
+.tour-card {
+  position: fixed;
+  z-index: 1301;
+  width: min(360px, calc(100vw - 24px));
+  padding: 16px 18px 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px var(--rule-2),
+    0 18px 44px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition:
+    left 0.5s var(--ease-out),
+    top 0.5s var(--ease-out),
+    opacity var(--dur) var(--ease-out);
+}
+
+.tour-card.show {
+  opacity: 1;
+}
+
+.tour-meta {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tour-title {
+  margin: 4px 0 6px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.tour-text {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.tour-dots {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.tour-dots i {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--rule-2);
+  transition: background-color var(--dur) var(--ease-out);
+}
+
+.tour-dots i.done {
+  background: var(--accent);
+  opacity: 0.45;
+}
+
+.tour-dots i.on {
+  background: var(--accent);
+}
+
+.tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tour-actions .grow {
+  flex: 1;
+}
+
+.tour-actions .skip {
+  padding-left: 0;
+  color: var(--muted);
+  background: none;
+  border-color: transparent;
+}
+
+.tour-actions .skip:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+body.touring {
+  overflow: auto;
+}
+
+footer .link {
+  margin-top: 6px;
+  color: var(--accent);
 }

@@ -100,3 +100,9 @@ export function flip(els, mutate) {
     });
   });
 }
+
+/** Soft re-entry for content that is replaced wholesale (small charts, text blocks). */
+export function fadeIn(el, from = 0.25) {
+  if (!el || reduced() || !el.animate) return;
+  el.animate([{ opacity: from }, { opacity: 1 }], { duration: DUR.base, easing: EASE });
+}

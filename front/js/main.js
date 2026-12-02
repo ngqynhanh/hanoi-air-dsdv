@@ -37,7 +37,8 @@ import {
   trend,
   trendNames,
 } from './charts.js';
-import { DUR, cancelTween, lerp, reduced, tween } from './motion.js';
+import { DUR, cancelTween, fadeIn, lerp, reduced, tween } from './motion.js';
+import { createTour } from './tour.js';
 
 const ALL_PARTS = {
   brush: true,
@@ -186,7 +187,13 @@ function draw(parts = ALL_PARTS) {
     cards();
     story();
   }
-  if (parts.insights) $('#ins').innerHTML = insights();
+  if (parts.insights) {
+    const html = insights();
+    if ($('#ins').innerHTML !== html) {
+      $('#ins').innerHTML = html;
+      fadeIn($('#ins'));
+    }
+  }
   syncUrlFromState();
   try {
     localStorage.setItem('airlens-city', S.c);
@@ -297,7 +304,7 @@ $('#theme').onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : '
    How-to-read Modal Dialog
    ============================================================================ */
 const guideModal = $('#guideModal');
-$('#openGuide')?.addEventListener('click', () => guideModal?.showModal());
+$('#openNotes')?.addEventListener('click', () => guideModal?.showModal());
 $('#closeGuide')?.addEventListener('click', () => guideModal?.close());
 guideModal?.addEventListener('click', (e) => {
   if (e.target === guideModal) guideModal.close();
@@ -460,7 +467,7 @@ $('#brandHome')?.addEventListener('click', (e) => {
   setTab('overview');
 });
 $('#exploreBtn')?.addEventListener('click', () => setTab('timing'));
-$('#landGuide')?.addEventListener('click', () => guideModal?.showModal());
+
 document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.go)));
 $('#landCity')?.addEventListener('change', (e) => {
   S.c = e.target.value;
@@ -606,7 +613,7 @@ $('#calyr').onchange = (e) => {
 
 $('#cal').onclick = (e) => {
   const t = e.target.closest('[data-cal-month]');
-  if (!t) return;
+  if (!t || t.classList.contains('nodata')) return;
   const mo = Number(t.dataset.calMonth);
   const yr = S.calYr;
   let first = -1;
@@ -815,6 +822,26 @@ $('#copyLink')?.addEventListener('click', async () => {
     prompt('Copy shareable URL:', window.location.href);
   }
 });
+
+// Guided tour: cursor + spotlight; every change is rolled back when it ends
+const snapshotState = () => ({ ...S, cmp: new Set(S.cmp), thr: new Set(S.thr), r: [...S.r] });
+const tour = createTour({
+  ready: () => !!DB.days,
+  getTab: () => S.tab,
+  setTab,
+  snapshot: snapshotState,
+  restore: (snap) => {
+    Object.assign(S, snap, { cmp: new Set(snap.cmp), thr: new Set(snap.thr), r: [...snap.r] });
+    draw(ALL_PARTS);
+  },
+  setRange: (f0, f1) => {
+    S.yr = 'custom';
+    S.r = [Math.round(f0 * (DB.days - 1)), Math.round(f1 * (DB.days - 1))];
+    draw(FULL_BRUSH);
+  },
+});
+$('#openGuide')?.addEventListener('click', () => tour.start());
+$('#landGuide')?.addEventListener('click', () => tour.start());
 
 // Offline CSV loader
 $('#file').onchange = async (e) => {
