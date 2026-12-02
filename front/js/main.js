@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { DB, loadData } from './data.js';
+import { DB, ingest, loadData } from './data.js';
 import {
   S,
   YR,
@@ -16,7 +16,6 @@ import {
   calendar,
   cards,
   activeScopeLabel,
-  clearCalDay,
   clearHeatCell,
   clearLinkedHighlights,
   col,
@@ -25,7 +24,6 @@ import {
   fullRange,
   heat,
   hh,
-  highlightCalDay,
   highlightCalendarKey,
   highlightCityHover,
   highlightHeatCell,
@@ -600,13 +598,6 @@ $('#calyr').onchange = (e) => {
   draw({ cal: true });
 };
 
-$('#cal').addEventListener('pointerover', (e) => {
-  const d = e.target.closest('.cal-day');
-  if (d && !d.classList.contains('nodata')) highlightCalDay(d.dataset.calDate);
-  else clearCalDay();
-});
-$('#cal').addEventListener('pointerleave', clearCalDay);
-
 $('#cal').onclick = (e) => {
   const t = e.target.closest('[data-cal-month]');
   if (!t || t.classList.contains('nodata')) return;
@@ -644,16 +635,12 @@ $('#cv').onchange = (e) => {
   if (wxKeys.has(S.cv)) S.wx = S.cv;
   draw({ corr: true, scatter: true });
 };
-$('#lv').onclick = (e) => {
-  const v = e.target.dataset.lv;
-  if (!v || v === S.lv) return;
-  S.lv = v;
+$('#lv').onchange = (e) => {
+  S.lv = e.target.value;
   draw({ corr: true });
 };
-$('#cm').onclick = (e) => {
-  const v = e.target.dataset.cm;
-  if (!v || v === S.cm || e.target.disabled) return;
-  S.cm = v;
+$('#cm').onchange = (e) => {
+  S.cm = e.target.value;
   draw({ corr: true, scatter: true, insights: true });
 };
 $('#toggleMatrix')?.addEventListener('click', () => {
@@ -843,6 +830,27 @@ const tour = createTour({
 $('#openGuide')?.addEventListener('click', () => tour.start());
 $('#landGuide')?.addEventListener('click', () => tour.start());
 
+// Offline CSV loader
+$('#file').onchange = async (e) => {
+  try {
+    const texts = {};
+    for (const f of e.target.files) {
+      for (const k of Object.keys(CONFIG.FILES)) {
+        if (f.name.toLowerCase() === CONFIG.FILES[k].toLowerCase()) texts[k] = await f.text();
+      }
+    }
+    if (['daily', 'hourDow', 'corr'].some((k) => !texts[k])) {
+      throw new Error('Select daily.csv, hour_dow_pm25.csv, correlations.csv (and optionally hour_month_pm25.csv)');
+    }
+    ingest(texts);
+    setup();
+    setBanner();
+    draw(ALL_PARTS);
+  } catch (err) {
+    setBanner(`Could not read files: ${err.message}`, true);
+  }
+};
+
 $('#leg').style.background = `linear-gradient(90deg,${[10, 15, 25, 35, 55, 80]
   .map((v, i) => `${col(v)} ${i * 20}%`)
   .join(',')})`;
@@ -856,7 +864,7 @@ loadData()
   .catch((err) => {
     document.body.classList.remove('loading');
     setBanner(
-      `No data loaded (${err.message}). Run "python3 -m http.server 8000" from the repo root and open http://127.0.0.1:8000/.`,
+      `No data loaded (${err.message}). Run "python3 -m http.server 8000" from the repo root and open http://127.0.0.1:8000/ — or use "Load CSVs".`,
       true
     );
   });

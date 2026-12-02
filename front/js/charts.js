@@ -830,31 +830,6 @@ function fadeGhost(svg, oldData) {
 let calKey = null;
 let calRefs = null;
 
-export function highlightCalDay(dateStr) {
-  const svg = $('#cal');
-  const hv = svg && svg.querySelector('#cal-hover');
-  const cell = svg && svg.querySelector(`.cal-day[data-cal-date="${dateStr}"]`);
-  if (!hv || !cell) return;
-  const x = Number(cell.getAttribute('x'));
-  const y = Number(cell.getAttribute('y'));
-  const w = Number(cell.getAttribute('width'));
-  const [out, inn] = hv.children;
-  const set = (el, g) => {
-    el.style.x = `${x - g}px`;
-    el.style.y = `${y - g}px`;
-    el.style.width = `${w + g * 2}px`;
-    el.style.height = `${w + g * 2}px`;
-  };
-  set(out, 1.4);
-  set(inn, 0.3);
-  hv.style.opacity = '1';
-}
-
-export function clearCalDay() {
-  const hv = $('#cal') && $('#cal').querySelector('#cal-hover');
-  if (hv) hv.style.opacity = '0';
-}
-
 function buildCalendar(svg, yr) {
   const jan1 = new Date(Date.UTC(yr, 0, 1));
   const jan1Dow = (jan1.getUTCDay() + 6) % 7;
@@ -903,7 +878,6 @@ function buildCalendar(svg, yr) {
     s += `<rect class="cal-hatch" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="1.5" fill="url(#cal-hatch)" pointer-events="none" style="display:none"/>`;
   }
 
-  s += `<g id="cal-hover" pointer-events="none" style="opacity:0"><rect class="hv-out"/><rect class="hv-in"/></g>`;
   svg.setAttribute('viewBox', `0 0 ${L + totalWeeks * step + 8} ${T + 7 * step + 6}`);
   svg.innerHTML = s;
   const rects = svg.querySelectorAll('.cal-day');
@@ -990,7 +964,7 @@ function ensureRk() {
     `<div id="rkRows">` +
     CONFIG.ALL_VARS.map(
       (v) =>
-        `<div class="bar" data-v="${v[1]}"><span>${v[0]}</span><span class="track"><i></i></span><span class="num"></span></div>`
+        `<div class="bar" data-v="${v[1]}"><span>${v[0]}${v[2] === 'weather' ? ' <small>wx</small>' : ''}</span><span class="track"><i></i></span><span class="num"></span></div>`
     ).join('') +
     `</div><p class="cap" id="rkCap" style="margin-top:8px"></p>`;
   box.dataset.ready = '1';
@@ -1036,13 +1010,11 @@ export function corr() {
     .slice(0, 10);
 
   $('#cv').value = S.cv;
-  [...$('#lv').children].forEach((b) => b.classList.toggle('on', b.dataset.lv === S.lv));
-  [...$('#cm').children].forEach((b) => {
-    b.classList.toggle('on', b.dataset.cm === S.cm);
-    b.disabled = !DB.hasMethods && b.dataset.cm !== 'pearson';
-  });
-  $('#corrTitle').textContent = `Strongest links with ${varLabel(S.cv)}`;
-  $('#corrSub').textContent = `${S.c} · ${lvName()} · ${cmName()}`;
+  $('#lv').value = S.lv;
+  if ($('#cm')) {
+    $('#cm').value = S.cm;
+    $('#cm').disabled = !DB.hasMethods;
+  }
 
   // Ranked list: 20 persistent rows, the top 10 shown. Bars grow, rows slide to their new rank.
   const firstRk = ensureRk();
@@ -1072,14 +1044,16 @@ export function corr() {
     bar.style.background = r >= 0 ? 'rgb(194,59,59)' : 'rgb(43,108,176)';
     el.querySelector('.num').textContent = `${r >= 0 ? '+' : ''}${r.toFixed(2)}`;
   });
-  $('#rkCap').textContent = rk.length ? 'Top 10 by strength. Click a row to make it the focus.' : 'No correlation data for this city.';
+  $('#rkCap').textContent = rk.length
+    ? `Top 10 with ${varLabel(S.cv)} in ${S.c} (${cmName()}, ${lvName()}). Click any row to focus it.`
+    : 'No correlation data for this city.';
 
   // Progressive disclosure for the full matrix
   const matBox = $('#matrixBox');
   const matBtn = $('#toggleMatrix');
   if (matBox && matBtn) {
     matBox.hidden = !S.showMatrix;
-    matBtn.textContent = S.showMatrix ? 'Hide full matrix' : 'Show full matrix';
+    matBtn.textContent = S.showMatrix ? 'Hide 13×13 matrix' : 'Show full 13×13 matrix';
     matBtn.setAttribute('aria-expanded', String(S.showMatrix));
   }
   if (!S.showMatrix) return;
@@ -1127,8 +1101,7 @@ export function scatter() {
   const pills = $('#wxpills');
   if (pills) {
     if (!pills.children.length) {
-      const short = { temperature_2m: 'Temp', relative_humidity_2m: 'Humidity', wind_speed_10m: 'Wind', precipitation: 'Rain' };
-      pills.innerHTML = CONFIG.WEATHER_DAILY.map(([k, lbl]) => `<button type="button" data-wx="${k}">${short[k] || lbl}</button>`).join('');
+      pills.innerHTML = CONFIG.WEATHER_DAILY.map(([k, lbl]) => `<button type="button" data-wx="${k}">${lbl}</button>`).join('');
     }
     [...pills.children].forEach((b) => b.classList.toggle('on', b.dataset.wx === S.wx));
   }
@@ -1249,9 +1222,8 @@ export function scatter() {
   }
 
   const [pairR] = DB.CR.get(`${S.c}|daily_mean|${S.cm}|pm2_5|${wxKey}`) || [NaN];
-  const rText = Number.isFinite(pairR) ? ` · ${cmName()} ${pairR.toFixed(2)} overall` : '';
-  $('#sccap').textContent = `${S.c} · ${fi(activeCount)} days${rText}`;
-  $('#scTitle').textContent = `PM2.5 vs. ${wxLabel.toLowerCase()}`;
+  const rText = Number.isFinite(pairR) ? ` · Full-period ${cmName()} = ${pairR.toFixed(2)}` : '';
+  $('#sccap').textContent = `${fi(activeCount)} matching days in ${S.c} (${rangeLabel()})${rText}. Click any season above to filter the dashboard.`;
 }
 
 /* ============================================================================
