@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 26%27%3E%3Ccircle cx=%2713%27 cy=%2713%27 r=%2710.5%27 fill=%27none%27 stroke=%27%232f5d8a%27 stroke-width=%272.5%27/%3E%3Cpath d=%27M6.5 11c2-2 4-2 6 0s4 2 6 0M6.5 16c2-2 4-2 6 0s4 2 6 0%27 fill=%27none%27 stroke=%27%232f5d8a%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="front/css/styles.css">
 </head>
 <body class="loading">
@@ -23,10 +23,9 @@
 
     <div class="nav-actions">
       <button type="button" id="openGuide" title="A step-by-step walkthrough with a live cursor">Guided tour</button>
-      <label class="file-btn" title="Load CSVs directly from data/dashboard/">
-        Load CSVs
-        <input type="file" id="file" accept=".csv" multiple>
-      </label>
+      <a class="gh-link" href="https://github.com/oct1st68/Airlens" target="_blank" rel="noopener noreferrer" aria-label="AirLens on GitHub" title="AirLens on GitHub">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
     </div>
   </header>
 
@@ -281,45 +280,42 @@
 
       <div class="grid-causes">
         <div class="card card-corr">
-          <div class="card-top">
-            <h3>Top correlated measures</h3>
+          <div class="card-head">
+            <h3 id="corrTitle">What moves with PM2.5</h3>
+            <span class="sub" id="corrSub"></span>
+          </div>
+          <div class="tools">
             <label class="inl">
-              Focus
+              <span class="sr-only">Focus measure</span>
               <select id="cv"></select>
             </label>
-          </div>
-          <div class="inline-tools">
-            <label class="inl">
-              Level
-              <select id="lv">
-                <option value="daily_mean">Daily averages</option>
-                <option value="hourly">Hourly values</option>
-              </select>
-            </label>
-            <label class="inl">
-              Method
-              <select id="cm">
-                <option value="pearson">Pearson</option>
-                <option value="spearman">Spearman</option>
-              </select>
-            </label>
-            <button type="button" id="toggleMatrix" aria-expanded="false">Show full 13×13 matrix</button>
+            <span class="seg" id="lv" role="group" aria-label="Level">
+              <button type="button" data-lv="daily_mean">Daily</button>
+              <button type="button" data-lv="hourly">Hourly</button>
+            </span>
+            <span class="seg" id="cm" role="group" aria-label="Method">
+              <button type="button" data-cm="pearson">Pearson</button>
+              <button type="button" data-cm="spearman">Spearman</button>
+            </span>
           </div>
           <div id="rk"></div>
+          <button type="button" id="toggleMatrix" class="link-btn" aria-expanded="false">Show full matrix</button>
 
           <div id="matrixBox" class="matrix-box" hidden>
-            <p class="cap" style="margin-top:12px">Click any cell to focus that measure. Red = rise together · Blue = move opposite.</p>
+            <p class="cap" style="margin-top:12px">Click any cell to focus that measure. Red means they rise together, blue means they move opposite.</p>
             <svg id="ch" role="img" aria-label="Correlation heatmap"></svg>
           </div>
         </div>
 
         <div class="card card-scatter">
-          <div class="card-top">
-            <h3>Daily PM2.5 vs. weather</h3>
-            <span class="seg" id="wxpills"></span>
+          <div class="card-head">
+            <h3 id="scTitle">PM2.5 vs. weather</h3>
+            <span class="sub" id="sccap"></span>
+          </div>
+          <div class="tools">
+            <span class="seg" id="wxpills" role="group" aria-label="Weather variable"></span>
           </div>
           <div class="season-pills" id="seasonPills" role="group" aria-label="Filter by season"></div>
-          <p class="cap" id="sccap"></p>
           <svg id="sc" role="img" aria-label="Daily PM2.5 versus weather scatter plot"></svg>
         </div>
       </div>
@@ -337,7 +333,7 @@
       <div>
         <h4>Data &amp; Attribution</h4>
         <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo Air Quality API (CAMS global / ECMWF)</a>
-        <a href="https://github.com/oct1st68/Hanoi-air">GitHub repository</a>
+        <a href="https://github.com/oct1st68/Airlens">GitHub repository</a>
       </div>
     </div>
     <div class="copy">
