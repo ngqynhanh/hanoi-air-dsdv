@@ -1322,24 +1322,12 @@ export function cards() {
   const scope = activeScopeLabel();
   const scopeTag = scope ? ` (${scope})` : '';
 
-  const h1 = $('#h1');
-  if (h1) {
-    h1.textContent =
+  const finding = $('#vtFinding');
+  if (finding) {
+    finding.textContent =
       hs && Number.isFinite(a.m)
-        ? `${c}: PM2.5 peaks at ${hh(hs[0][0])}, and ${Math.round(a.aboveWhoPct)}% of days break the WHO limit`
-        : `Air quality in ${c}, explored over time`;
-  }
-  const lede = $('#lede');
-  if (lede) {
-    lede.classList.remove('skel-line');
-    if (Number.isFinite(a.m)) {
-      lede.innerHTML =
-        `In <b>${c}</b> (${rangeLabel()}${scope ? ', ' + scope : ''}), PM2.5 averaged ` +
-        `<b>${f1(a.m)} µg/m³</b> — <b>${Math.round(a.aboveWhoPct)}%</b> of days exceeded the WHO 15 µg/m³ guideline` +
-        `${hs ? `, peaking at <b>${hh(hs[0][0])}</b>` : ''}.`;
-    } else {
-      lede.textContent = `No valid observations for ${c} in the selected filter.`;
-    }
+        ? `${c} averaged ${f1(a.m)} µg/m³, peaks at ${hh(hs[0][0])}, and ${Math.round(a.aboveWhoPct)}% of days exceed the WHO 15 µg/m³ guideline.`
+        : `No valid observations for ${c} in the selected filter.`;
   }
 
   const box = ensureCards();
@@ -1410,7 +1398,7 @@ function miniLine(vals, refY) {
 }
 
 export function story() {
-  if (!$('#story')) return;
+  if (!$('#q1a')) return;
   const c = S.c;
 
   // Q1: hour of day

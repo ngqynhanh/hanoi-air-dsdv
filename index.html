@@ -7,27 +7,18 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 26%27%3E%3Ccircle cx=%2713%27 cy=%2713%27 r=%2710.5%27 fill=%27none%27 stroke=%27%232f5d8a%27 stroke-width=%272.5%27/%3E%3Cpath d=%27M6.5 11c2-2 4-2 6 0s4 2 6 0M6.5 16c2-2 4-2 6 0s4 2 6 0%27 fill=%27none%27 stroke=%27%232f5d8a%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="front/css/styles.css">
 </head>
 <body class="loading">
   <header class="nav">
-    <a class="brand" href="#top" id="top">
+    <a class="brand" href="./" id="brandHome" title="Back to the overview">
       <svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true">
         <circle cx="13" cy="13" r="10.5" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
         <path d="M6.5 11c2-2 4-2 6 0s4 2 6 0M6.5 16c2-2 4-2 6 0s4 2 6 0" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
       AirLens
     </a>
-
-    <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard views">
-      <button type="button" role="tab" id="tab-overview" aria-controls="workspace" class="on" data-tab="overview">Overview</button>
-      <button type="button" role="tab" id="tab-timing" aria-controls="workspace" data-tab="timing">1 · When</button>
-      <button type="button" role="tab" id="tab-trends" aria-controls="workspace" data-tab="trends">2 · Trends</button>
-      <button type="button" role="tab" id="tab-cities" aria-controls="workspace" data-tab="cities">3 · Cities</button>
-      <button type="button" role="tab" id="tab-weather" aria-controls="workspace" data-tab="weather">4 · Weather</button>
-      <button type="button" role="tab" id="tab-all" aria-controls="workspace" data-tab="all">All views</button>
-    </nav>
 
     <div class="nav-actions">
       <button type="button" id="openGuide">Guide</button>
@@ -39,42 +30,85 @@
     </div>
   </header>
 
-  <section class="masthead" aria-label="Headline summary">
-    <div class="masthead-row">
-      <div>
-        <h1 id="h1">Air quality in Hanoi, explored over time</h1>
-        <p id="lede" class="lede skel-line">Loading hourly modelled PM2.5 and weather data…</p>
-      </div>
-      <span id="banner" class="provenance-line">Loading dataset…</span>
-    </div>
-  </section>
+  <div class="shell" id="shell" data-view="overview">
+    <aside class="toc" id="toc" aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <nav class="toc-nav" id="tabs" role="tablist" aria-orientation="vertical" aria-label="Dashboard views">
+        <button type="button" role="tab" id="tab-overview" aria-controls="landing" class="toc-back on" data-tab="overview">Overview</button>
+        <button type="button" role="tab" id="tab-timing" aria-controls="workspace" data-tab="timing">1. When</button>
+        <button type="button" role="tab" id="tab-trends" aria-controls="workspace" data-tab="trends">2. Trends</button>
+        <button type="button" role="tab" id="tab-cities" aria-controls="workspace" data-tab="cities">3. Cities</button>
+        <button type="button" role="tab" id="tab-weather" aria-controls="workspace" data-tab="weather">4. Weather</button>
+        <button type="button" role="tab" id="tab-all" aria-controls="workspace" data-tab="all">All views</button>
+      </nav>
+    </aside>
 
-  <main id="workspace" data-tab="overview" role="tabpanel">
-    <!-- STEM of the martini glass: three author-driven answers, then reader-driven exploration -->
-    <section id="story" class="story" aria-label="Three questions, three answers">
+    <div class="content">
+    <!-- LANDING: what this project is and which problem it answers -->
+    <article id="landing" class="landing" aria-labelledby="landTitle">
+      <h1 id="landTitle">When is the air worst in Vietnam&rsquo;s cities, and is it getting better?</h1>
+      <p class="land-lede">AirLens turns almost four years of hourly PM2.5 and weather data for Hanoi, Ho Chi Minh City, Da Nang and Hai Phong into one place where you can see the pattern, then check it yourself.</p>
+      <div class="land-cta">
+        <button type="button" class="on" id="exploreBtn">Explore the data</button>
+        <button type="button" id="landGuide">How to read the charts</button>
+      </div>
+
+      <table class="spec" aria-label="Project at a glance">
+        <tbody>
+          <tr><th scope="row">Question</th><td>Which hours, weekdays and seasons have the highest PM2.5, and how do the four cities compare?</td></tr>
+          <tr><th scope="row">Data</th><td><span id="landData">Hourly modelled PM2.5 and weather variables, four cities.</span> <span class="note banner" id="banner">Loading dataset…</span></td></tr>
+          <tr><th scope="row">Source</th><td>Open-Meteo Air Quality API (CAMS global / ECMWF). Modelled output on a ~40 km grid, not street sensors.</td></tr>
+          <tr><th scope="row">Yardstick</th><td>WHO 2021 daily guideline of 15 &micro;g/m&sup3;. The charts also mark 35 and 55 &micro;g/m&sup3;.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>The problem</h2>
+      <p>A single yearly average hides what matters to people who live there. Whether to jog, open the windows or commute by motorbike depends on <em>when</em> the air is bad, and that changes by hour, by weekday and by season. <span id="landObs">Hourly readings</span> are too many to read as a table, so the pattern stays invisible.</p>
+
+      <h2>What we found</h2>
+      <p class="land-city">Showing <label class="inl"><span class="sr-only">City</span><select id="landCity"></select></label>. The answers update with the city and period you pick in the explorer.</p>
       <ol class="story-steps">
-        <li class="story-step active" data-step="0">
+        <li class="story-step">
           <span class="story-q">When is the air worst?</span>
           <p class="story-a" id="q1a"></p>
           <svg id="q1c" viewBox="0 0 240 56" role="img" aria-label="Average PM2.5 by hour of day"></svg>
         </li>
-        <li class="story-step" data-step="1">
+        <li class="story-step">
           <span class="story-q">Is it getting worse?</span>
           <p class="story-a" id="q2a"></p>
           <svg id="q2c" viewBox="0 0 240 56" role="img" aria-label="Monthly PM2.5 trend"></svg>
         </li>
-        <li class="story-step" data-step="2">
+        <li class="story-step">
           <span class="story-q">How does it compare?</span>
           <p class="story-a" id="q3a"></p>
           <svg id="q3c" viewBox="0 0 240 56" role="img" aria-label="Average PM2.5 by city"></svg>
         </li>
       </ol>
-      <div class="story-nav">
-        <button type="button" id="storyPrev">Back</button>
-        <span id="storyPos" class="story-pos">1 / 3</span>
-        <button type="button" id="storyNext" class="on">Next</button>
-      </div>
-    </section>
+
+      <h2>How to explore</h2>
+      <ol class="views">
+        <li><button type="button" class="link" data-go="timing">1. When</button><span>Heatmap of PM2.5 by hour and weekday or month, plus a calendar of every day.</span></li>
+        <li><button type="button" class="link" data-go="trends">2. Trends</button><span>Monthly, daily or yearly lines for up to four cities against the WHO line.</span></li>
+        <li><button type="button" class="link" data-go="cities">3. Cities</button><span>Map and ranking by average PM2.5 or by days above 55 &micro;g/m&sup3;.</span></li>
+        <li><button type="button" class="link" data-go="weather">4. Weather</button><span>What moves together with PM2.5: wind, rain, humidity, mixing height.</span></li>
+      </ol>
+
+      <h2>What to keep in mind</h2>
+      <p>These are model estimates, so a cell or line is not a reading from a street monitor. Correlation shows what moves together, not what causes what: seasons drive both weather and PM2.5. CO&#8322; only starts in Oct 2024.</p>
+    </article>
+
+    <main id="workspace" data-tab="overview" role="tabpanel">
+    <header class="view-head">
+      <h1 id="viewTitle">When is the air worst?</h1>
+      <table class="spec" aria-label="Current selection">
+        <tbody>
+          <tr><th scope="row">City</th><td id="vtCity"></td></tr>
+          <tr><th scope="row">Period</th><td id="vtPeriod"></td></tr>
+          <tr><th scope="row">Filters</th><td id="vtScope">None</td></tr>
+          <tr><th scope="row">Finding</th><td id="vtFinding"></td></tr>
+        </tbody>
+      </table>
+    </header>
 
     <div class="controls-wrap" role="group" aria-label="Global filters">
       <div class="ctl">
@@ -291,6 +325,8 @@
       </div>
     </section>
   </main>
+    </div>
+  </div>
 
   <footer>
     <div class="fg">

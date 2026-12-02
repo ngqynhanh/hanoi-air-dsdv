@@ -15,9 +15,11 @@ import {
   brush,
   calendar,
   cards,
+  activeScopeLabel,
   clearLinkedHighlights,
   col,
   corr,
+  fi,
   fullRange,
   heat,
   hh,
@@ -27,6 +29,7 @@ import {
   insights,
   map,
   mapInit,
+  rangeLabel,
   scatter,
   lineColor,
   shortCity,
@@ -48,6 +51,15 @@ const ALL_PARTS = {
   insights: true,
 };
 
+const VIEW_TITLES = {
+  overview: '',
+  timing: '1. When is the air worst?',
+  trends: '2. Is it getting worse?',
+  cities: '3. How do the cities compare?',
+  weather: '4. What moves with PM2.5?',
+  all: 'All views',
+};
+
 function renderControlsChrome() {
   const daysInRange = S.r[1] - S.r[0] + 1;
   const hrsInRange = daysInRange * 24;
@@ -63,7 +75,21 @@ function renderControlsChrome() {
     b.tabIndex = active ? 0 : -1;
   });
   if (mainEl) mainEl.setAttribute('aria-labelledby', `tab-${S.tab}`);
-  renderStoryNav();
+  const wsEl = $('#shell');
+  if (wsEl) wsEl.dataset.view = S.tab;
+  $('#viewTitle').textContent = VIEW_TITLES[S.tab] || '';
+  $('#vtCity').textContent = S.c;
+  $('#vtPeriod').textContent = rangeLabel();
+  const scopeParts = [
+    S.season,
+    S.row != null ? DNAME[S.row] : '',
+    S.mon != null ? MNAME[S.mon] : '',
+    S.h != null ? `${hh(S.h)} (highlight only)` : '',
+    S.whoHighlight ? 'days above WHO 15' : '',
+  ].filter(Boolean);
+  $('#vtScope').textContent = scopeParts.length ? scopeParts.join(', ') : 'None';
+  const lc = $('#landCity');
+  if (lc) lc.value = S.c;
 
   // Disable yearly aggregation if selection spans <= 1 year or < 366 days
   const yearlyOpt = $('#agg').querySelector('[value="yearly"]');
@@ -205,15 +231,23 @@ function setup() {
     (c) => `<button type="button" data-t="${c.name}">${shortCity(c.name)}</button>`
   ).join('');
 
+  const lcSel = $('#landCity');
+  if (lcSel) lcSel.innerHTML = CONFIG.CITIES.map((c) => `<option value="${c.name}">${c.name}</option>`).join('');
+  const nObs = CONFIG.CITIES.length * DB.days * 24;
+  $('#landData').textContent =
+    `${CONFIG.ALL_VARS.length} hourly air-quality and weather variables for ${CONFIG.CITIES.length} cities, ${fullRange()} (Vietnam time, UTC+7).`;
+  $('#landObs').textContent = `About ${Math.round(nObs / 1000)},000 hourly PM2.5 readings (${CONFIG.CITIES.length} cities × ${fi(DB.days * 24)} hours)`;
+
   $('#calyr').innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join('');
   mapInit();
 }
 
 function setBanner(text, isError = false) {
-  const el = $('#banner');
-  if (!el) return;
-  el.classList.toggle('is-error', isError);
-  el.textContent = text || `${fullRange()} · Vietnam time (UTC+7) · ${CONFIG.PROVENANCE}`;
+  document.querySelectorAll('.banner').forEach((el) => {
+    el.classList.toggle('is-error', isError);
+    el.textContent = text || '';
+    el.hidden = !text;
+  });
 }
 
 /* ============================================================================
@@ -394,10 +428,7 @@ function setTab(tab) {
     const panel = $('#workspace');
     if (panel.animate && !reduced()) panel.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: DUR.base, easing: 'ease-out' });
   }
-  const main = $('#workspace');
-  if (main && main.getBoundingClientRect().top < 0) {
-    main.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
-  }
+  window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
 }
 
 $('#tabs')?.addEventListener('click', (e) => {
@@ -407,13 +438,13 @@ $('#tabs')?.addEventListener('click', (e) => {
 });
 
 $('#tabs')?.addEventListener('keydown', (e) => {
-  const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+  const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
   if (!keys.includes(e.key)) return;
   const btns = [...document.querySelectorAll('#tabs [data-tab]')];
   const i = btns.findIndex((b) => b.dataset.tab === S.tab);
   let n = i;
-  if (e.key === 'ArrowRight') n = (i + 1) % btns.length;
-  else if (e.key === 'ArrowLeft') n = (i - 1 + btns.length) % btns.length;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % btns.length;
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + btns.length) % btns.length;
   else if (e.key === 'Home') n = 0;
   else n = btns.length - 1;
   e.preventDefault();
@@ -423,37 +454,17 @@ $('#tabs')?.addEventListener('keydown', (e) => {
 
 $('#jumpMap')?.addEventListener('click', () => setTab('cities'));
 
-/* Overview stepper (martini glass stem): Q1 -> Q2 -> Q3, then reader-driven */
-let storyStep = 0;
-function renderStoryNav() {
-  document.querySelectorAll('.story-step').forEach((el) => {
-    el.classList.toggle('active', Number(el.dataset.step) === storyStep);
-  });
-  const pos = $('#storyPos');
-  if (!pos) return;
-  pos.textContent = `${storyStep + 1} / 3`;
-  $('#storyPrev').disabled = storyStep === 0;
-  const wide = window.matchMedia('(min-width: 761px)').matches;
-  $('#storyNext').textContent = wide || storyStep === 2 ? 'Explore on your own →' : 'Next';
-}
-$('#storyPrev')?.addEventListener('click', () => {
-  storyStep = Math.max(0, storyStep - 1);
-  renderStoryNav();
+/* Landing page hand-offs into the explorer */
+$('#brandHome')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  setTab('overview');
 });
-$('#storyNext')?.addEventListener('click', () => {
-  if (storyStep === 2 || window.matchMedia('(min-width: 761px)').matches) {
-    storyStep = 0;
-    setTab('all');
-    return;
-  }
-  storyStep += 1;
-  renderStoryNav();
-});
-document.querySelectorAll('.story-step').forEach((el) => {
-  el.addEventListener('click', () => {
-    storyStep = Number(el.dataset.step);
-    renderStoryNav();
-  });
+$('#exploreBtn')?.addEventListener('click', () => setTab('timing'));
+$('#landGuide')?.addEventListener('click', () => guideModal?.showModal());
+document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.go)));
+$('#landCity')?.addEventListener('change', (e) => {
+  S.c = e.target.value;
+  draw(ALL_PARTS);
 });
 
 $('#city').onchange = (e) => {
