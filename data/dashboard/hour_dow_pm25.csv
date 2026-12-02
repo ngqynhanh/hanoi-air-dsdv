@@ -1,673 +1,2689 @@
-city,day_of_week,day_name,hour,mean_pm2_5,n_obs
-Da Nang,0,Monday,0,17.34,200
-Da Nang,0,Monday,1,17.33,200
-Da Nang,0,Monday,2,17.34,200
-Da Nang,0,Monday,3,17.5,200
-Da Nang,0,Monday,4,17.56,200
-Da Nang,0,Monday,5,17.72,200
-Da Nang,0,Monday,6,18.16,200
-Da Nang,0,Monday,7,18.62,200
-Da Nang,0,Monday,8,19.32,200
-Da Nang,0,Monday,9,19.93,200
-Da Nang,0,Monday,10,20.87,200
-Da Nang,0,Monday,11,21.97,200
-Da Nang,0,Monday,12,22.59,200
-Da Nang,0,Monday,13,22.51,200
-Da Nang,0,Monday,14,21.61,200
-Da Nang,0,Monday,15,20.1,200
-Da Nang,0,Monday,16,18.71,200
-Da Nang,0,Monday,17,17.72,200
-Da Nang,0,Monday,18,16.96,200
-Da Nang,0,Monday,19,17.68,200
-Da Nang,0,Monday,20,17.44,200
-Da Nang,0,Monday,21,17.2,200
-Da Nang,0,Monday,22,17.07,200
-Da Nang,0,Monday,23,16.84,200
-Da Nang,1,Tuesday,0,16.73,200
-Da Nang,1,Tuesday,1,16.85,200
-Da Nang,1,Tuesday,2,17.04,200
-Da Nang,1,Tuesday,3,17.33,200
-Da Nang,1,Tuesday,4,17.59,200
-Da Nang,1,Tuesday,5,17.82,200
-Da Nang,1,Tuesday,6,18.36,200
-Da Nang,1,Tuesday,7,19.13,200
-Da Nang,1,Tuesday,8,20.06,200
-Da Nang,1,Tuesday,9,20.31,200
-Da Nang,1,Tuesday,10,20.85,200
-Da Nang,1,Tuesday,11,21.92,200
-Da Nang,1,Tuesday,12,22.59,200
-Da Nang,1,Tuesday,13,22.47,200
-Da Nang,1,Tuesday,14,21.34,200
-Da Nang,1,Tuesday,15,19.69,200
-Da Nang,1,Tuesday,16,18.28,200
-Da Nang,1,Tuesday,17,17.31,200
-Da Nang,1,Tuesday,18,16.61,200
-Da Nang,1,Tuesday,19,17.1,200
-Da Nang,1,Tuesday,20,16.83,200
-Da Nang,1,Tuesday,21,16.87,200
-Da Nang,1,Tuesday,22,16.82,200
-Da Nang,1,Tuesday,23,16.72,200
-Da Nang,2,Wednesday,0,16.62,200
-Da Nang,2,Wednesday,1,16.77,200
-Da Nang,2,Wednesday,2,16.9,200
-Da Nang,2,Wednesday,3,16.98,200
-Da Nang,2,Wednesday,4,17.18,200
-Da Nang,2,Wednesday,5,17.38,200
-Da Nang,2,Wednesday,6,18.0,200
-Da Nang,2,Wednesday,7,18.95,200
-Da Nang,2,Wednesday,8,19.78,200
-Da Nang,2,Wednesday,9,20.32,200
-Da Nang,2,Wednesday,10,21.31,200
-Da Nang,2,Wednesday,11,22.49,200
-Da Nang,2,Wednesday,12,23.29,200
-Da Nang,2,Wednesday,13,23.17,200
-Da Nang,2,Wednesday,14,21.96,200
-Da Nang,2,Wednesday,15,20.26,200
-Da Nang,2,Wednesday,16,18.67,200
-Da Nang,2,Wednesday,17,17.56,200
-Da Nang,2,Wednesday,18,16.81,200
-Da Nang,2,Wednesday,19,17.0,200
-Da Nang,2,Wednesday,20,16.76,200
-Da Nang,2,Wednesday,21,16.78,200
-Da Nang,2,Wednesday,22,16.83,200
-Da Nang,2,Wednesday,23,16.91,200
-Da Nang,3,Thursday,0,16.97,200
-Da Nang,3,Thursday,1,17.11,200
-Da Nang,3,Thursday,2,17.2,200
-Da Nang,3,Thursday,3,17.25,200
-Da Nang,3,Thursday,4,17.33,200
-Da Nang,3,Thursday,5,17.5,200
-Da Nang,3,Thursday,6,18.01,200
-Da Nang,3,Thursday,7,18.77,200
-Da Nang,3,Thursday,8,19.87,200
-Da Nang,3,Thursday,9,20.62,200
-Da Nang,3,Thursday,10,21.8,200
-Da Nang,3,Thursday,11,23.31,200
-Da Nang,3,Thursday,12,24.38,200
-Da Nang,3,Thursday,13,24.44,200
-Da Nang,3,Thursday,14,23.28,200
-Da Nang,3,Thursday,15,21.39,200
-Da Nang,3,Thursday,16,19.62,200
-Da Nang,3,Thursday,17,18.3,200
-Da Nang,3,Thursday,18,17.52,200
-Da Nang,3,Thursday,19,17.75,200
-Da Nang,3,Thursday,20,17.48,200
-Da Nang,3,Thursday,21,17.46,200
-Da Nang,3,Thursday,22,17.52,200
-Da Nang,3,Thursday,23,17.51,200
-Da Nang,4,Friday,0,17.39,200
-Da Nang,4,Friday,1,17.37,200
-Da Nang,4,Friday,2,17.62,200
-Da Nang,4,Friday,3,17.88,200
-Da Nang,4,Friday,4,18.13,200
-Da Nang,4,Friday,5,18.3,200
-Da Nang,4,Friday,6,18.9,200
-Da Nang,4,Friday,7,19.58,200
-Da Nang,4,Friday,8,20.07,200
-Da Nang,4,Friday,9,20.37,200
-Da Nang,4,Friday,10,21.5,200
-Da Nang,4,Friday,11,22.96,200
-Da Nang,4,Friday,12,24.06,200
-Da Nang,4,Friday,13,24.02,200
-Da Nang,4,Friday,14,22.78,200
-Da Nang,4,Friday,15,20.97,200
-Da Nang,4,Friday,16,19.29,200
-Da Nang,4,Friday,17,18.2,200
-Da Nang,4,Friday,18,17.48,200
-Da Nang,4,Friday,19,17.66,200
-Da Nang,4,Friday,20,17.34,200
-Da Nang,4,Friday,21,17.27,200
-Da Nang,4,Friday,22,17.35,200
-Da Nang,4,Friday,23,17.39,200
-Da Nang,5,Saturday,0,17.4,200
-Da Nang,5,Saturday,1,17.47,200
-Da Nang,5,Saturday,2,17.85,200
-Da Nang,5,Saturday,3,18.3,200
-Da Nang,5,Saturday,4,18.55,200
-Da Nang,5,Saturday,5,18.86,200
-Da Nang,5,Saturday,6,19.61,200
-Da Nang,5,Saturday,7,20.06,200
-Da Nang,5,Saturday,8,21.11,200
-Da Nang,5,Saturday,9,21.96,200
-Da Nang,5,Saturday,10,23.03,200
-Da Nang,5,Saturday,11,24.26,200
-Da Nang,5,Saturday,12,25.2,200
-Da Nang,5,Saturday,13,25.08,200
-Da Nang,5,Saturday,14,23.35,200
-Da Nang,5,Saturday,15,21.11,200
-Da Nang,5,Saturday,16,19.27,200
-Da Nang,5,Saturday,17,17.96,200
-Da Nang,5,Saturday,18,17.0,200
-Da Nang,5,Saturday,19,18.25,200
-Da Nang,5,Saturday,20,18.06,200
-Da Nang,5,Saturday,21,17.95,200
-Da Nang,5,Saturday,22,17.9,200
-Da Nang,5,Saturday,23,17.69,200
-Da Nang,6,Sunday,0,17.48,200
-Da Nang,6,Sunday,1,17.43,200
-Da Nang,6,Sunday,2,17.3,200
-Da Nang,6,Sunday,3,17.45,200
-Da Nang,6,Sunday,4,17.61,200
-Da Nang,6,Sunday,5,17.97,200
-Da Nang,6,Sunday,6,18.73,200
-Da Nang,6,Sunday,7,19.65,200
-Da Nang,6,Sunday,8,20.42,200
-Da Nang,6,Sunday,9,20.91,200
-Da Nang,6,Sunday,10,21.73,200
-Da Nang,6,Sunday,11,22.55,200
-Da Nang,6,Sunday,12,23.0,200
-Da Nang,6,Sunday,13,22.83,200
-Da Nang,6,Sunday,14,21.74,200
-Da Nang,6,Sunday,15,20.14,200
-Da Nang,6,Sunday,16,18.8,200
-Da Nang,6,Sunday,17,17.8,200
-Da Nang,6,Sunday,18,17.0,200
-Da Nang,6,Sunday,19,18.33,200
-Da Nang,6,Sunday,20,18.02,200
-Da Nang,6,Sunday,21,17.81,200
-Da Nang,6,Sunday,22,17.69,200
-Da Nang,6,Sunday,23,17.54,200
-Hai Phong,0,Monday,0,30.97,200
-Hai Phong,0,Monday,1,31.27,200
-Hai Phong,0,Monday,2,31.83,200
-Hai Phong,0,Monday,3,32.31,200
-Hai Phong,0,Monday,4,32.65,200
-Hai Phong,0,Monday,5,32.94,200
-Hai Phong,0,Monday,6,33.57,200
-Hai Phong,0,Monday,7,32.28,200
-Hai Phong,0,Monday,8,28.95,200
-Hai Phong,0,Monday,9,26.89,200
-Hai Phong,0,Monday,10,25.99,200
-Hai Phong,0,Monday,11,26.8,200
-Hai Phong,0,Monday,12,28.98,200
-Hai Phong,0,Monday,13,31.26,200
-Hai Phong,0,Monday,14,32.82,200
-Hai Phong,0,Monday,15,32.9,200
-Hai Phong,0,Monday,16,31.61,200
-Hai Phong,0,Monday,17,30.02,200
-Hai Phong,0,Monday,18,29.64,200
-Hai Phong,0,Monday,19,30.71,200
-Hai Phong,0,Monday,20,31.06,200
-Hai Phong,0,Monday,21,31.2,200
-Hai Phong,0,Monday,22,31.59,200
-Hai Phong,0,Monday,23,31.78,200
-Hai Phong,1,Tuesday,0,31.37,200
-Hai Phong,1,Tuesday,1,31.17,200
-Hai Phong,1,Tuesday,2,31.05,200
-Hai Phong,1,Tuesday,3,31.17,200
-Hai Phong,1,Tuesday,4,31.46,200
-Hai Phong,1,Tuesday,5,31.63,200
-Hai Phong,1,Tuesday,6,32.31,200
-Hai Phong,1,Tuesday,7,30.89,200
-Hai Phong,1,Tuesday,8,28.4,200
-Hai Phong,1,Tuesday,9,25.7,200
-Hai Phong,1,Tuesday,10,25.37,200
-Hai Phong,1,Tuesday,11,26.47,200
-Hai Phong,1,Tuesday,12,28.48,200
-Hai Phong,1,Tuesday,13,31.24,200
-Hai Phong,1,Tuesday,14,33.13,200
-Hai Phong,1,Tuesday,15,33.45,200
-Hai Phong,1,Tuesday,16,32.48,200
-Hai Phong,1,Tuesday,17,31.39,200
-Hai Phong,1,Tuesday,18,31.28,200
-Hai Phong,1,Tuesday,19,32.41,200
-Hai Phong,1,Tuesday,20,32.26,200
-Hai Phong,1,Tuesday,21,32.02,200
-Hai Phong,1,Tuesday,22,32.11,200
-Hai Phong,1,Tuesday,23,31.76,200
-Hai Phong,2,Wednesday,0,30.99,200
-Hai Phong,2,Wednesday,1,30.75,200
-Hai Phong,2,Wednesday,2,30.91,200
-Hai Phong,2,Wednesday,3,31.1,200
-Hai Phong,2,Wednesday,4,31.14,200
-Hai Phong,2,Wednesday,5,31.2,200
-Hai Phong,2,Wednesday,6,32.02,200
-Hai Phong,2,Wednesday,7,30.1,200
-Hai Phong,2,Wednesday,8,27.26,200
-Hai Phong,2,Wednesday,9,24.99,200
-Hai Phong,2,Wednesday,10,24.73,200
-Hai Phong,2,Wednesday,11,26.34,200
-Hai Phong,2,Wednesday,12,29.16,200
-Hai Phong,2,Wednesday,13,32.01,200
-Hai Phong,2,Wednesday,14,33.9,200
-Hai Phong,2,Wednesday,15,34.15,200
-Hai Phong,2,Wednesday,16,32.93,200
-Hai Phong,2,Wednesday,17,31.61,200
-Hai Phong,2,Wednesday,18,31.26,200
-Hai Phong,2,Wednesday,19,32.0,200
-Hai Phong,2,Wednesday,20,32.18,200
-Hai Phong,2,Wednesday,21,31.86,200
-Hai Phong,2,Wednesday,22,31.91,200
-Hai Phong,2,Wednesday,23,31.77,200
-Hai Phong,3,Thursday,0,31.4,200
-Hai Phong,3,Thursday,1,31.57,200
-Hai Phong,3,Thursday,2,31.89,200
-Hai Phong,3,Thursday,3,31.99,200
-Hai Phong,3,Thursday,4,31.94,200
-Hai Phong,3,Thursday,5,31.92,200
-Hai Phong,3,Thursday,6,32.49,200
-Hai Phong,3,Thursday,7,30.29,200
-Hai Phong,3,Thursday,8,27.19,200
-Hai Phong,3,Thursday,9,25.57,200
-Hai Phong,3,Thursday,10,25.5,200
-Hai Phong,3,Thursday,11,26.99,200
-Hai Phong,3,Thursday,12,29.22,200
-Hai Phong,3,Thursday,13,31.67,200
-Hai Phong,3,Thursday,14,33.66,200
-Hai Phong,3,Thursday,15,34.02,200
-Hai Phong,3,Thursday,16,32.68,200
-Hai Phong,3,Thursday,17,31.61,200
-Hai Phong,3,Thursday,18,31.71,200
-Hai Phong,3,Thursday,19,33.36,200
-Hai Phong,3,Thursday,20,33.44,200
-Hai Phong,3,Thursday,21,33.43,200
-Hai Phong,3,Thursday,22,33.4,200
-Hai Phong,3,Thursday,23,33.27,200
-Hai Phong,4,Friday,0,32.72,200
-Hai Phong,4,Friday,1,32.62,200
-Hai Phong,4,Friday,2,32.48,200
-Hai Phong,4,Friday,3,32.24,200
-Hai Phong,4,Friday,4,32.1,200
-Hai Phong,4,Friday,5,32.1,200
-Hai Phong,4,Friday,6,32.37,200
-Hai Phong,4,Friday,7,30.59,200
-Hai Phong,4,Friday,8,27.19,200
-Hai Phong,4,Friday,9,25.03,200
-Hai Phong,4,Friday,10,25.17,200
-Hai Phong,4,Friday,11,26.68,200
-Hai Phong,4,Friday,12,29.24,200
-Hai Phong,4,Friday,13,32.42,200
-Hai Phong,4,Friday,14,33.68,200
-Hai Phong,4,Friday,15,34.75,200
-Hai Phong,4,Friday,16,34.51,200
-Hai Phong,4,Friday,17,32.85,200
-Hai Phong,4,Friday,18,32.12,200
-Hai Phong,4,Friday,19,32.14,200
-Hai Phong,4,Friday,20,31.69,200
-Hai Phong,4,Friday,21,31.07,200
-Hai Phong,4,Friday,22,31.17,200
-Hai Phong,4,Friday,23,31.04,200
-Hai Phong,5,Saturday,0,30.56,200
-Hai Phong,5,Saturday,1,30.8,200
-Hai Phong,5,Saturday,2,31.19,200
-Hai Phong,5,Saturday,3,31.47,200
-Hai Phong,5,Saturday,4,31.62,200
-Hai Phong,5,Saturday,5,31.62,200
-Hai Phong,5,Saturday,6,31.92,200
-Hai Phong,5,Saturday,7,29.98,200
-Hai Phong,5,Saturday,8,26.86,200
-Hai Phong,5,Saturday,9,24.88,200
-Hai Phong,5,Saturday,10,24.83,200
-Hai Phong,5,Saturday,11,26.59,200
-Hai Phong,5,Saturday,12,29.46,200
-Hai Phong,5,Saturday,13,32.22,200
-Hai Phong,5,Saturday,14,34.18,200
-Hai Phong,5,Saturday,15,34.39,200
-Hai Phong,5,Saturday,16,32.94,200
-Hai Phong,5,Saturday,17,31.6,200
-Hai Phong,5,Saturday,18,31.18,200
-Hai Phong,5,Saturday,19,32.77,200
-Hai Phong,5,Saturday,20,32.89,200
-Hai Phong,5,Saturday,21,32.99,200
-Hai Phong,5,Saturday,22,33.54,200
-Hai Phong,5,Saturday,23,33.83,200
-Hai Phong,6,Sunday,0,33.86,200
-Hai Phong,6,Sunday,1,33.88,200
-Hai Phong,6,Sunday,2,34.05,200
-Hai Phong,6,Sunday,3,34.21,200
-Hai Phong,6,Sunday,4,34.11,200
-Hai Phong,6,Sunday,5,34.18,200
-Hai Phong,6,Sunday,6,34.59,200
-Hai Phong,6,Sunday,7,32.48,200
-Hai Phong,6,Sunday,8,28.72,200
-Hai Phong,6,Sunday,9,25.97,200
-Hai Phong,6,Sunday,10,25.68,200
-Hai Phong,6,Sunday,11,27.34,200
-Hai Phong,6,Sunday,12,29.88,200
-Hai Phong,6,Sunday,13,32.52,200
-Hai Phong,6,Sunday,14,33.96,200
-Hai Phong,6,Sunday,15,34.04,200
-Hai Phong,6,Sunday,16,32.65,200
-Hai Phong,6,Sunday,17,31.35,200
-Hai Phong,6,Sunday,18,30.97,200
-Hai Phong,6,Sunday,19,31.77,200
-Hai Phong,6,Sunday,20,31.46,200
-Hai Phong,6,Sunday,21,31.1,200
-Hai Phong,6,Sunday,22,31.29,200
-Hai Phong,6,Sunday,23,31.34,200
-Hanoi,0,Monday,0,54.42,200
-Hanoi,0,Monday,1,52.87,200
-Hanoi,0,Monday,2,51.67,200
-Hanoi,0,Monday,3,50.7,200
-Hanoi,0,Monday,4,49.59,200
-Hanoi,0,Monday,5,48.32,200
-Hanoi,0,Monday,6,48.17,200
-Hanoi,0,Monday,7,47.13,200
-Hanoi,0,Monday,8,43.48,200
-Hanoi,0,Monday,9,38.59,200
-Hanoi,0,Monday,10,36.0,200
-Hanoi,0,Monday,11,35.45,200
-Hanoi,0,Monday,12,36.11,200
-Hanoi,0,Monday,13,36.93,200
-Hanoi,0,Monday,14,37.64,200
-Hanoi,0,Monday,15,38.02,200
-Hanoi,0,Monday,16,38.45,200
-Hanoi,0,Monday,17,41.27,200
-Hanoi,0,Monday,18,48.36,200
-Hanoi,0,Monday,19,55.62,200
-Hanoi,0,Monday,20,57.76,200
-Hanoi,0,Monday,21,57.52,200
-Hanoi,0,Monday,22,57.23,200
-Hanoi,0,Monday,23,55.59,200
-Hanoi,1,Tuesday,0,52.76,200
-Hanoi,1,Tuesday,1,50.82,200
-Hanoi,1,Tuesday,2,49.36,200
-Hanoi,1,Tuesday,3,48.21,200
-Hanoi,1,Tuesday,4,47.38,200
-Hanoi,1,Tuesday,5,46.63,200
-Hanoi,1,Tuesday,6,47.02,200
-Hanoi,1,Tuesday,7,46.84,200
-Hanoi,1,Tuesday,8,43.37,200
-Hanoi,1,Tuesday,9,39.11,200
-Hanoi,1,Tuesday,10,36.8,200
-Hanoi,1,Tuesday,11,36.55,200
-Hanoi,1,Tuesday,12,37.11,200
-Hanoi,1,Tuesday,13,37.77,200
-Hanoi,1,Tuesday,14,38.39,200
-Hanoi,1,Tuesday,15,38.66,200
-Hanoi,1,Tuesday,16,39.13,200
-Hanoi,1,Tuesday,17,42.27,200
-Hanoi,1,Tuesday,18,49.52,200
-Hanoi,1,Tuesday,19,56.78,200
-Hanoi,1,Tuesday,20,59.24,200
-Hanoi,1,Tuesday,21,58.81,200
-Hanoi,1,Tuesday,22,58.51,200
-Hanoi,1,Tuesday,23,56.94,200
-Hanoi,2,Wednesday,0,53.96,200
-Hanoi,2,Wednesday,1,51.98,200
-Hanoi,2,Wednesday,2,50.08,200
-Hanoi,2,Wednesday,3,48.17,200
-Hanoi,2,Wednesday,4,46.62,200
-Hanoi,2,Wednesday,5,45.77,200
-Hanoi,2,Wednesday,6,45.97,200
-Hanoi,2,Wednesday,7,45.12,200
-Hanoi,2,Wednesday,8,41.44,200
-Hanoi,2,Wednesday,9,37.55,200
-Hanoi,2,Wednesday,10,35.73,200
-Hanoi,2,Wednesday,11,35.44,200
-Hanoi,2,Wednesday,12,35.93,200
-Hanoi,2,Wednesday,13,36.61,200
-Hanoi,2,Wednesday,14,37.07,200
-Hanoi,2,Wednesday,15,37.49,200
-Hanoi,2,Wednesday,16,37.76,200
-Hanoi,2,Wednesday,17,40.68,200
-Hanoi,2,Wednesday,18,48.06,200
-Hanoi,2,Wednesday,19,56.34,200
-Hanoi,2,Wednesday,20,59.64,200
-Hanoi,2,Wednesday,21,60.02,200
-Hanoi,2,Wednesday,22,59.89,200
-Hanoi,2,Wednesday,23,58.62,200
-Hanoi,3,Thursday,0,55.92,200
-Hanoi,3,Thursday,1,53.74,200
-Hanoi,3,Thursday,2,51.46,200
-Hanoi,3,Thursday,3,49.91,200
-Hanoi,3,Thursday,4,48.9,200
-Hanoi,3,Thursday,5,48.04,200
-Hanoi,3,Thursday,6,48.75,200
-Hanoi,3,Thursday,7,48.72,200
-Hanoi,3,Thursday,8,44.1,200
-Hanoi,3,Thursday,9,39.5,200
-Hanoi,3,Thursday,10,36.92,200
-Hanoi,3,Thursday,11,35.9,200
-Hanoi,3,Thursday,12,36.03,200
-Hanoi,3,Thursday,13,36.66,200
-Hanoi,3,Thursday,14,37.18,200
-Hanoi,3,Thursday,15,37.24,200
-Hanoi,3,Thursday,16,37.59,200
-Hanoi,3,Thursday,17,40.38,200
-Hanoi,3,Thursday,18,47.2,200
-Hanoi,3,Thursday,19,55.14,200
-Hanoi,3,Thursday,20,57.94,200
-Hanoi,3,Thursday,21,58.13,200
-Hanoi,3,Thursday,22,58.01,200
-Hanoi,3,Thursday,23,56.78,200
-Hanoi,4,Friday,0,54.08,200
-Hanoi,4,Friday,1,52.04,200
-Hanoi,4,Friday,2,49.9,200
-Hanoi,4,Friday,3,48.33,200
-Hanoi,4,Friday,4,47.12,200
-Hanoi,4,Friday,5,46.36,200
-Hanoi,4,Friday,6,46.86,200
-Hanoi,4,Friday,7,47.53,200
-Hanoi,4,Friday,8,43.42,200
-Hanoi,4,Friday,9,38.6,200
-Hanoi,4,Friday,10,36.03,200
-Hanoi,4,Friday,11,34.96,200
-Hanoi,4,Friday,12,35.07,200
-Hanoi,4,Friday,13,35.62,200
-Hanoi,4,Friday,14,36.06,200
-Hanoi,4,Friday,15,36.39,200
-Hanoi,4,Friday,16,36.9,200
-Hanoi,4,Friday,17,40.32,200
-Hanoi,4,Friday,18,47.12,200
-Hanoi,4,Friday,19,53.58,200
-Hanoi,4,Friday,20,54.75,200
-Hanoi,4,Friday,21,53.94,200
-Hanoi,4,Friday,22,53.78,200
-Hanoi,4,Friday,23,53.02,200
-Hanoi,5,Saturday,0,51.08,200
-Hanoi,5,Saturday,1,49.87,200
-Hanoi,5,Saturday,2,48.75,200
-Hanoi,5,Saturday,3,47.72,200
-Hanoi,5,Saturday,4,46.74,200
-Hanoi,5,Saturday,5,46.02,200
-Hanoi,5,Saturday,6,46.6,200
-Hanoi,5,Saturday,7,46.46,200
-Hanoi,5,Saturday,8,41.98,200
-Hanoi,5,Saturday,9,37.35,200
-Hanoi,5,Saturday,10,35.04,200
-Hanoi,5,Saturday,11,34.35,200
-Hanoi,5,Saturday,12,34.49,200
-Hanoi,5,Saturday,13,34.86,200
-Hanoi,5,Saturday,14,35.1,200
-Hanoi,5,Saturday,15,35.03,200
-Hanoi,5,Saturday,16,35.07,200
-Hanoi,5,Saturday,17,38.21,200
-Hanoi,5,Saturday,18,44.86,200
-Hanoi,5,Saturday,19,53.11,200
-Hanoi,5,Saturday,20,55.6,200
-Hanoi,5,Saturday,21,55.67,200
-Hanoi,5,Saturday,22,55.79,200
-Hanoi,5,Saturday,23,55.27,200
-Hanoi,6,Sunday,0,53.28,200
-Hanoi,6,Sunday,1,51.67,200
-Hanoi,6,Sunday,2,50.53,200
-Hanoi,6,Sunday,3,49.52,200
-Hanoi,6,Sunday,4,48.28,200
-Hanoi,6,Sunday,5,47.29,200
-Hanoi,6,Sunday,6,47.24,200
-Hanoi,6,Sunday,7,47.07,200
-Hanoi,6,Sunday,8,42.84,200
-Hanoi,6,Sunday,9,37.76,200
-Hanoi,6,Sunday,10,34.95,200
-Hanoi,6,Sunday,11,34.12,200
-Hanoi,6,Sunday,12,34.51,200
-Hanoi,6,Sunday,13,35.02,200
-Hanoi,6,Sunday,14,35.51,200
-Hanoi,6,Sunday,15,35.68,200
-Hanoi,6,Sunday,16,36.11,200
-Hanoi,6,Sunday,17,39.44,200
-Hanoi,6,Sunday,18,46.57,200
-Hanoi,6,Sunday,19,53.98,200
-Hanoi,6,Sunday,20,56.68,200
-Hanoi,6,Sunday,21,57.16,200
-Hanoi,6,Sunday,22,57.59,200
-Hanoi,6,Sunday,23,56.62,200
-Ho Chi Minh City,0,Monday,0,29.94,200
-Ho Chi Minh City,0,Monday,1,29.27,200
-Ho Chi Minh City,0,Monday,2,28.64,200
-Ho Chi Minh City,0,Monday,3,28.05,200
-Ho Chi Minh City,0,Monday,4,27.94,200
-Ho Chi Minh City,0,Monday,5,28.18,200
-Ho Chi Minh City,0,Monday,6,29.51,200
-Ho Chi Minh City,0,Monday,7,29.34,200
-Ho Chi Minh City,0,Monday,8,25.65,200
-Ho Chi Minh City,0,Monday,9,22.72,200
-Ho Chi Minh City,0,Monday,10,21.6,200
-Ho Chi Minh City,0,Monday,11,21.34,200
-Ho Chi Minh City,0,Monday,12,21.5,200
-Ho Chi Minh City,0,Monday,13,21.77,200
-Ho Chi Minh City,0,Monday,14,22.27,200
-Ho Chi Minh City,0,Monday,15,22.19,200
-Ho Chi Minh City,0,Monday,16,22.15,200
-Ho Chi Minh City,0,Monday,17,23.21,200
-Ho Chi Minh City,0,Monday,18,26.07,200
-Ho Chi Minh City,0,Monday,19,32.62,200
-Ho Chi Minh City,0,Monday,20,32.15,200
-Ho Chi Minh City,0,Monday,21,32.14,200
-Ho Chi Minh City,0,Monday,22,32.57,200
-Ho Chi Minh City,0,Monday,23,32.2,200
-Ho Chi Minh City,1,Tuesday,0,30.59,200
-Ho Chi Minh City,1,Tuesday,1,29.17,200
-Ho Chi Minh City,1,Tuesday,2,28.1,200
-Ho Chi Minh City,1,Tuesday,3,27.64,200
-Ho Chi Minh City,1,Tuesday,4,27.72,200
-Ho Chi Minh City,1,Tuesday,5,28.26,200
-Ho Chi Minh City,1,Tuesday,6,29.99,200
-Ho Chi Minh City,1,Tuesday,7,29.28,200
-Ho Chi Minh City,1,Tuesday,8,25.65,200
-Ho Chi Minh City,1,Tuesday,9,23.23,200
-Ho Chi Minh City,1,Tuesday,10,22.22,200
-Ho Chi Minh City,1,Tuesday,11,22.21,200
-Ho Chi Minh City,1,Tuesday,12,22.4,200
-Ho Chi Minh City,1,Tuesday,13,22.83,200
-Ho Chi Minh City,1,Tuesday,14,23.02,200
-Ho Chi Minh City,1,Tuesday,15,23.04,200
-Ho Chi Minh City,1,Tuesday,16,22.92,200
-Ho Chi Minh City,1,Tuesday,17,23.81,200
-Ho Chi Minh City,1,Tuesday,18,26.68,200
-Ho Chi Minh City,1,Tuesday,19,32.83,200
-Ho Chi Minh City,1,Tuesday,20,33.08,200
-Ho Chi Minh City,1,Tuesday,21,32.97,200
-Ho Chi Minh City,1,Tuesday,22,33.37,200
-Ho Chi Minh City,1,Tuesday,23,32.47,200
-Ho Chi Minh City,2,Wednesday,0,30.66,200
-Ho Chi Minh City,2,Wednesday,1,29.2,200
-Ho Chi Minh City,2,Wednesday,2,28.48,200
-Ho Chi Minh City,2,Wednesday,3,28.34,200
-Ho Chi Minh City,2,Wednesday,4,28.47,200
-Ho Chi Minh City,2,Wednesday,5,28.95,200
-Ho Chi Minh City,2,Wednesday,6,30.81,200
-Ho Chi Minh City,2,Wednesday,7,30.53,200
-Ho Chi Minh City,2,Wednesday,8,26.36,200
-Ho Chi Minh City,2,Wednesday,9,23.32,200
-Ho Chi Minh City,2,Wednesday,10,22.06,200
-Ho Chi Minh City,2,Wednesday,11,21.83,200
-Ho Chi Minh City,2,Wednesday,12,22.05,200
-Ho Chi Minh City,2,Wednesday,13,22.42,200
-Ho Chi Minh City,2,Wednesday,14,22.75,200
-Ho Chi Minh City,2,Wednesday,15,22.78,200
-Ho Chi Minh City,2,Wednesday,16,22.68,200
-Ho Chi Minh City,2,Wednesday,17,23.46,200
-Ho Chi Minh City,2,Wednesday,18,26.21,200
-Ho Chi Minh City,2,Wednesday,19,31.39,200
-Ho Chi Minh City,2,Wednesday,20,31.52,200
-Ho Chi Minh City,2,Wednesday,21,31.16,200
-Ho Chi Minh City,2,Wednesday,22,31.01,200
-Ho Chi Minh City,2,Wednesday,23,30.41,200
-Ho Chi Minh City,3,Thursday,0,28.84,200
-Ho Chi Minh City,3,Thursday,1,27.82,200
-Ho Chi Minh City,3,Thursday,2,27.27,200
-Ho Chi Minh City,3,Thursday,3,27.16,200
-Ho Chi Minh City,3,Thursday,4,27.12,200
-Ho Chi Minh City,3,Thursday,5,27.35,200
-Ho Chi Minh City,3,Thursday,6,28.89,200
-Ho Chi Minh City,3,Thursday,7,28.59,200
-Ho Chi Minh City,3,Thursday,8,25.13,200
-Ho Chi Minh City,3,Thursday,9,22.45,200
-Ho Chi Minh City,3,Thursday,10,21.11,200
-Ho Chi Minh City,3,Thursday,11,20.84,200
-Ho Chi Minh City,3,Thursday,12,21.12,200
-Ho Chi Minh City,3,Thursday,13,21.47,200
-Ho Chi Minh City,3,Thursday,14,21.75,200
-Ho Chi Minh City,3,Thursday,15,21.82,200
-Ho Chi Minh City,3,Thursday,16,21.86,200
-Ho Chi Minh City,3,Thursday,17,22.78,200
-Ho Chi Minh City,3,Thursday,18,25.66,200
-Ho Chi Minh City,3,Thursday,19,30.02,200
-Ho Chi Minh City,3,Thursday,20,30.02,200
-Ho Chi Minh City,3,Thursday,21,30.09,200
-Ho Chi Minh City,3,Thursday,22,30.43,200
-Ho Chi Minh City,3,Thursday,23,29.85,200
-Ho Chi Minh City,4,Friday,0,28.15,200
-Ho Chi Minh City,4,Friday,1,27.03,200
-Ho Chi Minh City,4,Friday,2,26.54,200
-Ho Chi Minh City,4,Friday,3,26.62,200
-Ho Chi Minh City,4,Friday,4,26.84,200
-Ho Chi Minh City,4,Friday,5,27.47,200
-Ho Chi Minh City,4,Friday,6,29.32,200
-Ho Chi Minh City,4,Friday,7,29.05,200
-Ho Chi Minh City,4,Friday,8,25.04,200
-Ho Chi Minh City,4,Friday,9,22.47,200
-Ho Chi Minh City,4,Friday,10,21.36,200
-Ho Chi Minh City,4,Friday,11,21.22,200
-Ho Chi Minh City,4,Friday,12,21.62,200
-Ho Chi Minh City,4,Friday,13,22.07,200
-Ho Chi Minh City,4,Friday,14,22.43,200
-Ho Chi Minh City,4,Friday,15,22.54,200
-Ho Chi Minh City,4,Friday,16,22.56,200
-Ho Chi Minh City,4,Friday,17,23.43,200
-Ho Chi Minh City,4,Friday,18,26.45,200
-Ho Chi Minh City,4,Friday,19,31.16,200
-Ho Chi Minh City,4,Friday,20,31.18,200
-Ho Chi Minh City,4,Friday,21,30.98,200
-Ho Chi Minh City,4,Friday,22,30.91,200
-Ho Chi Minh City,4,Friday,23,30.43,200
-Ho Chi Minh City,5,Saturday,0,29.14,200
-Ho Chi Minh City,5,Saturday,1,28.25,200
-Ho Chi Minh City,5,Saturday,2,27.68,200
-Ho Chi Minh City,5,Saturday,3,27.48,200
-Ho Chi Minh City,5,Saturday,4,27.51,200
-Ho Chi Minh City,5,Saturday,5,27.88,200
-Ho Chi Minh City,5,Saturday,6,29.71,200
-Ho Chi Minh City,5,Saturday,7,29.79,200
-Ho Chi Minh City,5,Saturday,8,25.68,200
-Ho Chi Minh City,5,Saturday,9,22.79,200
-Ho Chi Minh City,5,Saturday,10,21.56,200
-Ho Chi Minh City,5,Saturday,11,21.51,200
-Ho Chi Minh City,5,Saturday,12,21.83,200
-Ho Chi Minh City,5,Saturday,13,22.41,200
-Ho Chi Minh City,5,Saturday,14,23.02,200
-Ho Chi Minh City,5,Saturday,15,23.11,200
-Ho Chi Minh City,5,Saturday,16,23.02,200
-Ho Chi Minh City,5,Saturday,17,23.72,200
-Ho Chi Minh City,5,Saturday,18,26.28,200
-Ho Chi Minh City,5,Saturday,19,31.28,200
-Ho Chi Minh City,5,Saturday,20,31.2,200
-Ho Chi Minh City,5,Saturday,21,31.16,200
-Ho Chi Minh City,5,Saturday,22,31.63,200
-Ho Chi Minh City,5,Saturday,23,31.56,200
-Ho Chi Minh City,6,Sunday,0,30.6,200
-Ho Chi Minh City,6,Sunday,1,29.77,200
-Ho Chi Minh City,6,Sunday,2,29.13,200
-Ho Chi Minh City,6,Sunday,3,28.9,200
-Ho Chi Minh City,6,Sunday,4,28.75,200
-Ho Chi Minh City,6,Sunday,5,29.31,200
-Ho Chi Minh City,6,Sunday,6,31.09,200
-Ho Chi Minh City,6,Sunday,7,29.69,200
-Ho Chi Minh City,6,Sunday,8,25.43,200
-Ho Chi Minh City,6,Sunday,9,22.34,200
-Ho Chi Minh City,6,Sunday,10,21.11,200
-Ho Chi Minh City,6,Sunday,11,21.1,200
-Ho Chi Minh City,6,Sunday,12,21.54,200
-Ho Chi Minh City,6,Sunday,13,22.03,200
-Ho Chi Minh City,6,Sunday,14,22.37,200
-Ho Chi Minh City,6,Sunday,15,22.24,200
-Ho Chi Minh City,6,Sunday,16,21.94,200
-Ho Chi Minh City,6,Sunday,17,22.96,200
-Ho Chi Minh City,6,Sunday,18,25.7,200
-Ho Chi Minh City,6,Sunday,19,30.8,200
-Ho Chi Minh City,6,Sunday,20,31.2,200
-Ho Chi Minh City,6,Sunday,21,31.33,200
-Ho Chi Minh City,6,Sunday,22,31.63,200
-Ho Chi Minh City,6,Sunday,23,31.22,200
+city,year,day_of_week,day_name,hour,mean_pm2_5,n_obs
+Da Nang,2023,0,Monday,0,19.11,52
+Da Nang,2023,0,Monday,1,18.83,52
+Da Nang,2023,0,Monday,2,18.56,52
+Da Nang,2023,0,Monday,3,18.28,52
+Da Nang,2023,0,Monday,4,18.09,52
+Da Nang,2023,0,Monday,5,17.9,52
+Da Nang,2023,0,Monday,6,17.99,52
+Da Nang,2023,0,Monday,7,18.58,52
+Da Nang,2023,0,Monday,8,19.15,52
+Da Nang,2023,0,Monday,9,20.24,52
+Da Nang,2023,0,Monday,10,21.86,52
+Da Nang,2023,0,Monday,11,23.94,52
+Da Nang,2023,0,Monday,12,25.53,52
+Da Nang,2023,0,Monday,13,25.91,52
+Da Nang,2023,0,Monday,14,24.72,52
+Da Nang,2023,0,Monday,15,22.49,52
+Da Nang,2023,0,Monday,16,20.5,52
+Da Nang,2023,0,Monday,17,19.12,52
+Da Nang,2023,0,Monday,18,18.13,52
+Da Nang,2023,0,Monday,19,18.52,52
+Da Nang,2023,0,Monday,20,18.37,52
+Da Nang,2023,0,Monday,21,18.11,52
+Da Nang,2023,0,Monday,22,18.02,52
+Da Nang,2023,0,Monday,23,17.71,52
+Da Nang,2023,1,Tuesday,0,17.62,52
+Da Nang,2023,1,Tuesday,1,17.59,52
+Da Nang,2023,1,Tuesday,2,17.57,52
+Da Nang,2023,1,Tuesday,3,17.67,52
+Da Nang,2023,1,Tuesday,4,17.68,52
+Da Nang,2023,1,Tuesday,5,17.91,52
+Da Nang,2023,1,Tuesday,6,18.18,52
+Da Nang,2023,1,Tuesday,7,18.45,52
+Da Nang,2023,1,Tuesday,8,19.29,52
+Da Nang,2023,1,Tuesday,9,19.94,52
+Da Nang,2023,1,Tuesday,10,21.41,52
+Da Nang,2023,1,Tuesday,11,23.61,52
+Da Nang,2023,1,Tuesday,12,24.97,52
+Da Nang,2023,1,Tuesday,13,25.03,52
+Da Nang,2023,1,Tuesday,14,23.36,52
+Da Nang,2023,1,Tuesday,15,21.07,52
+Da Nang,2023,1,Tuesday,16,19.02,52
+Da Nang,2023,1,Tuesday,17,17.83,52
+Da Nang,2023,1,Tuesday,18,17.09,52
+Da Nang,2023,1,Tuesday,19,17.91,52
+Da Nang,2023,1,Tuesday,20,17.79,52
+Da Nang,2023,1,Tuesday,21,17.75,52
+Da Nang,2023,1,Tuesday,22,17.83,52
+Da Nang,2023,1,Tuesday,23,17.78,52
+Da Nang,2023,2,Wednesday,0,17.54,52
+Da Nang,2023,2,Wednesday,1,17.43,52
+Da Nang,2023,2,Wednesday,2,17.36,52
+Da Nang,2023,2,Wednesday,3,17.31,52
+Da Nang,2023,2,Wednesday,4,17.24,52
+Da Nang,2023,2,Wednesday,5,17.16,52
+Da Nang,2023,2,Wednesday,6,17.3,52
+Da Nang,2023,2,Wednesday,7,18.57,52
+Da Nang,2023,2,Wednesday,8,19.62,52
+Da Nang,2023,2,Wednesday,9,20.69,52
+Da Nang,2023,2,Wednesday,10,22.84,52
+Da Nang,2023,2,Wednesday,11,25.45,52
+Da Nang,2023,2,Wednesday,12,27.66,52
+Da Nang,2023,2,Wednesday,13,27.76,52
+Da Nang,2023,2,Wednesday,14,25.7,52
+Da Nang,2023,2,Wednesday,15,22.7,52
+Da Nang,2023,2,Wednesday,16,20.36,52
+Da Nang,2023,2,Wednesday,17,18.9,52
+Da Nang,2023,2,Wednesday,18,17.83,52
+Da Nang,2023,2,Wednesday,19,17.73,52
+Da Nang,2023,2,Wednesday,20,17.53,52
+Da Nang,2023,2,Wednesday,21,17.7,52
+Da Nang,2023,2,Wednesday,22,17.89,52
+Da Nang,2023,2,Wednesday,23,18.11,52
+Da Nang,2023,3,Thursday,0,18.51,52
+Da Nang,2023,3,Thursday,1,18.39,52
+Da Nang,2023,3,Thursday,2,18.28,52
+Da Nang,2023,3,Thursday,3,17.97,52
+Da Nang,2023,3,Thursday,4,17.63,52
+Da Nang,2023,3,Thursday,5,17.22,52
+Da Nang,2023,3,Thursday,6,17.34,52
+Da Nang,2023,3,Thursday,7,18.04,52
+Da Nang,2023,3,Thursday,8,19.27,52
+Da Nang,2023,3,Thursday,9,20.56,52
+Da Nang,2023,3,Thursday,10,22.96,52
+Da Nang,2023,3,Thursday,11,26.36,52
+Da Nang,2023,3,Thursday,12,29.77,52
+Da Nang,2023,3,Thursday,13,30.95,52
+Da Nang,2023,3,Thursday,14,28.95,52
+Da Nang,2023,3,Thursday,15,25.6,52
+Da Nang,2023,3,Thursday,16,22.52,52
+Da Nang,2023,3,Thursday,17,20.33,52
+Da Nang,2023,3,Thursday,18,18.96,52
+Da Nang,2023,3,Thursday,19,19.81,52
+Da Nang,2023,3,Thursday,20,19.17,52
+Da Nang,2023,3,Thursday,21,19.03,52
+Da Nang,2023,3,Thursday,22,19.11,52
+Da Nang,2023,3,Thursday,23,19.09,52
+Da Nang,2023,4,Friday,0,19.18,52
+Da Nang,2023,4,Friday,1,19.08,52
+Da Nang,2023,4,Friday,2,19.1,52
+Da Nang,2023,4,Friday,3,18.91,52
+Da Nang,2023,4,Friday,4,18.66,52
+Da Nang,2023,4,Friday,5,18.46,52
+Da Nang,2023,4,Friday,6,18.46,52
+Da Nang,2023,4,Friday,7,18.25,52
+Da Nang,2023,4,Friday,8,18.56,52
+Da Nang,2023,4,Friday,9,19.43,52
+Da Nang,2023,4,Friday,10,21.47,52
+Da Nang,2023,4,Friday,11,24.68,52
+Da Nang,2023,4,Friday,12,28.09,52
+Da Nang,2023,4,Friday,13,29.36,52
+Da Nang,2023,4,Friday,14,27.6,52
+Da Nang,2023,4,Friday,15,24.54,52
+Da Nang,2023,4,Friday,16,21.87,52
+Da Nang,2023,4,Friday,17,20.28,52
+Da Nang,2023,4,Friday,18,19.04,52
+Da Nang,2023,4,Friday,19,18.54,52
+Da Nang,2023,4,Friday,20,17.62,52
+Da Nang,2023,4,Friday,21,17.4,52
+Da Nang,2023,4,Friday,22,17.41,52
+Da Nang,2023,4,Friday,23,17.49,52
+Da Nang,2023,5,Saturday,0,17.45,52
+Da Nang,2023,5,Saturday,1,17.53,52
+Da Nang,2023,5,Saturday,2,17.71,52
+Da Nang,2023,5,Saturday,3,17.96,52
+Da Nang,2023,5,Saturday,4,18.18,52
+Da Nang,2023,5,Saturday,5,18.3,52
+Da Nang,2023,5,Saturday,6,18.74,52
+Da Nang,2023,5,Saturday,7,18.87,52
+Da Nang,2023,5,Saturday,8,19.92,52
+Da Nang,2023,5,Saturday,9,20.96,52
+Da Nang,2023,5,Saturday,10,22.8,52
+Da Nang,2023,5,Saturday,11,25.52,52
+Da Nang,2023,5,Saturday,12,28.42,52
+Da Nang,2023,5,Saturday,13,29.39,52
+Da Nang,2023,5,Saturday,14,26.64,52
+Da Nang,2023,5,Saturday,15,23.85,52
+Da Nang,2023,5,Saturday,16,21.27,52
+Da Nang,2023,5,Saturday,17,19.37,52
+Da Nang,2023,5,Saturday,18,17.94,52
+Da Nang,2023,5,Saturday,19,20.18,52
+Da Nang,2023,5,Saturday,20,19.57,52
+Da Nang,2023,5,Saturday,21,19.25,52
+Da Nang,2023,5,Saturday,22,19.13,52
+Da Nang,2023,5,Saturday,23,19.02,52
+Da Nang,2023,6,Sunday,0,19.02,53
+Da Nang,2023,6,Sunday,1,18.94,53
+Da Nang,2023,6,Sunday,2,18.63,53
+Da Nang,2023,6,Sunday,3,18.48,53
+Da Nang,2023,6,Sunday,4,18.46,53
+Da Nang,2023,6,Sunday,5,18.71,53
+Da Nang,2023,6,Sunday,6,19.02,53
+Da Nang,2023,6,Sunday,7,19.09,53
+Da Nang,2023,6,Sunday,8,19.69,53
+Da Nang,2023,6,Sunday,9,20.67,53
+Da Nang,2023,6,Sunday,10,22.26,53
+Da Nang,2023,6,Sunday,11,23.35,53
+Da Nang,2023,6,Sunday,12,24.6,53
+Da Nang,2023,6,Sunday,13,24.93,53
+Da Nang,2023,6,Sunday,14,23.83,53
+Da Nang,2023,6,Sunday,15,22.08,53
+Da Nang,2023,6,Sunday,16,20.63,53
+Da Nang,2023,6,Sunday,17,19.43,53
+Da Nang,2023,6,Sunday,18,18.83,53
+Da Nang,2023,6,Sunday,19,21.02,53
+Da Nang,2023,6,Sunday,20,20.55,53
+Da Nang,2023,6,Sunday,21,20.05,53
+Da Nang,2023,6,Sunday,22,19.64,53
+Da Nang,2023,6,Sunday,23,19.35,53
+Da Nang,2024,0,Monday,0,17.47,53
+Da Nang,2024,0,Monday,1,17.17,53
+Da Nang,2024,0,Monday,2,17.03,53
+Da Nang,2024,0,Monday,3,16.89,53
+Da Nang,2024,0,Monday,4,16.71,53
+Da Nang,2024,0,Monday,5,16.68,53
+Da Nang,2024,0,Monday,6,17.0,53
+Da Nang,2024,0,Monday,7,17.89,53
+Da Nang,2024,0,Monday,8,18.9,53
+Da Nang,2024,0,Monday,9,19.79,53
+Da Nang,2024,0,Monday,10,20.99,53
+Da Nang,2024,0,Monday,11,22.1,53
+Da Nang,2024,0,Monday,12,22.9,53
+Da Nang,2024,0,Monday,13,23.07,53
+Da Nang,2024,0,Monday,14,22.54,53
+Da Nang,2024,0,Monday,15,21.21,53
+Da Nang,2024,0,Monday,16,19.56,53
+Da Nang,2024,0,Monday,17,18.31,53
+Da Nang,2024,0,Monday,18,17.49,53
+Da Nang,2024,0,Monday,19,18.49,53
+Da Nang,2024,0,Monday,20,18.03,53
+Da Nang,2024,0,Monday,21,17.74,53
+Da Nang,2024,0,Monday,22,17.42,53
+Da Nang,2024,0,Monday,23,16.92,53
+Da Nang,2024,1,Tuesday,0,16.42,53
+Da Nang,2024,1,Tuesday,1,16.15,53
+Da Nang,2024,1,Tuesday,2,15.95,53
+Da Nang,2024,1,Tuesday,3,15.9,53
+Da Nang,2024,1,Tuesday,4,15.82,53
+Da Nang,2024,1,Tuesday,5,15.65,53
+Da Nang,2024,1,Tuesday,6,16.06,53
+Da Nang,2024,1,Tuesday,7,17.25,53
+Da Nang,2024,1,Tuesday,8,18.79,53
+Da Nang,2024,1,Tuesday,9,19.72,53
+Da Nang,2024,1,Tuesday,10,20.87,53
+Da Nang,2024,1,Tuesday,11,22.07,53
+Da Nang,2024,1,Tuesday,12,22.8,53
+Da Nang,2024,1,Tuesday,13,22.88,53
+Da Nang,2024,1,Tuesday,14,22.17,53
+Da Nang,2024,1,Tuesday,15,20.86,53
+Da Nang,2024,1,Tuesday,16,19.58,53
+Da Nang,2024,1,Tuesday,17,18.55,53
+Da Nang,2024,1,Tuesday,18,17.58,53
+Da Nang,2024,1,Tuesday,19,18.22,53
+Da Nang,2024,1,Tuesday,20,17.58,53
+Da Nang,2024,1,Tuesday,21,17.38,53
+Da Nang,2024,1,Tuesday,22,17.18,53
+Da Nang,2024,1,Tuesday,23,16.99,53
+Da Nang,2024,2,Wednesday,0,16.47,52
+Da Nang,2024,2,Wednesday,1,16.32,52
+Da Nang,2024,2,Wednesday,2,16.09,52
+Da Nang,2024,2,Wednesday,3,15.71,52
+Da Nang,2024,2,Wednesday,4,15.32,52
+Da Nang,2024,2,Wednesday,5,15.05,52
+Da Nang,2024,2,Wednesday,6,15.62,52
+Da Nang,2024,2,Wednesday,7,17.47,52
+Da Nang,2024,2,Wednesday,8,18.83,52
+Da Nang,2024,2,Wednesday,9,20.01,52
+Da Nang,2024,2,Wednesday,10,21.15,52
+Da Nang,2024,2,Wednesday,11,22.45,52
+Da Nang,2024,2,Wednesday,12,23.37,52
+Da Nang,2024,2,Wednesday,13,23.55,52
+Da Nang,2024,2,Wednesday,14,23.01,52
+Da Nang,2024,2,Wednesday,15,21.93,52
+Da Nang,2024,2,Wednesday,16,20.33,52
+Da Nang,2024,2,Wednesday,17,19.0,52
+Da Nang,2024,2,Wednesday,18,17.69,52
+Da Nang,2024,2,Wednesday,19,18.67,52
+Da Nang,2024,2,Wednesday,20,18.25,52
+Da Nang,2024,2,Wednesday,21,18.05,52
+Da Nang,2024,2,Wednesday,22,17.81,52
+Da Nang,2024,2,Wednesday,23,17.58,52
+Da Nang,2024,3,Thursday,0,17.13,52
+Da Nang,2024,3,Thursday,1,16.87,52
+Da Nang,2024,3,Thursday,2,16.45,52
+Da Nang,2024,3,Thursday,3,16.2,52
+Da Nang,2024,3,Thursday,4,15.97,52
+Da Nang,2024,3,Thursday,5,15.91,52
+Da Nang,2024,3,Thursday,6,16.27,52
+Da Nang,2024,3,Thursday,7,17.08,52
+Da Nang,2024,3,Thursday,8,18.6,52
+Da Nang,2024,3,Thursday,9,19.99,52
+Da Nang,2024,3,Thursday,10,21.61,52
+Da Nang,2024,3,Thursday,11,22.75,52
+Da Nang,2024,3,Thursday,12,23.39,52
+Da Nang,2024,3,Thursday,13,23.49,52
+Da Nang,2024,3,Thursday,14,22.95,52
+Da Nang,2024,3,Thursday,15,21.75,52
+Da Nang,2024,3,Thursday,16,20.21,52
+Da Nang,2024,3,Thursday,17,18.82,52
+Da Nang,2024,3,Thursday,18,17.86,52
+Da Nang,2024,3,Thursday,19,17.59,52
+Da Nang,2024,3,Thursday,20,17.16,52
+Da Nang,2024,3,Thursday,21,16.86,52
+Da Nang,2024,3,Thursday,22,16.72,52
+Da Nang,2024,3,Thursday,23,16.51,52
+Da Nang,2024,4,Friday,0,16.16,52
+Da Nang,2024,4,Friday,1,15.85,52
+Da Nang,2024,4,Friday,2,15.79,52
+Da Nang,2024,4,Friday,3,15.76,52
+Da Nang,2024,4,Friday,4,15.85,52
+Da Nang,2024,4,Friday,5,16.03,52
+Da Nang,2024,4,Friday,6,16.68,52
+Da Nang,2024,4,Friday,7,17.68,52
+Da Nang,2024,4,Friday,8,19.02,52
+Da Nang,2024,4,Friday,9,20.11,52
+Da Nang,2024,4,Friday,10,21.07,52
+Da Nang,2024,4,Friday,11,21.99,52
+Da Nang,2024,4,Friday,12,22.53,52
+Da Nang,2024,4,Friday,13,22.44,52
+Da Nang,2024,4,Friday,14,21.86,52
+Da Nang,2024,4,Friday,15,20.54,52
+Da Nang,2024,4,Friday,16,19.19,52
+Da Nang,2024,4,Friday,17,18.04,52
+Da Nang,2024,4,Friday,18,17.25,52
+Da Nang,2024,4,Friday,19,17.37,52
+Da Nang,2024,4,Friday,20,17.52,52
+Da Nang,2024,4,Friday,21,17.6,52
+Da Nang,2024,4,Friday,22,17.76,52
+Da Nang,2024,4,Friday,23,17.54,52
+Da Nang,2024,5,Saturday,0,17.36,52
+Da Nang,2024,5,Saturday,1,17.12,52
+Da Nang,2024,5,Saturday,2,17.2,52
+Da Nang,2024,5,Saturday,3,17.38,52
+Da Nang,2024,5,Saturday,4,17.43,52
+Da Nang,2024,5,Saturday,5,17.57,52
+Da Nang,2024,5,Saturday,6,18.28,52
+Da Nang,2024,5,Saturday,7,18.72,52
+Da Nang,2024,5,Saturday,8,20.66,52
+Da Nang,2024,5,Saturday,9,22.1,52
+Da Nang,2024,5,Saturday,10,23.72,52
+Da Nang,2024,5,Saturday,11,24.8,52
+Da Nang,2024,5,Saturday,12,25.22,52
+Da Nang,2024,5,Saturday,13,24.91,52
+Da Nang,2024,5,Saturday,14,23.39,52
+Da Nang,2024,5,Saturday,15,21.41,52
+Da Nang,2024,5,Saturday,16,19.78,52
+Da Nang,2024,5,Saturday,17,18.6,52
+Da Nang,2024,5,Saturday,18,17.69,52
+Da Nang,2024,5,Saturday,19,18.27,52
+Da Nang,2024,5,Saturday,20,18.47,52
+Da Nang,2024,5,Saturday,21,18.62,52
+Da Nang,2024,5,Saturday,22,18.93,52
+Da Nang,2024,5,Saturday,23,18.7,52
+Da Nang,2024,6,Sunday,0,18.42,52
+Da Nang,2024,6,Sunday,1,18.31,52
+Da Nang,2024,6,Sunday,2,18.29,52
+Da Nang,2024,6,Sunday,3,18.43,52
+Da Nang,2024,6,Sunday,4,18.23,52
+Da Nang,2024,6,Sunday,5,18.12,52
+Da Nang,2024,6,Sunday,6,18.66,52
+Da Nang,2024,6,Sunday,7,19.39,52
+Da Nang,2024,6,Sunday,8,20.85,52
+Da Nang,2024,6,Sunday,9,21.76,52
+Da Nang,2024,6,Sunday,10,23.12,52
+Da Nang,2024,6,Sunday,11,24.29,52
+Da Nang,2024,6,Sunday,12,25.13,52
+Da Nang,2024,6,Sunday,13,25.11,52
+Da Nang,2024,6,Sunday,14,24.12,52
+Da Nang,2024,6,Sunday,15,22.32,52
+Da Nang,2024,6,Sunday,16,20.58,52
+Da Nang,2024,6,Sunday,17,19.18,52
+Da Nang,2024,6,Sunday,18,17.9,52
+Da Nang,2024,6,Sunday,19,19.06,52
+Da Nang,2024,6,Sunday,20,18.69,52
+Da Nang,2024,6,Sunday,21,18.36,52
+Da Nang,2024,6,Sunday,22,18.18,52
+Da Nang,2024,6,Sunday,23,17.92,52
+Da Nang,2025,0,Monday,0,16.43,52
+Da Nang,2025,0,Monday,1,16.78,52
+Da Nang,2025,0,Monday,2,17.02,52
+Da Nang,2025,0,Monday,3,17.48,52
+Da Nang,2025,0,Monday,4,17.58,52
+Da Nang,2025,0,Monday,5,17.8,52
+Da Nang,2025,0,Monday,6,18.34,52
+Da Nang,2025,0,Monday,7,18.66,52
+Da Nang,2025,0,Monday,8,18.93,52
+Da Nang,2025,0,Monday,9,19.22,52
+Da Nang,2025,0,Monday,10,19.48,52
+Da Nang,2025,0,Monday,11,19.47,52
+Da Nang,2025,0,Monday,12,19.38,52
+Da Nang,2025,0,Monday,13,18.83,52
+Da Nang,2025,0,Monday,14,18.53,52
+Da Nang,2025,0,Monday,15,18.17,52
+Da Nang,2025,0,Monday,16,17.6,52
+Da Nang,2025,0,Monday,17,16.97,52
+Da Nang,2025,0,Monday,18,16.31,52
+Da Nang,2025,0,Monday,19,17.71,52
+Da Nang,2025,0,Monday,20,17.36,52
+Da Nang,2025,0,Monday,21,17.19,52
+Da Nang,2025,0,Monday,22,17.01,52
+Da Nang,2025,0,Monday,23,16.81,52
+Da Nang,2025,1,Tuesday,0,16.71,52
+Da Nang,2025,1,Tuesday,1,16.97,52
+Da Nang,2025,1,Tuesday,2,17.32,52
+Da Nang,2025,1,Tuesday,3,17.74,52
+Da Nang,2025,1,Tuesday,4,18.2,52
+Da Nang,2025,1,Tuesday,5,18.56,52
+Da Nang,2025,1,Tuesday,6,19.24,52
+Da Nang,2025,1,Tuesday,7,20.66,52
+Da Nang,2025,1,Tuesday,8,20.77,52
+Da Nang,2025,1,Tuesday,9,20.56,52
+Da Nang,2025,1,Tuesday,10,20.2,52
+Da Nang,2025,1,Tuesday,11,20.27,52
+Da Nang,2025,1,Tuesday,12,20.14,52
+Da Nang,2025,1,Tuesday,13,19.72,52
+Da Nang,2025,1,Tuesday,14,19.09,52
+Da Nang,2025,1,Tuesday,15,17.94,52
+Da Nang,2025,1,Tuesday,16,16.95,52
+Da Nang,2025,1,Tuesday,17,16.2,52
+Da Nang,2025,1,Tuesday,18,15.74,52
+Da Nang,2025,1,Tuesday,19,16.23,52
+Da Nang,2025,1,Tuesday,20,16.01,52
+Da Nang,2025,1,Tuesday,21,16.23,52
+Da Nang,2025,1,Tuesday,22,16.0,52
+Da Nang,2025,1,Tuesday,23,15.79,52
+Da Nang,2025,2,Wednesday,0,16.02,53
+Da Nang,2025,2,Wednesday,1,16.31,53
+Da Nang,2025,2,Wednesday,2,16.68,53
+Da Nang,2025,2,Wednesday,3,17.03,53
+Da Nang,2025,2,Wednesday,4,17.67,53
+Da Nang,2025,2,Wednesday,5,18.42,53
+Da Nang,2025,2,Wednesday,6,19.26,53
+Da Nang,2025,2,Wednesday,7,20.01,53
+Da Nang,2025,2,Wednesday,8,20.15,53
+Da Nang,2025,2,Wednesday,9,20.04,53
+Da Nang,2025,2,Wednesday,10,19.95,53
+Da Nang,2025,2,Wednesday,11,20.06,53
+Da Nang,2025,2,Wednesday,12,19.95,53
+Da Nang,2025,2,Wednesday,13,19.88,53
+Da Nang,2025,2,Wednesday,14,19.14,53
+Da Nang,2025,2,Wednesday,15,18.09,53
+Da Nang,2025,2,Wednesday,16,17.24,53
+Da Nang,2025,2,Wednesday,17,16.61,53
+Da Nang,2025,2,Wednesday,18,16.54,53
+Da Nang,2025,2,Wednesday,19,16.74,53
+Da Nang,2025,2,Wednesday,20,16.39,53
+Da Nang,2025,2,Wednesday,21,16.3,53
+Da Nang,2025,2,Wednesday,22,16.34,53
+Da Nang,2025,2,Wednesday,23,16.45,53
+Da Nang,2025,3,Thursday,0,16.8,52
+Da Nang,2025,3,Thursday,1,17.35,52
+Da Nang,2025,3,Thursday,2,17.71,52
+Da Nang,2025,3,Thursday,3,18.02,52
+Da Nang,2025,3,Thursday,4,18.52,52
+Da Nang,2025,3,Thursday,5,19.02,52
+Da Nang,2025,3,Thursday,6,19.79,52
+Da Nang,2025,3,Thursday,7,20.51,52
+Da Nang,2025,3,Thursday,8,21.49,52
+Da Nang,2025,3,Thursday,9,21.83,52
+Da Nang,2025,3,Thursday,10,21.88,52
+Da Nang,2025,3,Thursday,11,22.44,52
+Da Nang,2025,3,Thursday,12,22.1,52
+Da Nang,2025,3,Thursday,13,21.67,52
+Da Nang,2025,3,Thursday,14,20.91,52
+Da Nang,2025,3,Thursday,15,19.84,52
+Da Nang,2025,3,Thursday,16,18.79,52
+Da Nang,2025,3,Thursday,17,18.27,52
+Da Nang,2025,3,Thursday,18,18.05,52
+Da Nang,2025,3,Thursday,19,18.03,52
+Da Nang,2025,3,Thursday,20,17.97,52
+Da Nang,2025,3,Thursday,21,18.33,52
+Da Nang,2025,3,Thursday,22,18.58,52
+Da Nang,2025,3,Thursday,23,18.49,52
+Da Nang,2025,4,Friday,0,18.16,52
+Da Nang,2025,4,Friday,1,18.24,52
+Da Nang,2025,4,Friday,2,18.75,52
+Da Nang,2025,4,Friday,3,19.46,52
+Da Nang,2025,4,Friday,4,20.09,52
+Da Nang,2025,4,Friday,5,20.66,52
+Da Nang,2025,4,Friday,6,21.72,52
+Da Nang,2025,4,Friday,7,23.1,52
+Da Nang,2025,4,Friday,8,22.78,52
+Da Nang,2025,4,Friday,9,22.01,52
+Da Nang,2025,4,Friday,10,22.46,52
+Da Nang,2025,4,Friday,11,22.48,52
+Da Nang,2025,4,Friday,12,22.03,52
+Da Nang,2025,4,Friday,13,21.06,52
+Da Nang,2025,4,Friday,14,19.89,52
+Da Nang,2025,4,Friday,15,18.67,52
+Da Nang,2025,4,Friday,16,17.79,52
+Da Nang,2025,4,Friday,17,17.39,52
+Da Nang,2025,4,Friday,18,17.23,52
+Da Nang,2025,4,Friday,19,18.64,52
+Da Nang,2025,4,Friday,20,18.33,52
+Da Nang,2025,4,Friday,21,18.22,52
+Da Nang,2025,4,Friday,22,18.3,52
+Da Nang,2025,4,Friday,23,18.52,52
+Da Nang,2025,5,Saturday,0,18.64,52
+Da Nang,2025,5,Saturday,1,19.0,52
+Da Nang,2025,5,Saturday,2,19.92,52
+Da Nang,2025,5,Saturday,3,20.66,52
+Da Nang,2025,5,Saturday,4,20.71,52
+Da Nang,2025,5,Saturday,5,20.73,52
+Da Nang,2025,5,Saturday,6,21.18,52
+Da Nang,2025,5,Saturday,7,22.38,52
+Da Nang,2025,5,Saturday,8,22.75,52
+Da Nang,2025,5,Saturday,9,23.37,52
+Da Nang,2025,5,Saturday,10,23.62,52
+Da Nang,2025,5,Saturday,11,23.69,52
+Da Nang,2025,5,Saturday,12,23.42,52
+Da Nang,2025,5,Saturday,13,22.52,52
+Da Nang,2025,5,Saturday,14,21.29,52
+Da Nang,2025,5,Saturday,15,18.87,52
+Da Nang,2025,5,Saturday,16,17.39,52
+Da Nang,2025,5,Saturday,17,16.46,52
+Da Nang,2025,5,Saturday,18,15.83,52
+Da Nang,2025,5,Saturday,19,17.31,52
+Da Nang,2025,5,Saturday,20,17.25,52
+Da Nang,2025,5,Saturday,21,17.36,52
+Da Nang,2025,5,Saturday,22,17.21,52
+Da Nang,2025,5,Saturday,23,16.86,52
+Da Nang,2025,6,Sunday,0,16.32,52
+Da Nang,2025,6,Sunday,1,15.95,52
+Da Nang,2025,6,Sunday,2,15.46,52
+Da Nang,2025,6,Sunday,3,15.44,52
+Da Nang,2025,6,Sunday,4,15.62,52
+Da Nang,2025,6,Sunday,5,16.31,52
+Da Nang,2025,6,Sunday,6,17.37,52
+Da Nang,2025,6,Sunday,7,18.83,52
+Da Nang,2025,6,Sunday,8,19.12,52
+Da Nang,2025,6,Sunday,9,19.17,52
+Da Nang,2025,6,Sunday,10,18.97,52
+Da Nang,2025,6,Sunday,11,19.16,52
+Da Nang,2025,6,Sunday,12,18.93,52
+Da Nang,2025,6,Sunday,13,18.77,52
+Da Nang,2025,6,Sunday,14,18.18,52
+Da Nang,2025,6,Sunday,15,17.27,52
+Da Nang,2025,6,Sunday,16,16.52,52
+Da Nang,2025,6,Sunday,17,15.88,52
+Da Nang,2025,6,Sunday,18,15.23,52
+Da Nang,2025,6,Sunday,19,16.61,52
+Da Nang,2025,6,Sunday,20,16.44,52
+Da Nang,2025,6,Sunday,21,16.57,52
+Da Nang,2025,6,Sunday,22,16.61,52
+Da Nang,2025,6,Sunday,23,16.47,52
+Da Nang,2026,0,Monday,0,16.14,43
+Da Nang,2026,0,Monday,1,16.36,43
+Da Nang,2026,0,Monday,2,16.62,43
+Da Nang,2026,0,Monday,3,17.32,43
+Da Nang,2026,0,Monday,4,17.94,43
+Da Nang,2026,0,Monday,5,18.68,43
+Da Nang,2026,0,Monday,6,19.58,43
+Da Nang,2026,0,Monday,7,19.54,43
+Da Nang,2026,0,Monday,8,20.51,43
+Da Nang,2026,0,Monday,9,20.58,43
+Da Nang,2026,0,Monday,10,21.2,43
+Da Nang,2026,0,Monday,11,22.47,43
+Da Nang,2026,0,Monday,12,22.52,43
+Da Nang,2026,0,Monday,13,22.16,43
+Da Nang,2026,0,Monday,14,20.43,43
+Da Nang,2026,0,Monday,15,18.2,43
+Da Nang,2026,0,Monday,16,16.84,43
+Da Nang,2026,0,Monday,17,16.18,43
+Da Nang,2026,0,Monday,18,15.65,43
+Da Nang,2026,0,Monday,19,15.63,43
+Da Nang,2026,0,Monday,20,15.67,43
+Da Nang,2026,0,Monday,21,15.46,43
+Da Nang,2026,0,Monday,22,15.59,43
+Da Nang,2026,0,Monday,23,15.72,43
+Da Nang,2026,1,Tuesday,0,16.07,43
+Da Nang,2026,1,Tuesday,1,16.66,43
+Da Nang,2026,1,Tuesday,2,17.42,43
+Da Nang,2026,1,Tuesday,3,18.21,43
+Da Nang,2026,1,Tuesday,4,18.93,43
+Da Nang,2026,1,Tuesday,5,19.49,43
+Da Nang,2026,1,Tuesday,6,20.37,43
+Da Nang,2026,1,Tuesday,7,20.41,43
+Da Nang,2026,1,Tuesday,8,21.67,43
+Da Nang,2026,1,Tuesday,9,21.17,43
+Da Nang,2026,1,Tuesday,10,20.95,43
+Da Nang,2026,1,Tuesday,11,21.68,43
+Da Nang,2026,1,Tuesday,12,22.42,43
+Da Nang,2026,1,Tuesday,13,22.18,43
+Da Nang,2026,1,Tuesday,14,20.59,43
+Da Nang,2026,1,Tuesday,15,18.7,43
+Da Nang,2026,1,Tuesday,16,17.41,43
+Da Nang,2026,1,Tuesday,17,16.5,43
+Da Nang,2026,1,Tuesday,18,15.9,43
+Da Nang,2026,1,Tuesday,19,15.8,43
+Da Nang,2026,1,Tuesday,20,15.76,43
+Da Nang,2026,1,Tuesday,21,15.95,43
+Da Nang,2026,1,Tuesday,22,16.14,43
+Da Nang,2026,1,Tuesday,23,16.21,43
+Da Nang,2026,2,Wednesday,0,16.45,43
+Da Nang,2026,2,Wednesday,1,17.07,43
+Da Nang,2026,2,Wednesday,2,17.59,43
+Da Nang,2026,2,Wednesday,3,18.05,43
+Da Nang,2026,2,Wednesday,4,18.76,43
+Da Nang,2026,2,Wednesday,5,19.2,43
+Da Nang,2026,2,Wednesday,6,20.16,43
+Da Nang,2026,2,Wednesday,7,19.91,43
+Da Nang,2026,2,Wednesday,8,20.68,43
+Da Nang,2026,2,Wednesday,9,20.6,43
+Da Nang,2026,2,Wednesday,10,21.31,43
+Da Nang,2026,2,Wednesday,11,21.97,43
+Da Nang,2026,2,Wednesday,12,22.03,43
+Da Nang,2026,2,Wednesday,13,21.22,43
+Da Nang,2026,2,Wednesday,14,19.65,43
+Da Nang,2026,2,Wednesday,15,17.94,43
+Da Nang,2026,2,Wednesday,16,16.37,43
+Da Nang,2026,2,Wednesday,17,15.38,43
+Da Nang,2026,2,Wednesday,18,14.87,43
+Da Nang,2026,2,Wednesday,19,14.39,43
+Da Nang,2026,2,Wednesday,20,14.47,43
+Da Nang,2026,2,Wednesday,21,14.7,43
+Da Nang,2026,2,Wednesday,22,14.96,43
+Da Nang,2026,2,Wednesday,23,15.22,43
+Da Nang,2026,3,Thursday,0,15.16,44
+Da Nang,2026,3,Thursday,1,15.62,44
+Da Nang,2026,3,Thursday,2,16.2,44
+Da Nang,2026,3,Thursday,3,16.73,44
+Da Nang,2026,3,Thursday,4,17.17,44
+Da Nang,2026,3,Thursday,5,17.92,44
+Da Nang,2026,3,Thursday,6,18.76,44
+Da Nang,2026,3,Thursday,7,19.57,44
+Da Nang,2026,3,Thursday,8,20.18,44
+Da Nang,2026,3,Thursday,9,20.03,44
+Da Nang,2026,3,Thursday,10,20.54,44
+Da Nang,2026,3,Thursday,11,21.4,44
+Da Nang,2026,3,Thursday,12,21.89,44
+Da Nang,2026,3,Thursday,13,21.13,44
+Da Nang,2026,3,Thursday,14,19.75,44
+Da Nang,2026,3,Thursday,15,17.84,44
+Da Nang,2026,3,Thursday,16,16.45,44
+Da Nang,2026,3,Thursday,17,15.32,44
+Da Nang,2026,3,Thursday,18,14.81,44
+Da Nang,2026,3,Thursday,19,15.16,44
+Da Nang,2026,3,Thursday,20,15.27,44
+Da Nang,2026,3,Thursday,21,15.26,44
+Da Nang,2026,3,Thursday,22,15.36,44
+Da Nang,2026,3,Thursday,23,15.68,44
+Da Nang,2026,4,Friday,0,15.83,44
+Da Nang,2026,4,Friday,1,16.1,44
+Da Nang,2026,4,Friday,2,16.7,44
+Da Nang,2026,4,Friday,3,17.33,44
+Da Nang,2026,4,Friday,4,17.89,44
+Da Nang,2026,4,Friday,5,18.02,44
+Da Nang,2026,4,Friday,6,18.7,44
+Da Nang,2026,4,Friday,7,19.25,44
+Da Nang,2026,4,Friday,8,19.9,44
+Da Nang,2026,4,Friday,9,19.86,44
+Da Nang,2026,4,Friday,10,20.9,44
+Da Nang,2026,4,Friday,11,22.61,44
+Da Nang,2026,4,Friday,12,23.49,44
+Da Nang,2026,4,Friday,13,23.08,44
+Da Nang,2026,4,Friday,14,21.61,44
+Da Nang,2026,4,Friday,15,19.99,44
+Da Nang,2026,4,Friday,16,18.11,44
+Da Nang,2026,4,Friday,17,16.89,44
+Da Nang,2026,4,Friday,18,16.19,44
+Da Nang,2026,4,Friday,19,15.82,44
+Da Nang,2026,4,Friday,20,15.63,44
+Da Nang,2026,4,Friday,21,15.6,44
+Da Nang,2026,4,Friday,22,15.68,44
+Da Nang,2026,4,Friday,23,15.77,44
+Da Nang,2026,5,Saturday,0,15.92,44
+Da Nang,2026,5,Saturday,1,15.98,44
+Da Nang,2026,5,Saturday,2,16.32,44
+Da Nang,2026,5,Saturday,3,16.99,44
+Da Nang,2026,5,Saturday,4,17.78,44
+Da Nang,2026,5,Saturday,5,18.85,44
+Da Nang,2026,5,Saturday,6,20.33,44
+Da Nang,2026,5,Saturday,7,20.3,44
+Da Nang,2026,5,Saturday,8,21.12,44
+Da Nang,2026,5,Saturday,9,21.3,44
+Da Nang,2026,5,Saturday,10,21.79,44
+Da Nang,2026,5,Saturday,11,22.77,44
+Da Nang,2026,5,Saturday,12,23.45,44
+Da Nang,2026,5,Saturday,13,23.2,44
+Da Nang,2026,5,Saturday,14,21.87,44
+Da Nang,2026,5,Saturday,15,20.15,44
+Da Nang,2026,5,Saturday,16,18.54,44
+Da Nang,2026,5,Saturday,17,17.29,44
+Da Nang,2026,5,Saturday,18,16.45,44
+Da Nang,2026,5,Saturday,19,17.08,44
+Da Nang,2026,5,Saturday,20,16.75,44
+Da Nang,2026,5,Saturday,21,16.31,44
+Da Nang,2026,5,Saturday,22,16.05,44
+Da Nang,2026,5,Saturday,23,15.92,44
+Da Nang,2026,6,Sunday,0,15.85,43
+Da Nang,2026,6,Sunday,1,16.27,43
+Da Nang,2026,6,Sunday,2,16.69,43
+Da Nang,2026,6,Sunday,3,17.44,43
+Da Nang,2026,6,Sunday,4,18.25,43
+Da Nang,2026,6,Sunday,5,18.9,43
+Da Nang,2026,6,Sunday,6,20.11,43
+Da Nang,2026,6,Sunday,7,21.64,43
+Da Nang,2026,6,Sunday,8,22.4,43
+Da Nang,2026,6,Sunday,9,22.27,43
+Da Nang,2026,6,Sunday,10,22.72,43
+Da Nang,2026,6,Sunday,11,23.56,43
+Da Nang,2026,6,Sunday,12,23.36,43
+Da Nang,2026,6,Sunday,13,22.4,43
+Da Nang,2026,6,Sunday,14,20.61,43
+Da Nang,2026,6,Sunday,15,18.57,43
+Da Nang,2026,6,Sunday,16,17.16,43
+Da Nang,2026,6,Sunday,17,16.43,43
+Da Nang,2026,6,Sunday,18,15.81,43
+Da Nang,2026,6,Sunday,19,16.23,43
+Da Nang,2026,6,Sunday,20,15.98,43
+Da Nang,2026,6,Sunday,21,15.89,43
+Da Nang,2026,6,Sunday,22,16.02,43
+Da Nang,2026,6,Sunday,23,16.16,43
+Hai Phong,2023,0,Monday,0,32.51,52
+Hai Phong,2023,0,Monday,1,31.7,52
+Hai Phong,2023,0,Monday,2,31.64,52
+Hai Phong,2023,0,Monday,3,32.08,52
+Hai Phong,2023,0,Monday,4,32.89,52
+Hai Phong,2023,0,Monday,5,33.67,52
+Hai Phong,2023,0,Monday,6,34.42,52
+Hai Phong,2023,0,Monday,7,36.42,52
+Hai Phong,2023,0,Monday,8,34.29,52
+Hai Phong,2023,0,Monday,9,33.99,52
+Hai Phong,2023,0,Monday,10,33.92,52
+Hai Phong,2023,0,Monday,11,37.93,52
+Hai Phong,2023,0,Monday,12,44.37,52
+Hai Phong,2023,0,Monday,13,50.84,52
+Hai Phong,2023,0,Monday,14,54.37,52
+Hai Phong,2023,0,Monday,15,53.63,52
+Hai Phong,2023,0,Monday,16,49.02,52
+Hai Phong,2023,0,Monday,17,43.13,52
+Hai Phong,2023,0,Monday,18,38.45,52
+Hai Phong,2023,0,Monday,19,37.4,52
+Hai Phong,2023,0,Monday,20,35.31,52
+Hai Phong,2023,0,Monday,21,33.24,52
+Hai Phong,2023,0,Monday,22,32.03,52
+Hai Phong,2023,0,Monday,23,31.11,52
+Hai Phong,2023,1,Tuesday,0,29.84,52
+Hai Phong,2023,1,Tuesday,1,29.39,52
+Hai Phong,2023,1,Tuesday,2,29.55,52
+Hai Phong,2023,1,Tuesday,3,29.46,52
+Hai Phong,2023,1,Tuesday,4,29.2,52
+Hai Phong,2023,1,Tuesday,5,28.87,52
+Hai Phong,2023,1,Tuesday,6,29.19,52
+Hai Phong,2023,1,Tuesday,7,28.84,52
+Hai Phong,2023,1,Tuesday,8,27.73,52
+Hai Phong,2023,1,Tuesday,9,26.43,52
+Hai Phong,2023,1,Tuesday,10,28.54,52
+Hai Phong,2023,1,Tuesday,11,32.67,52
+Hai Phong,2023,1,Tuesday,12,38.43,52
+Hai Phong,2023,1,Tuesday,13,46.09,52
+Hai Phong,2023,1,Tuesday,14,50.24,52
+Hai Phong,2023,1,Tuesday,15,50.27,52
+Hai Phong,2023,1,Tuesday,16,47.72,52
+Hai Phong,2023,1,Tuesday,17,43.79,52
+Hai Phong,2023,1,Tuesday,18,39.55,52
+Hai Phong,2023,1,Tuesday,19,32.59,52
+Hai Phong,2023,1,Tuesday,20,30.86,52
+Hai Phong,2023,1,Tuesday,21,29.76,52
+Hai Phong,2023,1,Tuesday,22,29.52,52
+Hai Phong,2023,1,Tuesday,23,28.86,52
+Hai Phong,2023,2,Wednesday,0,28.0,52
+Hai Phong,2023,2,Wednesday,1,27.3,52
+Hai Phong,2023,2,Wednesday,2,27.36,52
+Hai Phong,2023,2,Wednesday,3,27.36,52
+Hai Phong,2023,2,Wednesday,4,27.65,52
+Hai Phong,2023,2,Wednesday,5,28.01,52
+Hai Phong,2023,2,Wednesday,6,29.0,52
+Hai Phong,2023,2,Wednesday,7,29.31,52
+Hai Phong,2023,2,Wednesday,8,28.47,52
+Hai Phong,2023,2,Wednesday,9,28.37,52
+Hai Phong,2023,2,Wednesday,10,30.26,52
+Hai Phong,2023,2,Wednesday,11,35.33,52
+Hai Phong,2023,2,Wednesday,12,44.01,52
+Hai Phong,2023,2,Wednesday,13,51.67,52
+Hai Phong,2023,2,Wednesday,14,56.49,52
+Hai Phong,2023,2,Wednesday,15,55.84,52
+Hai Phong,2023,2,Wednesday,16,52.26,52
+Hai Phong,2023,2,Wednesday,17,46.36,52
+Hai Phong,2023,2,Wednesday,18,41.86,52
+Hai Phong,2023,2,Wednesday,19,39.58,52
+Hai Phong,2023,2,Wednesday,20,37.61,52
+Hai Phong,2023,2,Wednesday,21,36.05,52
+Hai Phong,2023,2,Wednesday,22,34.98,52
+Hai Phong,2023,2,Wednesday,23,33.92,52
+Hai Phong,2023,3,Thursday,0,32.54,52
+Hai Phong,2023,3,Thursday,1,31.79,52
+Hai Phong,2023,3,Thursday,2,31.23,52
+Hai Phong,2023,3,Thursday,3,30.88,52
+Hai Phong,2023,3,Thursday,4,30.57,52
+Hai Phong,2023,3,Thursday,5,30.42,52
+Hai Phong,2023,3,Thursday,6,30.93,52
+Hai Phong,2023,3,Thursday,7,32.53,52
+Hai Phong,2023,3,Thursday,8,30.53,52
+Hai Phong,2023,3,Thursday,9,30.62,52
+Hai Phong,2023,3,Thursday,10,33.61,52
+Hai Phong,2023,3,Thursday,11,39.55,52
+Hai Phong,2023,3,Thursday,12,47.19,52
+Hai Phong,2023,3,Thursday,13,54.47,52
+Hai Phong,2023,3,Thursday,14,60.23,52
+Hai Phong,2023,3,Thursday,15,60.43,52
+Hai Phong,2023,3,Thursday,16,55.41,52
+Hai Phong,2023,3,Thursday,17,49.54,52
+Hai Phong,2023,3,Thursday,18,45.5,52
+Hai Phong,2023,3,Thursday,19,45.04,52
+Hai Phong,2023,3,Thursday,20,41.58,52
+Hai Phong,2023,3,Thursday,21,39.32,52
+Hai Phong,2023,3,Thursday,22,37.22,52
+Hai Phong,2023,3,Thursday,23,35.44,52
+Hai Phong,2023,4,Friday,0,34.12,52
+Hai Phong,2023,4,Friday,1,33.43,52
+Hai Phong,2023,4,Friday,2,32.66,52
+Hai Phong,2023,4,Friday,3,31.97,52
+Hai Phong,2023,4,Friday,4,31.54,52
+Hai Phong,2023,4,Friday,5,30.95,52
+Hai Phong,2023,4,Friday,6,29.86,52
+Hai Phong,2023,4,Friday,7,31.79,52
+Hai Phong,2023,4,Friday,8,28.99,52
+Hai Phong,2023,4,Friday,9,28.65,52
+Hai Phong,2023,4,Friday,10,31.59,52
+Hai Phong,2023,4,Friday,11,37.12,52
+Hai Phong,2023,4,Friday,12,45.3,52
+Hai Phong,2023,4,Friday,13,54.57,52
+Hai Phong,2023,4,Friday,14,57.02,52
+Hai Phong,2023,4,Friday,15,60.07,52
+Hai Phong,2023,4,Friday,16,59.92,52
+Hai Phong,2023,4,Friday,17,54.71,52
+Hai Phong,2023,4,Friday,18,49.31,52
+Hai Phong,2023,4,Friday,19,43.8,52
+Hai Phong,2023,4,Friday,20,40.57,52
+Hai Phong,2023,4,Friday,21,37.38,52
+Hai Phong,2023,4,Friday,22,35.51,52
+Hai Phong,2023,4,Friday,23,33.54,52
+Hai Phong,2023,5,Saturday,0,31.94,52
+Hai Phong,2023,5,Saturday,1,31.3,52
+Hai Phong,2023,5,Saturday,2,31.13,52
+Hai Phong,2023,5,Saturday,3,31.02,52
+Hai Phong,2023,5,Saturday,4,30.75,52
+Hai Phong,2023,5,Saturday,5,30.59,52
+Hai Phong,2023,5,Saturday,6,30.76,52
+Hai Phong,2023,5,Saturday,7,31.76,52
+Hai Phong,2023,5,Saturday,8,29.94,52
+Hai Phong,2023,5,Saturday,9,29.61,52
+Hai Phong,2023,5,Saturday,10,32.26,52
+Hai Phong,2023,5,Saturday,11,38.3,52
+Hai Phong,2023,5,Saturday,12,47.18,52
+Hai Phong,2023,5,Saturday,13,54.79,52
+Hai Phong,2023,5,Saturday,14,58.92,52
+Hai Phong,2023,5,Saturday,15,58.2,52
+Hai Phong,2023,5,Saturday,16,53.98,52
+Hai Phong,2023,5,Saturday,17,49.01,52
+Hai Phong,2023,5,Saturday,18,44.85,52
+Hai Phong,2023,5,Saturday,19,44.77,52
+Hai Phong,2023,5,Saturday,20,42.86,52
+Hai Phong,2023,5,Saturday,21,40.89,52
+Hai Phong,2023,5,Saturday,22,39.32,52
+Hai Phong,2023,5,Saturday,23,37.71,52
+Hai Phong,2023,6,Sunday,0,36.67,53
+Hai Phong,2023,6,Sunday,1,35.22,53
+Hai Phong,2023,6,Sunday,2,34.52,53
+Hai Phong,2023,6,Sunday,3,34.11,53
+Hai Phong,2023,6,Sunday,4,33.9,53
+Hai Phong,2023,6,Sunday,5,33.63,53
+Hai Phong,2023,6,Sunday,6,34.02,53
+Hai Phong,2023,6,Sunday,7,34.17,53
+Hai Phong,2023,6,Sunday,8,32.58,53
+Hai Phong,2023,6,Sunday,9,31.96,53
+Hai Phong,2023,6,Sunday,10,34.84,53
+Hai Phong,2023,6,Sunday,11,41.22,53
+Hai Phong,2023,6,Sunday,12,48.99,53
+Hai Phong,2023,6,Sunday,13,56.02,53
+Hai Phong,2023,6,Sunday,14,58.88,53
+Hai Phong,2023,6,Sunday,15,58.8,53
+Hai Phong,2023,6,Sunday,16,54.16,53
+Hai Phong,2023,6,Sunday,17,49.43,53
+Hai Phong,2023,6,Sunday,18,45.4,53
+Hai Phong,2023,6,Sunday,19,43.33,53
+Hai Phong,2023,6,Sunday,20,40.12,53
+Hai Phong,2023,6,Sunday,21,37.15,53
+Hai Phong,2023,6,Sunday,22,35.19,53
+Hai Phong,2023,6,Sunday,23,33.94,53
+Hai Phong,2024,0,Monday,0,26.6,53
+Hai Phong,2024,0,Monday,1,26.36,53
+Hai Phong,2024,0,Monday,2,26.28,53
+Hai Phong,2024,0,Monday,3,26.18,53
+Hai Phong,2024,0,Monday,4,26.0,53
+Hai Phong,2024,0,Monday,5,25.31,53
+Hai Phong,2024,0,Monday,6,25.35,53
+Hai Phong,2024,0,Monday,7,25.75,53
+Hai Phong,2024,0,Monday,8,24.13,53
+Hai Phong,2024,0,Monday,9,22.4,53
+Hai Phong,2024,0,Monday,10,21.74,53
+Hai Phong,2024,0,Monday,11,21.54,53
+Hai Phong,2024,0,Monday,12,22.1,53
+Hai Phong,2024,0,Monday,13,23.13,53
+Hai Phong,2024,0,Monday,14,24.27,53
+Hai Phong,2024,0,Monday,15,24.32,53
+Hai Phong,2024,0,Monday,16,23.68,53
+Hai Phong,2024,0,Monday,17,23.17,53
+Hai Phong,2024,0,Monday,18,23.91,53
+Hai Phong,2024,0,Monday,19,26.88,53
+Hai Phong,2024,0,Monday,20,27.99,53
+Hai Phong,2024,0,Monday,21,28.64,53
+Hai Phong,2024,0,Monday,22,29.13,53
+Hai Phong,2024,0,Monday,23,29.1,53
+Hai Phong,2024,1,Tuesday,0,28.4,53
+Hai Phong,2024,1,Tuesday,1,27.94,53
+Hai Phong,2024,1,Tuesday,2,27.68,53
+Hai Phong,2024,1,Tuesday,3,27.16,53
+Hai Phong,2024,1,Tuesday,4,26.6,53
+Hai Phong,2024,1,Tuesday,5,26.41,53
+Hai Phong,2024,1,Tuesday,6,26.98,53
+Hai Phong,2024,1,Tuesday,7,28.33,53
+Hai Phong,2024,1,Tuesday,8,27.26,53
+Hai Phong,2024,1,Tuesday,9,25.29,53
+Hai Phong,2024,1,Tuesday,10,25.23,53
+Hai Phong,2024,1,Tuesday,11,26.11,53
+Hai Phong,2024,1,Tuesday,12,27.01,53
+Hai Phong,2024,1,Tuesday,13,28.56,53
+Hai Phong,2024,1,Tuesday,14,29.55,53
+Hai Phong,2024,1,Tuesday,15,29.92,53
+Hai Phong,2024,1,Tuesday,16,29.07,53
+Hai Phong,2024,1,Tuesday,17,28.82,53
+Hai Phong,2024,1,Tuesday,18,29.18,53
+Hai Phong,2024,1,Tuesday,19,31.38,53
+Hai Phong,2024,1,Tuesday,20,31.69,53
+Hai Phong,2024,1,Tuesday,21,31.78,53
+Hai Phong,2024,1,Tuesday,22,32.07,53
+Hai Phong,2024,1,Tuesday,23,31.89,53
+Hai Phong,2024,2,Wednesday,0,27.73,52
+Hai Phong,2024,2,Wednesday,1,27.2,52
+Hai Phong,2024,2,Wednesday,2,26.86,52
+Hai Phong,2024,2,Wednesday,3,26.53,52
+Hai Phong,2024,2,Wednesday,4,26.26,52
+Hai Phong,2024,2,Wednesday,5,25.92,52
+Hai Phong,2024,2,Wednesday,6,26.56,52
+Hai Phong,2024,2,Wednesday,7,26.15,52
+Hai Phong,2024,2,Wednesday,8,23.98,52
+Hai Phong,2024,2,Wednesday,9,22.78,52
+Hai Phong,2024,2,Wednesday,10,22.96,52
+Hai Phong,2024,2,Wednesday,11,23.95,52
+Hai Phong,2024,2,Wednesday,12,24.92,52
+Hai Phong,2024,2,Wednesday,13,26.04,52
+Hai Phong,2024,2,Wednesday,14,26.91,52
+Hai Phong,2024,2,Wednesday,15,27.15,52
+Hai Phong,2024,2,Wednesday,16,26.51,52
+Hai Phong,2024,2,Wednesday,17,25.87,52
+Hai Phong,2024,2,Wednesday,18,26.06,52
+Hai Phong,2024,2,Wednesday,19,26.8,52
+Hai Phong,2024,2,Wednesday,20,27.19,52
+Hai Phong,2024,2,Wednesday,21,27.46,52
+Hai Phong,2024,2,Wednesday,22,28.0,52
+Hai Phong,2024,2,Wednesday,23,27.98,52
+Hai Phong,2024,3,Thursday,0,27.92,52
+Hai Phong,2024,3,Thursday,1,27.83,52
+Hai Phong,2024,3,Thursday,2,27.7,52
+Hai Phong,2024,3,Thursday,3,27.5,52
+Hai Phong,2024,3,Thursday,4,27.21,52
+Hai Phong,2024,3,Thursday,5,27.04,52
+Hai Phong,2024,3,Thursday,6,27.6,52
+Hai Phong,2024,3,Thursday,7,27.03,52
+Hai Phong,2024,3,Thursday,8,24.67,52
+Hai Phong,2024,3,Thursday,9,23.67,52
+Hai Phong,2024,3,Thursday,10,22.73,52
+Hai Phong,2024,3,Thursday,11,22.74,52
+Hai Phong,2024,3,Thursday,12,23.13,52
+Hai Phong,2024,3,Thursday,13,23.74,52
+Hai Phong,2024,3,Thursday,14,24.33,52
+Hai Phong,2024,3,Thursday,15,24.44,52
+Hai Phong,2024,3,Thursday,16,24.11,52
+Hai Phong,2024,3,Thursday,17,24.03,52
+Hai Phong,2024,3,Thursday,18,24.63,52
+Hai Phong,2024,3,Thursday,19,27.16,52
+Hai Phong,2024,3,Thursday,20,27.99,52
+Hai Phong,2024,3,Thursday,21,28.5,52
+Hai Phong,2024,3,Thursday,22,29.53,52
+Hai Phong,2024,3,Thursday,23,29.88,52
+Hai Phong,2024,4,Friday,0,29.13,52
+Hai Phong,2024,4,Friday,1,28.94,52
+Hai Phong,2024,4,Friday,2,28.9,52
+Hai Phong,2024,4,Friday,3,28.9,52
+Hai Phong,2024,4,Friday,4,28.75,52
+Hai Phong,2024,4,Friday,5,28.42,52
+Hai Phong,2024,4,Friday,6,28.67,52
+Hai Phong,2024,4,Friday,7,28.48,52
+Hai Phong,2024,4,Friday,8,26.04,52
+Hai Phong,2024,4,Friday,9,24.41,52
+Hai Phong,2024,4,Friday,10,24.54,52
+Hai Phong,2024,4,Friday,11,24.87,52
+Hai Phong,2024,4,Friday,12,25.39,52
+Hai Phong,2024,4,Friday,13,26.11,52
+Hai Phong,2024,4,Friday,14,26.08,52
+Hai Phong,2024,4,Friday,15,25.75,52
+Hai Phong,2024,4,Friday,16,25.11,52
+Hai Phong,2024,4,Friday,17,24.3,52
+Hai Phong,2024,4,Friday,18,24.64,52
+Hai Phong,2024,4,Friday,19,27.25,52
+Hai Phong,2024,4,Friday,20,27.36,52
+Hai Phong,2024,4,Friday,21,26.92,52
+Hai Phong,2024,4,Friday,22,26.82,52
+Hai Phong,2024,4,Friday,23,26.24,52
+Hai Phong,2024,5,Saturday,0,25.23,52
+Hai Phong,2024,5,Saturday,1,25.03,52
+Hai Phong,2024,5,Saturday,2,25.02,52
+Hai Phong,2024,5,Saturday,3,24.98,52
+Hai Phong,2024,5,Saturday,4,25.33,52
+Hai Phong,2024,5,Saturday,5,25.76,52
+Hai Phong,2024,5,Saturday,6,26.57,52
+Hai Phong,2024,5,Saturday,7,26.67,52
+Hai Phong,2024,5,Saturday,8,25.28,52
+Hai Phong,2024,5,Saturday,9,23.58,52
+Hai Phong,2024,5,Saturday,10,23.24,52
+Hai Phong,2024,5,Saturday,11,23.95,52
+Hai Phong,2024,5,Saturday,12,24.97,52
+Hai Phong,2024,5,Saturday,13,26.01,52
+Hai Phong,2024,5,Saturday,14,26.84,52
+Hai Phong,2024,5,Saturday,15,26.93,52
+Hai Phong,2024,5,Saturday,16,26.14,52
+Hai Phong,2024,5,Saturday,17,25.6,52
+Hai Phong,2024,5,Saturday,18,25.56,52
+Hai Phong,2024,5,Saturday,19,26.5,52
+Hai Phong,2024,5,Saturday,20,26.24,52
+Hai Phong,2024,5,Saturday,21,26.02,52
+Hai Phong,2024,5,Saturday,22,26.55,52
+Hai Phong,2024,5,Saturday,23,26.58,52
+Hai Phong,2024,6,Sunday,0,26.0,52
+Hai Phong,2024,6,Sunday,1,25.91,52
+Hai Phong,2024,6,Sunday,2,25.71,52
+Hai Phong,2024,6,Sunday,3,25.34,52
+Hai Phong,2024,6,Sunday,4,24.88,52
+Hai Phong,2024,6,Sunday,5,24.95,52
+Hai Phong,2024,6,Sunday,6,25.57,52
+Hai Phong,2024,6,Sunday,7,24.71,52
+Hai Phong,2024,6,Sunday,8,22.63,52
+Hai Phong,2024,6,Sunday,9,21.02,52
+Hai Phong,2024,6,Sunday,10,20.93,52
+Hai Phong,2024,6,Sunday,11,21.38,52
+Hai Phong,2024,6,Sunday,12,22.55,52
+Hai Phong,2024,6,Sunday,13,23.93,52
+Hai Phong,2024,6,Sunday,14,25.17,52
+Hai Phong,2024,6,Sunday,15,25.03,52
+Hai Phong,2024,6,Sunday,16,24.48,52
+Hai Phong,2024,6,Sunday,17,23.92,52
+Hai Phong,2024,6,Sunday,18,24.28,52
+Hai Phong,2024,6,Sunday,19,25.55,52
+Hai Phong,2024,6,Sunday,20,26.31,52
+Hai Phong,2024,6,Sunday,21,26.72,52
+Hai Phong,2024,6,Sunday,22,27.27,52
+Hai Phong,2024,6,Sunday,23,27.18,52
+Hai Phong,2025,0,Monday,0,34.85,52
+Hai Phong,2025,0,Monday,1,36.08,52
+Hai Phong,2025,0,Monday,2,37.75,52
+Hai Phong,2025,0,Monday,3,39.07,52
+Hai Phong,2025,0,Monday,4,39.64,52
+Hai Phong,2025,0,Monday,5,40.62,52
+Hai Phong,2025,0,Monday,6,41.98,52
+Hai Phong,2025,0,Monday,7,39.16,52
+Hai Phong,2025,0,Monday,8,32.82,52
+Hai Phong,2025,0,Monday,9,28.51,52
+Hai Phong,2025,0,Monday,10,26.2,52
+Hai Phong,2025,0,Monday,11,25.77,52
+Hai Phong,2025,0,Monday,12,26.72,52
+Hai Phong,2025,0,Monday,13,28.17,52
+Hai Phong,2025,0,Monday,14,29.32,52
+Hai Phong,2025,0,Monday,15,30.34,52
+Hai Phong,2025,0,Monday,16,31.21,52
+Hai Phong,2025,0,Monday,17,31.67,52
+Hai Phong,2025,0,Monday,18,33.09,52
+Hai Phong,2025,0,Monday,19,33.56,52
+Hai Phong,2025,0,Monday,20,34.55,52
+Hai Phong,2025,0,Monday,21,35.72,52
+Hai Phong,2025,0,Monday,22,36.91,52
+Hai Phong,2025,0,Monday,23,37.5,52
+Hai Phong,2025,1,Tuesday,0,37.32,52
+Hai Phong,2025,1,Tuesday,1,36.88,52
+Hai Phong,2025,1,Tuesday,2,35.91,52
+Hai Phong,2025,1,Tuesday,3,36.65,52
+Hai Phong,2025,1,Tuesday,4,38.04,52
+Hai Phong,2025,1,Tuesday,5,39.38,52
+Hai Phong,2025,1,Tuesday,6,40.95,52
+Hai Phong,2025,1,Tuesday,7,36.99,52
+Hai Phong,2025,1,Tuesday,8,32.19,52
+Hai Phong,2025,1,Tuesday,9,27.57,52
+Hai Phong,2025,1,Tuesday,10,24.88,52
+Hai Phong,2025,1,Tuesday,11,23.88,52
+Hai Phong,2025,1,Tuesday,12,24.25,52
+Hai Phong,2025,1,Tuesday,13,25.24,52
+Hai Phong,2025,1,Tuesday,14,26.96,52
+Hai Phong,2025,1,Tuesday,15,27.77,52
+Hai Phong,2025,1,Tuesday,16,27.62,52
+Hai Phong,2025,1,Tuesday,17,27.51,52
+Hai Phong,2025,1,Tuesday,18,29.71,52
+Hai Phong,2025,1,Tuesday,19,36.45,52
+Hai Phong,2025,1,Tuesday,20,36.73,52
+Hai Phong,2025,1,Tuesday,21,36.4,52
+Hai Phong,2025,1,Tuesday,22,36.17,52
+Hai Phong,2025,1,Tuesday,23,35.81,52
+Hai Phong,2025,2,Wednesday,0,38.16,53
+Hai Phong,2025,2,Wednesday,1,38.14,53
+Hai Phong,2025,2,Wednesday,2,38.42,53
+Hai Phong,2025,2,Wednesday,3,38.89,53
+Hai Phong,2025,2,Wednesday,4,39.06,53
+Hai Phong,2025,2,Wednesday,5,39.05,53
+Hai Phong,2025,2,Wednesday,6,39.98,53
+Hai Phong,2025,2,Wednesday,7,36.48,53
+Hai Phong,2025,2,Wednesday,8,31.52,53
+Hai Phong,2025,2,Wednesday,9,26.82,53
+Hai Phong,2025,2,Wednesday,10,24.13,53
+Hai Phong,2025,2,Wednesday,11,23.97,53
+Hai Phong,2025,2,Wednesday,12,24.92,53
+Hai Phong,2025,2,Wednesday,13,26.79,53
+Hai Phong,2025,2,Wednesday,14,28.09,53
+Hai Phong,2025,2,Wednesday,15,29.33,53
+Hai Phong,2025,2,Wednesday,16,29.0,53
+Hai Phong,2025,2,Wednesday,17,30.36,53
+Hai Phong,2025,2,Wednesday,18,31.6,53
+Hai Phong,2025,2,Wednesday,19,33.35,53
+Hai Phong,2025,2,Wednesday,20,34.59,53
+Hai Phong,2025,2,Wednesday,21,34.77,53
+Hai Phong,2025,2,Wednesday,22,35.36,53
+Hai Phong,2025,2,Wednesday,23,35.95,53
+Hai Phong,2025,3,Thursday,0,36.68,52
+Hai Phong,2025,3,Thursday,1,37.45,52
+Hai Phong,2025,3,Thursday,2,38.47,52
+Hai Phong,2025,3,Thursday,3,38.7,52
+Hai Phong,2025,3,Thursday,4,38.54,52
+Hai Phong,2025,3,Thursday,5,38.73,52
+Hai Phong,2025,3,Thursday,6,39.85,52
+Hai Phong,2025,3,Thursday,7,33.86,52
+Hai Phong,2025,3,Thursday,8,29.04,52
+Hai Phong,2025,3,Thursday,9,25.78,52
+Hai Phong,2025,3,Thursday,10,24.2,52
+Hai Phong,2025,3,Thursday,11,24.37,52
+Hai Phong,2025,3,Thursday,12,25.17,52
+Hai Phong,2025,3,Thursday,13,26.63,52
+Hai Phong,2025,3,Thursday,14,27.99,52
+Hai Phong,2025,3,Thursday,15,29.07,52
+Hai Phong,2025,3,Thursday,16,29.78,52
+Hai Phong,2025,3,Thursday,17,31.52,52
+Hai Phong,2025,3,Thursday,18,33.89,52
+Hai Phong,2025,3,Thursday,19,35.17,52
+Hai Phong,2025,3,Thursday,20,36.15,52
+Hai Phong,2025,3,Thursday,21,36.66,52
+Hai Phong,2025,3,Thursday,22,36.81,52
+Hai Phong,2025,3,Thursday,23,36.91,52
+Hai Phong,2025,4,Friday,0,36.42,52
+Hai Phong,2025,4,Friday,1,36.45,52
+Hai Phong,2025,4,Friday,2,36.63,52
+Hai Phong,2025,4,Friday,3,36.65,52
+Hai Phong,2025,4,Friday,4,36.71,52
+Hai Phong,2025,4,Friday,5,37.48,52
+Hai Phong,2025,4,Friday,6,38.63,52
+Hai Phong,2025,4,Friday,7,32.92,52
+Hai Phong,2025,4,Friday,8,27.81,52
+Hai Phong,2025,4,Friday,9,23.6,52
+Hai Phong,2025,4,Friday,10,21.89,52
+Hai Phong,2025,4,Friday,11,22.0,52
+Hai Phong,2025,4,Friday,12,22.86,52
+Hai Phong,2025,4,Friday,13,24.78,52
+Hai Phong,2025,4,Friday,14,27.2,52
+Hai Phong,2025,4,Friday,15,28.87,52
+Hai Phong,2025,4,Friday,16,29.04,52
+Hai Phong,2025,4,Friday,17,29.0,52
+Hai Phong,2025,4,Friday,18,30.54,52
+Hai Phong,2025,4,Friday,19,30.33,52
+Hai Phong,2025,4,Friday,20,30.83,52
+Hai Phong,2025,4,Friday,21,31.18,52
+Hai Phong,2025,4,Friday,22,32.32,52
+Hai Phong,2025,4,Friday,23,33.26,52
+Hai Phong,2025,5,Saturday,0,33.55,52
+Hai Phong,2025,5,Saturday,1,34.42,52
+Hai Phong,2025,5,Saturday,2,35.29,52
+Hai Phong,2025,5,Saturday,3,36.15,52
+Hai Phong,2025,5,Saturday,4,37.19,52
+Hai Phong,2025,5,Saturday,5,37.45,52
+Hai Phong,2025,5,Saturday,6,37.76,52
+Hai Phong,2025,5,Saturday,7,32.62,52
+Hai Phong,2025,5,Saturday,8,26.95,52
+Hai Phong,2025,5,Saturday,9,23.3,52
+Hai Phong,2025,5,Saturday,10,21.59,52
+Hai Phong,2025,5,Saturday,11,21.7,52
+Hai Phong,2025,5,Saturday,12,22.66,52
+Hai Phong,2025,5,Saturday,13,24.53,52
+Hai Phong,2025,5,Saturday,14,26.3,52
+Hai Phong,2025,5,Saturday,15,27.71,52
+Hai Phong,2025,5,Saturday,16,27.36,52
+Hai Phong,2025,5,Saturday,17,27.46,52
+Hai Phong,2025,5,Saturday,18,28.61,52
+Hai Phong,2025,5,Saturday,19,31.75,52
+Hai Phong,2025,5,Saturday,20,33.27,52
+Hai Phong,2025,5,Saturday,21,34.77,52
+Hai Phong,2025,5,Saturday,22,36.76,52
+Hai Phong,2025,5,Saturday,23,38.25,52
+Hai Phong,2025,6,Sunday,0,38.79,52
+Hai Phong,2025,6,Sunday,1,39.27,52
+Hai Phong,2025,6,Sunday,2,39.99,52
+Hai Phong,2025,6,Sunday,3,40.37,52
+Hai Phong,2025,6,Sunday,4,40.22,52
+Hai Phong,2025,6,Sunday,5,40.72,52
+Hai Phong,2025,6,Sunday,6,41.25,52
+Hai Phong,2025,6,Sunday,7,38.5,52
+Hai Phong,2025,6,Sunday,8,31.42,52
+Hai Phong,2025,6,Sunday,9,25.88,52
+Hai Phong,2025,6,Sunday,10,23.08,52
+Hai Phong,2025,6,Sunday,11,22.61,52
+Hai Phong,2025,6,Sunday,12,23.27,52
+Hai Phong,2025,6,Sunday,13,24.89,52
+Hai Phong,2025,6,Sunday,14,26.18,52
+Hai Phong,2025,6,Sunday,15,27.1,52
+Hai Phong,2025,6,Sunday,16,27.51,52
+Hai Phong,2025,6,Sunday,17,28.24,52
+Hai Phong,2025,6,Sunday,18,29.94,52
+Hai Phong,2025,6,Sunday,19,32.32,52
+Hai Phong,2025,6,Sunday,20,32.73,52
+Hai Phong,2025,6,Sunday,21,33.02,52
+Hai Phong,2025,6,Sunday,22,34.04,52
+Hai Phong,2025,6,Sunday,23,34.67,52
+Hai Phong,2026,0,Monday,0,29.79,43
+Hai Phong,2026,0,Monday,1,30.98,43
+Hai Phong,2026,0,Monday,2,31.75,43
+Hai Phong,2026,0,Monday,3,31.98,43
+Hai Phong,2026,0,Monday,4,32.1,43
+Hai Phong,2026,0,Monday,5,32.17,43
+Hai Phong,2026,0,Monday,6,32.49,43
+Hai Phong,2026,0,Monday,7,26.99,43
+Hai Phong,2026,0,Monday,8,23.74,43
+Hai Phong,2026,0,Monday,9,21.88,43
+Hai Phong,2026,0,Monday,10,21.4,43
+Hai Phong,2026,0,Monday,11,21.09,43
+Hai Phong,2026,0,Monday,12,21.59,43
+Hai Phong,2026,0,Monday,13,21.34,43
+Hai Phong,2026,0,Monday,14,21.52,43
+Hai Phong,2026,0,Monday,15,21.48,43
+Hai Phong,2026,0,Monday,16,20.79,43
+Hai Phong,2026,0,Monday,17,20.59,43
+Hai Phong,2026,0,Monday,18,21.9,43
+Hai Phong,2026,0,Monday,19,23.91,43
+Hai Phong,2026,0,Monday,20,25.47,43
+Hai Phong,2026,0,Monday,21,26.45,43
+Hai Phong,2026,0,Monday,22,27.67,43
+Hai Phong,2026,0,Monday,23,28.96,43
+Hai Phong,2026,1,Tuesday,0,29.68,43
+Hai Phong,2026,1,Tuesday,1,30.41,43
+Hai Phong,2026,1,Tuesday,2,31.13,43
+Hai Phong,2026,1,Tuesday,3,31.55,43
+Hai Phong,2026,1,Tuesday,4,32.2,43
+Hai Phong,2026,1,Tuesday,5,32.04,43
+Hai Phong,2026,1,Tuesday,6,32.21,43
+Hai Phong,2026,1,Tuesday,7,29.13,43
+Hai Phong,2026,1,Tuesday,8,26.03,43
+Hai Phong,2026,1,Tuesday,9,23.07,43
+Hai Phong,2026,1,Tuesday,10,22.29,43
+Hai Phong,2026,1,Tuesday,11,22.57,43
+Hai Phong,2026,1,Tuesday,12,23.37,43
+Hai Phong,2026,1,Tuesday,13,23.85,43
+Hai Phong,2026,1,Tuesday,14,24.33,43
+Hai Phong,2026,1,Tuesday,15,24.33,43
+Hai Phong,2026,1,Tuesday,16,24.14,43
+Hai Phong,2026,1,Tuesday,17,24.25,43
+Hai Phong,2026,1,Tuesday,18,25.77,43
+Hai Phong,2026,1,Tuesday,19,28.56,43
+Hai Phong,2026,1,Tuesday,20,29.27,43
+Hai Phong,2026,1,Tuesday,21,29.76,43
+Hai Phong,2026,1,Tuesday,22,30.37,43
+Hai Phong,2026,1,Tuesday,23,30.2,43
+Hai Phong,2026,2,Wednesday,0,29.71,43
+Hai Phong,2026,2,Wednesday,1,30.1,43
+Hai Phong,2026,2,Wednesday,2,30.85,43
+Hai Phong,2026,2,Wednesday,3,31.57,43
+Hai Phong,2026,2,Wednesday,4,31.5,43
+Hai Phong,2026,2,Wednesday,5,31.74,43
+Hai Phong,2026,2,Wednesday,6,32.46,43
+Hai Phong,2026,2,Wednesday,7,27.99,43
+Hai Phong,2026,2,Wednesday,8,24.55,43
+Hai Phong,2026,2,Wednesday,9,21.33,43
+Hai Phong,2026,2,Wednesday,10,20.92,43
+Hai Phong,2026,2,Wednesday,11,21.29,43
+Hai Phong,2026,2,Wednesday,12,21.56,43
+Hai Phong,2026,2,Wednesday,13,21.9,43
+Hai Phong,2026,2,Wednesday,14,22.18,43
+Hai Phong,2026,2,Wednesday,15,22.33,43
+Hai Phong,2026,2,Wednesday,16,22.18,43
+Hai Phong,2026,2,Wednesday,17,22.28,43
+Hai Phong,2026,2,Wednesday,18,24.33,43
+Hai Phong,2026,2,Wednesday,19,27.46,43
+Hai Phong,2026,2,Wednesday,20,28.7,43
+Hai Phong,2026,2,Wednesday,21,28.54,43
+Hai Phong,2026,2,Wednesday,22,28.68,43
+Hai Phong,2026,2,Wednesday,23,28.6,43
+Hai Phong,2026,3,Thursday,0,27.94,44
+Hai Phong,2026,3,Thursday,1,28.78,44
+Hai Phong,2026,3,Thursday,2,29.84,44
+Hai Phong,2026,3,Thursday,3,30.69,44
+Hai Phong,2026,3,Thursday,4,31.33,44
+Hai Phong,2026,3,Thursday,5,31.41,44
+Hai Phong,2026,3,Thursday,6,31.4,44
+Hai Phong,2026,3,Thursday,7,27.29,44
+Hai Phong,2026,3,Thursday,8,24.02,44
+Hai Phong,2026,3,Thursday,9,21.62,44
+Hai Phong,2026,3,Thursday,10,20.72,44
+Hai Phong,2026,3,Thursday,11,20.25,44
+Hai Phong,2026,3,Thursday,12,19.95,44
+Hai Phong,2026,3,Thursday,13,20.05,44
+Hai Phong,2026,3,Thursday,14,19.98,44
+Hai Phong,2026,3,Thursday,15,19.99,44
+Hai Phong,2026,3,Thursday,16,19.38,44
+Hai Phong,2026,3,Thursday,17,19.46,44
+Hai Phong,2026,3,Thursday,18,21.2,44
+Hai Phong,2026,3,Thursday,19,24.77,44
+Hai Phong,2026,3,Thursday,20,27.07,44
+Hai Phong,2026,3,Thursday,21,28.48,44
+Hai Phong,2026,3,Thursday,22,29.43,44
+Hai Phong,2026,3,Thursday,23,30.39,44
+Hai Phong,2026,4,Friday,0,30.92,44
+Hai Phong,2026,4,Friday,1,31.51,44
+Hai Phong,2026,4,Friday,2,31.6,44
+Hai Phong,2026,4,Friday,3,31.29,44
+Hai Phong,2026,4,Friday,4,31.29,44
+Hai Phong,2026,4,Friday,5,31.47,44
+Hai Phong,2026,4,Friday,6,32.33,44
+Hai Phong,2026,4,Friday,7,28.9,44
+Hai Phong,2026,4,Friday,8,25.69,44
+Hai Phong,2026,4,Friday,9,23.18,44
+Hai Phong,2026,4,Friday,10,22.21,44
+Hai Phong,2026,4,Friday,11,22.0,44
+Hai Phong,2026,4,Friday,12,22.37,44
+Hai Phong,2026,4,Friday,13,22.74,44
+Hai Phong,2026,4,Friday,14,22.73,44
+Hai Phong,2026,4,Friday,15,22.43,44
+Hai Phong,2026,4,Friday,16,22.04,44
+Hai Phong,2026,4,Friday,17,21.65,44
+Hai Phong,2026,4,Friday,18,22.54,44
+Hai Phong,2026,4,Friday,19,26.29,44
+Hai Phong,2026,4,Friday,20,27.32,44
+Hai Phong,2026,4,Friday,21,28.4,44
+Hai Phong,2026,4,Friday,22,29.83,44
+Hai Phong,2026,4,Friday,23,31.12,44
+Hai Phong,2026,5,Saturday,0,31.71,44
+Hai Phong,2026,5,Saturday,1,32.76,44
+Hai Phong,2026,5,Saturday,2,33.72,44
+Hai Phong,2026,5,Saturday,3,34.15,44
+Hai Phong,2026,5,Saturday,4,33.47,44
+Hai Phong,2026,5,Saturday,5,32.87,44
+Hai Phong,2026,5,Saturday,6,32.7,44
+Hai Phong,2026,5,Saturday,7,28.65,44
+Hai Phong,2026,5,Saturday,8,24.95,44
+Hai Phong,2026,5,Saturday,9,22.67,44
+Hai Phong,2026,5,Saturday,10,21.77,44
+Hai Phong,2026,5,Saturday,11,21.64,44
+Hai Phong,2026,5,Saturday,12,21.85,44
+Hai Phong,2026,5,Saturday,13,22.0,44
+Hai Phong,2026,5,Saturday,14,22.94,44
+Hai Phong,2026,5,Saturday,15,22.94,44
+Hai Phong,2026,5,Saturday,16,22.7,44
+Hai Phong,2026,5,Saturday,17,23.0,44
+Hai Phong,2026,5,Saturday,18,24.72,44
+Hai Phong,2026,5,Saturday,19,27.18,44
+Hai Phong,2026,5,Saturday,20,28.5,44
+Hai Phong,2026,5,Saturday,21,29.77,44
+Hai Phong,2026,5,Saturday,22,31.16,44
+Hai Phong,2026,5,Saturday,23,32.6,44
+Hai Phong,2026,6,Sunday,0,33.96,43
+Hai Phong,2026,6,Sunday,1,35.33,43
+Hai Phong,2026,6,Sunday,2,36.38,43
+Hai Phong,2026,6,Sunday,3,37.6,43
+Hai Phong,2026,6,Sunday,4,38.13,43
+Hai Phong,2026,6,Sunday,5,38.08,43
+Hai Phong,2026,6,Sunday,6,38.15,43
+Hai Phong,2026,6,Sunday,7,32.51,43
+Hai Phong,2026,6,Sunday,8,28.08,43
+Hai Phong,2026,6,Sunday,9,24.7,43
+Hai Phong,2026,6,Sunday,10,23.28,43
+Hai Phong,2026,6,Sunday,11,23.15,43
+Hai Phong,2026,6,Sunday,12,23.17,43
+Hai Phong,2026,6,Sunday,13,23.16,43
+Hai Phong,2026,6,Sunday,14,23.27,43
+Hai Phong,2026,6,Sunday,15,22.83,43
+Hai Phong,2026,6,Sunday,16,22.22,43
+Hai Phong,2026,6,Sunday,17,21.81,43
+Hai Phong,2026,6,Sunday,18,22.5,43
+Hai Phong,2026,6,Sunday,19,24.35,43
+Hai Phong,2026,6,Sunday,20,25.47,43
+Hai Phong,2026,6,Sunday,21,26.6,43
+Hai Phong,2026,6,Sunday,22,28.04,43
+Hai Phong,2026,6,Sunday,23,29.14,43
+Hanoi,2023,0,Monday,0,53.12,52
+Hanoi,2023,0,Monday,1,51.23,52
+Hanoi,2023,0,Monday,2,49.94,52
+Hanoi,2023,0,Monday,3,49.14,52
+Hanoi,2023,0,Monday,4,48.18,52
+Hanoi,2023,0,Monday,5,46.73,52
+Hanoi,2023,0,Monday,6,46.09,52
+Hanoi,2023,0,Monday,7,42.75,52
+Hanoi,2023,0,Monday,8,40.01,52
+Hanoi,2023,0,Monday,9,37.23,52
+Hanoi,2023,0,Monday,10,36.0,52
+Hanoi,2023,0,Monday,11,35.81,52
+Hanoi,2023,0,Monday,12,36.52,52
+Hanoi,2023,0,Monday,13,37.69,52
+Hanoi,2023,0,Monday,14,38.59,52
+Hanoi,2023,0,Monday,15,39.12,52
+Hanoi,2023,0,Monday,16,39.89,52
+Hanoi,2023,0,Monday,17,42.42,52
+Hanoi,2023,0,Monday,18,47.17,52
+Hanoi,2023,0,Monday,19,54.08,52
+Hanoi,2023,0,Monday,20,55.8,52
+Hanoi,2023,0,Monday,21,54.78,52
+Hanoi,2023,0,Monday,22,53.56,52
+Hanoi,2023,0,Monday,23,51.77,52
+Hanoi,2023,1,Tuesday,0,48.98,52
+Hanoi,2023,1,Tuesday,1,46.94,52
+Hanoi,2023,1,Tuesday,2,44.9,52
+Hanoi,2023,1,Tuesday,3,43.29,52
+Hanoi,2023,1,Tuesday,4,41.83,52
+Hanoi,2023,1,Tuesday,5,40.66,52
+Hanoi,2023,1,Tuesday,6,40.58,52
+Hanoi,2023,1,Tuesday,7,42.54,52
+Hanoi,2023,1,Tuesday,8,39.69,52
+Hanoi,2023,1,Tuesday,9,36.26,52
+Hanoi,2023,1,Tuesday,10,34.12,52
+Hanoi,2023,1,Tuesday,11,34.0,52
+Hanoi,2023,1,Tuesday,12,34.93,52
+Hanoi,2023,1,Tuesday,13,36.08,52
+Hanoi,2023,1,Tuesday,14,36.93,52
+Hanoi,2023,1,Tuesday,15,37.69,52
+Hanoi,2023,1,Tuesday,16,38.3,52
+Hanoi,2023,1,Tuesday,17,40.83,52
+Hanoi,2023,1,Tuesday,18,45.52,52
+Hanoi,2023,1,Tuesday,19,50.13,52
+Hanoi,2023,1,Tuesday,20,51.54,52
+Hanoi,2023,1,Tuesday,21,50.77,52
+Hanoi,2023,1,Tuesday,22,50.3,52
+Hanoi,2023,1,Tuesday,23,48.93,52
+Hanoi,2023,2,Wednesday,0,46.22,52
+Hanoi,2023,2,Wednesday,1,44.44,52
+Hanoi,2023,2,Wednesday,2,43.14,52
+Hanoi,2023,2,Wednesday,3,41.85,52
+Hanoi,2023,2,Wednesday,4,40.62,52
+Hanoi,2023,2,Wednesday,5,39.59,52
+Hanoi,2023,2,Wednesday,6,39.71,52
+Hanoi,2023,2,Wednesday,7,41.81,52
+Hanoi,2023,2,Wednesday,8,39.38,52
+Hanoi,2023,2,Wednesday,9,37.06,52
+Hanoi,2023,2,Wednesday,10,36.6,52
+Hanoi,2023,2,Wednesday,11,36.98,52
+Hanoi,2023,2,Wednesday,12,37.98,52
+Hanoi,2023,2,Wednesday,13,38.67,52
+Hanoi,2023,2,Wednesday,14,38.98,52
+Hanoi,2023,2,Wednesday,15,39.45,52
+Hanoi,2023,2,Wednesday,16,39.8,52
+Hanoi,2023,2,Wednesday,17,42.67,52
+Hanoi,2023,2,Wednesday,18,47.86,52
+Hanoi,2023,2,Wednesday,19,54.0,52
+Hanoi,2023,2,Wednesday,20,55.26,52
+Hanoi,2023,2,Wednesday,21,54.13,52
+Hanoi,2023,2,Wednesday,22,52.5,52
+Hanoi,2023,2,Wednesday,23,50.45,52
+Hanoi,2023,3,Thursday,0,47.83,52
+Hanoi,2023,3,Thursday,1,46.6,52
+Hanoi,2023,3,Thursday,2,45.86,52
+Hanoi,2023,3,Thursday,3,45.16,52
+Hanoi,2023,3,Thursday,4,44.24,52
+Hanoi,2023,3,Thursday,5,43.22,52
+Hanoi,2023,3,Thursday,6,43.61,52
+Hanoi,2023,3,Thursday,7,45.83,52
+Hanoi,2023,3,Thursday,8,41.03,52
+Hanoi,2023,3,Thursday,9,38.03,52
+Hanoi,2023,3,Thursday,10,36.6,52
+Hanoi,2023,3,Thursday,11,35.85,52
+Hanoi,2023,3,Thursday,12,36.37,52
+Hanoi,2023,3,Thursday,13,36.72,52
+Hanoi,2023,3,Thursday,14,37.04,52
+Hanoi,2023,3,Thursday,15,37.36,52
+Hanoi,2023,3,Thursday,16,38.22,52
+Hanoi,2023,3,Thursday,17,40.59,52
+Hanoi,2023,3,Thursday,18,45.45,52
+Hanoi,2023,3,Thursday,19,51.85,52
+Hanoi,2023,3,Thursday,20,52.72,52
+Hanoi,2023,3,Thursday,21,51.38,52
+Hanoi,2023,3,Thursday,22,50.23,52
+Hanoi,2023,3,Thursday,23,48.81,52
+Hanoi,2023,4,Friday,0,46.55,52
+Hanoi,2023,4,Friday,1,44.97,52
+Hanoi,2023,4,Friday,2,43.79,52
+Hanoi,2023,4,Friday,3,42.83,52
+Hanoi,2023,4,Friday,4,42.04,52
+Hanoi,2023,4,Friday,5,41.61,52
+Hanoi,2023,4,Friday,6,42.12,52
+Hanoi,2023,4,Friday,7,44.33,52
+Hanoi,2023,4,Friday,8,41.5,52
+Hanoi,2023,4,Friday,9,38.2,52
+Hanoi,2023,4,Friday,10,36.56,52
+Hanoi,2023,4,Friday,11,36.62,52
+Hanoi,2023,4,Friday,12,37.18,52
+Hanoi,2023,4,Friday,13,38.09,52
+Hanoi,2023,4,Friday,14,38.28,52
+Hanoi,2023,4,Friday,15,38.25,52
+Hanoi,2023,4,Friday,16,38.63,52
+Hanoi,2023,4,Friday,17,40.63,52
+Hanoi,2023,4,Friday,18,44.76,52
+Hanoi,2023,4,Friday,19,49.9,52
+Hanoi,2023,4,Friday,20,51.34,52
+Hanoi,2023,4,Friday,21,51.0,52
+Hanoi,2023,4,Friday,22,50.51,52
+Hanoi,2023,4,Friday,23,49.14,52
+Hanoi,2023,5,Saturday,0,46.43,52
+Hanoi,2023,5,Saturday,1,44.24,52
+Hanoi,2023,5,Saturday,2,41.91,52
+Hanoi,2023,5,Saturday,3,40.32,52
+Hanoi,2023,5,Saturday,4,38.95,52
+Hanoi,2023,5,Saturday,5,37.87,52
+Hanoi,2023,5,Saturday,6,37.85,52
+Hanoi,2023,5,Saturday,7,41.1,52
+Hanoi,2023,5,Saturday,8,38.87,52
+Hanoi,2023,5,Saturday,9,35.77,52
+Hanoi,2023,5,Saturday,10,34.76,52
+Hanoi,2023,5,Saturday,11,35.86,52
+Hanoi,2023,5,Saturday,12,37.11,52
+Hanoi,2023,5,Saturday,13,37.69,52
+Hanoi,2023,5,Saturday,14,37.7,52
+Hanoi,2023,5,Saturday,15,37.44,52
+Hanoi,2023,5,Saturday,16,37.3,52
+Hanoi,2023,5,Saturday,17,38.97,52
+Hanoi,2023,5,Saturday,18,43.83,52
+Hanoi,2023,5,Saturday,19,51.21,52
+Hanoi,2023,5,Saturday,20,53.5,52
+Hanoi,2023,5,Saturday,21,53.68,52
+Hanoi,2023,5,Saturday,22,53.42,52
+Hanoi,2023,5,Saturday,23,52.08,52
+Hanoi,2023,6,Sunday,0,49.08,53
+Hanoi,2023,6,Sunday,1,46.55,53
+Hanoi,2023,6,Sunday,2,44.53,53
+Hanoi,2023,6,Sunday,3,42.79,53
+Hanoi,2023,6,Sunday,4,41.37,53
+Hanoi,2023,6,Sunday,5,40.39,53
+Hanoi,2023,6,Sunday,6,41.02,53
+Hanoi,2023,6,Sunday,7,42.42,53
+Hanoi,2023,6,Sunday,8,40.81,53
+Hanoi,2023,6,Sunday,9,38.07,53
+Hanoi,2023,6,Sunday,10,36.29,53
+Hanoi,2023,6,Sunday,11,35.52,53
+Hanoi,2023,6,Sunday,12,35.62,53
+Hanoi,2023,6,Sunday,13,36.2,53
+Hanoi,2023,6,Sunday,14,36.88,53
+Hanoi,2023,6,Sunday,15,36.92,53
+Hanoi,2023,6,Sunday,16,37.23,53
+Hanoi,2023,6,Sunday,17,39.48,53
+Hanoi,2023,6,Sunday,18,44.15,53
+Hanoi,2023,6,Sunday,19,50.85,53
+Hanoi,2023,6,Sunday,20,53.16,53
+Hanoi,2023,6,Sunday,21,53.9,53
+Hanoi,2023,6,Sunday,22,55.25,53
+Hanoi,2023,6,Sunday,23,54.66,53
+Hanoi,2024,0,Monday,0,43.78,53
+Hanoi,2024,0,Monday,1,41.92,53
+Hanoi,2024,0,Monday,2,40.23,53
+Hanoi,2024,0,Monday,3,38.91,53
+Hanoi,2024,0,Monday,4,37.64,53
+Hanoi,2024,0,Monday,5,36.49,53
+Hanoi,2024,0,Monday,6,36.71,53
+Hanoi,2024,0,Monday,7,39.41,53
+Hanoi,2024,0,Monday,8,37.72,53
+Hanoi,2024,0,Monday,9,35.13,53
+Hanoi,2024,0,Monday,10,34.48,53
+Hanoi,2024,0,Monday,11,35.44,53
+Hanoi,2024,0,Monday,12,36.86,53
+Hanoi,2024,0,Monday,13,37.76,53
+Hanoi,2024,0,Monday,14,38.26,53
+Hanoi,2024,0,Monday,15,38.09,53
+Hanoi,2024,0,Monday,16,37.76,53
+Hanoi,2024,0,Monday,17,39.68,53
+Hanoi,2024,0,Monday,18,44.88,53
+Hanoi,2024,0,Monday,19,50.19,53
+Hanoi,2024,0,Monday,20,52.78,53
+Hanoi,2024,0,Monday,21,53.29,53
+Hanoi,2024,0,Monday,22,53.16,53
+Hanoi,2024,0,Monday,23,50.7,53
+Hanoi,2024,1,Tuesday,0,46.62,53
+Hanoi,2024,1,Tuesday,1,43.61,53
+Hanoi,2024,1,Tuesday,2,41.14,53
+Hanoi,2024,1,Tuesday,3,38.82,53
+Hanoi,2024,1,Tuesday,4,37.2,53
+Hanoi,2024,1,Tuesday,5,36.01,53
+Hanoi,2024,1,Tuesday,6,36.27,53
+Hanoi,2024,1,Tuesday,7,39.38,53
+Hanoi,2024,1,Tuesday,8,38.84,53
+Hanoi,2024,1,Tuesday,9,36.92,53
+Hanoi,2024,1,Tuesday,10,36.7,53
+Hanoi,2024,1,Tuesday,11,37.72,53
+Hanoi,2024,1,Tuesday,12,38.9,53
+Hanoi,2024,1,Tuesday,13,39.63,53
+Hanoi,2024,1,Tuesday,14,39.89,53
+Hanoi,2024,1,Tuesday,15,39.73,53
+Hanoi,2024,1,Tuesday,16,39.92,53
+Hanoi,2024,1,Tuesday,17,42.77,53
+Hanoi,2024,1,Tuesday,18,47.99,53
+Hanoi,2024,1,Tuesday,19,54.63,53
+Hanoi,2024,1,Tuesday,20,56.7,53
+Hanoi,2024,1,Tuesday,21,55.35,53
+Hanoi,2024,1,Tuesday,22,53.8,53
+Hanoi,2024,1,Tuesday,23,50.99,53
+Hanoi,2024,2,Wednesday,0,45.4,52
+Hanoi,2024,2,Wednesday,1,42.35,52
+Hanoi,2024,2,Wednesday,2,39.81,52
+Hanoi,2024,2,Wednesday,3,37.47,52
+Hanoi,2024,2,Wednesday,4,35.67,52
+Hanoi,2024,2,Wednesday,5,34.74,52
+Hanoi,2024,2,Wednesday,6,35.22,52
+Hanoi,2024,2,Wednesday,7,36.22,52
+Hanoi,2024,2,Wednesday,8,34.88,52
+Hanoi,2024,2,Wednesday,9,33.11,52
+Hanoi,2024,2,Wednesday,10,33.22,52
+Hanoi,2024,2,Wednesday,11,34.43,52
+Hanoi,2024,2,Wednesday,12,35.55,52
+Hanoi,2024,2,Wednesday,13,36.29,52
+Hanoi,2024,2,Wednesday,14,36.82,52
+Hanoi,2024,2,Wednesday,15,37.26,52
+Hanoi,2024,2,Wednesday,16,37.65,52
+Hanoi,2024,2,Wednesday,17,39.2,52
+Hanoi,2024,2,Wednesday,18,42.91,52
+Hanoi,2024,2,Wednesday,19,49.12,52
+Hanoi,2024,2,Wednesday,20,51.03,52
+Hanoi,2024,2,Wednesday,21,49.84,52
+Hanoi,2024,2,Wednesday,22,48.77,52
+Hanoi,2024,2,Wednesday,23,46.65,52
+Hanoi,2024,3,Thursday,0,43.05,52
+Hanoi,2024,3,Thursday,1,40.66,52
+Hanoi,2024,3,Thursday,2,38.67,52
+Hanoi,2024,3,Thursday,3,37.55,52
+Hanoi,2024,3,Thursday,4,36.73,52
+Hanoi,2024,3,Thursday,5,36.16,52
+Hanoi,2024,3,Thursday,6,37.03,52
+Hanoi,2024,3,Thursday,7,39.65,52
+Hanoi,2024,3,Thursday,8,38.45,52
+Hanoi,2024,3,Thursday,9,35.97,52
+Hanoi,2024,3,Thursday,10,35.21,52
+Hanoi,2024,3,Thursday,11,35.57,52
+Hanoi,2024,3,Thursday,12,36.18,52
+Hanoi,2024,3,Thursday,13,36.99,52
+Hanoi,2024,3,Thursday,14,37.59,52
+Hanoi,2024,3,Thursday,15,37.32,52
+Hanoi,2024,3,Thursday,16,37.38,52
+Hanoi,2024,3,Thursday,17,39.57,52
+Hanoi,2024,3,Thursday,18,44.26,52
+Hanoi,2024,3,Thursday,19,50.95,52
+Hanoi,2024,3,Thursday,20,52.39,52
+Hanoi,2024,3,Thursday,21,51.42,52
+Hanoi,2024,3,Thursday,22,50.42,52
+Hanoi,2024,3,Thursday,23,48.43,52
+Hanoi,2024,4,Friday,0,44.77,52
+Hanoi,2024,4,Friday,1,42.0,52
+Hanoi,2024,4,Friday,2,39.46,52
+Hanoi,2024,4,Friday,3,37.07,52
+Hanoi,2024,4,Friday,4,35.02,52
+Hanoi,2024,4,Friday,5,33.72,52
+Hanoi,2024,4,Friday,6,34.04,52
+Hanoi,2024,4,Friday,7,36.71,52
+Hanoi,2024,4,Friday,8,35.76,52
+Hanoi,2024,4,Friday,9,33.59,52
+Hanoi,2024,4,Friday,10,32.91,52
+Hanoi,2024,4,Friday,11,33.03,52
+Hanoi,2024,4,Friday,12,33.57,52
+Hanoi,2024,4,Friday,13,33.88,52
+Hanoi,2024,4,Friday,14,34.34,52
+Hanoi,2024,4,Friday,15,34.87,52
+Hanoi,2024,4,Friday,16,35.27,52
+Hanoi,2024,4,Friday,17,38.8,52
+Hanoi,2024,4,Friday,18,44.17,52
+Hanoi,2024,4,Friday,19,47.49,52
+Hanoi,2024,4,Friday,20,47.89,52
+Hanoi,2024,4,Friday,21,46.53,52
+Hanoi,2024,4,Friday,22,45.92,52
+Hanoi,2024,4,Friday,23,43.74,52
+Hanoi,2024,5,Saturday,0,40.47,52
+Hanoi,2024,5,Saturday,1,38.35,52
+Hanoi,2024,5,Saturday,2,36.68,52
+Hanoi,2024,5,Saturday,3,35.72,52
+Hanoi,2024,5,Saturday,4,34.75,52
+Hanoi,2024,5,Saturday,5,33.51,52
+Hanoi,2024,5,Saturday,6,33.78,52
+Hanoi,2024,5,Saturday,7,36.76,52
+Hanoi,2024,5,Saturday,8,35.84,52
+Hanoi,2024,5,Saturday,9,34.3,52
+Hanoi,2024,5,Saturday,10,33.8,52
+Hanoi,2024,5,Saturday,11,34.24,52
+Hanoi,2024,5,Saturday,12,35.09,52
+Hanoi,2024,5,Saturday,13,35.35,52
+Hanoi,2024,5,Saturday,14,35.56,52
+Hanoi,2024,5,Saturday,15,35.36,52
+Hanoi,2024,5,Saturday,16,35.01,52
+Hanoi,2024,5,Saturday,17,37.39,52
+Hanoi,2024,5,Saturday,18,41.53,52
+Hanoi,2024,5,Saturday,19,48.56,52
+Hanoi,2024,5,Saturday,20,49.95,52
+Hanoi,2024,5,Saturday,21,48.82,52
+Hanoi,2024,5,Saturday,22,47.43,52
+Hanoi,2024,5,Saturday,23,45.28,52
+Hanoi,2024,6,Sunday,0,41.36,52
+Hanoi,2024,6,Sunday,1,38.45,52
+Hanoi,2024,6,Sunday,2,36.16,52
+Hanoi,2024,6,Sunday,3,34.1,52
+Hanoi,2024,6,Sunday,4,32.38,52
+Hanoi,2024,6,Sunday,5,31.05,52
+Hanoi,2024,6,Sunday,6,31.26,52
+Hanoi,2024,6,Sunday,7,33.06,52
+Hanoi,2024,6,Sunday,8,32.22,52
+Hanoi,2024,6,Sunday,9,30.02,52
+Hanoi,2024,6,Sunday,10,30.43,52
+Hanoi,2024,6,Sunday,11,31.94,52
+Hanoi,2024,6,Sunday,12,33.81,52
+Hanoi,2024,6,Sunday,13,35.27,52
+Hanoi,2024,6,Sunday,14,36.15,52
+Hanoi,2024,6,Sunday,15,36.86,52
+Hanoi,2024,6,Sunday,16,37.64,52
+Hanoi,2024,6,Sunday,17,39.95,52
+Hanoi,2024,6,Sunday,18,44.14,52
+Hanoi,2024,6,Sunday,19,48.64,52
+Hanoi,2024,6,Sunday,20,49.03,52
+Hanoi,2024,6,Sunday,21,48.01,52
+Hanoi,2024,6,Sunday,22,47.68,52
+Hanoi,2024,6,Sunday,23,46.37,52
+Hanoi,2025,0,Monday,0,68.59,52
+Hanoi,2025,0,Monday,1,66.35,52
+Hanoi,2025,0,Monday,2,64.58,52
+Hanoi,2025,0,Monday,3,63.1,52
+Hanoi,2025,0,Monday,4,61.73,52
+Hanoi,2025,0,Monday,5,60.17,52
+Hanoi,2025,0,Monday,6,59.71,52
+Hanoi,2025,0,Monday,7,58.3,52
+Hanoi,2025,0,Monday,8,52.15,52
+Hanoi,2025,0,Monday,9,44.17,52
+Hanoi,2025,0,Monday,10,38.99,52
+Hanoi,2025,0,Monday,11,36.2,52
+Hanoi,2025,0,Monday,12,36.13,52
+Hanoi,2025,0,Monday,13,36.75,52
+Hanoi,2025,0,Monday,14,37.62,52
+Hanoi,2025,0,Monday,15,38.73,52
+Hanoi,2025,0,Monday,16,39.86,52
+Hanoi,2025,0,Monday,17,44.3,52
+Hanoi,2025,0,Monday,18,55.5,52
+Hanoi,2025,0,Monday,19,65.01,52
+Hanoi,2025,0,Monday,20,66.34,52
+Hanoi,2025,0,Monday,21,65.31,52
+Hanoi,2025,0,Monday,22,64.74,52
+Hanoi,2025,0,Monday,23,62.53,52
+Hanoi,2025,1,Tuesday,0,59.54,52
+Hanoi,2025,1,Tuesday,1,57.62,52
+Hanoi,2025,1,Tuesday,2,56.52,52
+Hanoi,2025,1,Tuesday,3,55.99,52
+Hanoi,2025,1,Tuesday,4,56.08,52
+Hanoi,2025,1,Tuesday,5,56.1,52
+Hanoi,2025,1,Tuesday,6,57.16,52
+Hanoi,2025,1,Tuesday,7,52.94,52
+Hanoi,2025,1,Tuesday,8,47.92,52
+Hanoi,2025,1,Tuesday,9,42.85,52
+Hanoi,2025,1,Tuesday,10,39.77,52
+Hanoi,2025,1,Tuesday,11,37.75,52
+Hanoi,2025,1,Tuesday,12,36.88,52
+Hanoi,2025,1,Tuesday,13,37.11,52
+Hanoi,2025,1,Tuesday,14,37.92,52
+Hanoi,2025,1,Tuesday,15,38.02,52
+Hanoi,2025,1,Tuesday,16,38.45,52
+Hanoi,2025,1,Tuesday,17,41.9,52
+Hanoi,2025,1,Tuesday,18,52.04,52
+Hanoi,2025,1,Tuesday,19,60.81,52
+Hanoi,2025,1,Tuesday,20,64.59,52
+Hanoi,2025,1,Tuesday,21,65.45,52
+Hanoi,2025,1,Tuesday,22,67.41,52
+Hanoi,2025,1,Tuesday,23,67.73,52
+Hanoi,2025,2,Wednesday,0,67.12,53
+Hanoi,2025,2,Wednesday,1,66.0,53
+Hanoi,2025,2,Wednesday,2,63.41,53
+Hanoi,2025,2,Wednesday,3,60.37,53
+Hanoi,2025,2,Wednesday,4,58.39,53
+Hanoi,2025,2,Wednesday,5,57.09,53
+Hanoi,2025,2,Wednesday,6,57.02,53
+Hanoi,2025,2,Wednesday,7,55.03,53
+Hanoi,2025,2,Wednesday,8,49.56,53
+Hanoi,2025,2,Wednesday,9,44.11,53
+Hanoi,2025,2,Wednesday,10,39.77,53
+Hanoi,2025,2,Wednesday,11,37.45,53
+Hanoi,2025,2,Wednesday,12,36.64,53
+Hanoi,2025,2,Wednesday,13,37.01,53
+Hanoi,2025,2,Wednesday,14,37.43,53
+Hanoi,2025,2,Wednesday,15,37.75,53
+Hanoi,2025,2,Wednesday,16,37.78,53
+Hanoi,2025,2,Wednesday,17,41.65,53
+Hanoi,2025,2,Wednesday,18,53.39,53
+Hanoi,2025,2,Wednesday,19,65.2,53
+Hanoi,2025,2,Wednesday,20,70.35,53
+Hanoi,2025,2,Wednesday,21,72.08,53
+Hanoi,2025,2,Wednesday,22,73.3,53
+Hanoi,2025,2,Wednesday,23,72.63,53
+Hanoi,2025,3,Thursday,0,70.18,52
+Hanoi,2025,3,Thursday,1,66.24,52
+Hanoi,2025,3,Thursday,2,62.75,52
+Hanoi,2025,3,Thursday,3,60.6,52
+Hanoi,2025,3,Thursday,4,59.72,52
+Hanoi,2025,3,Thursday,5,59.2,52
+Hanoi,2025,3,Thursday,6,60.72,52
+Hanoi,2025,3,Thursday,7,57.27,52
+Hanoi,2025,3,Thursday,8,50.44,52
+Hanoi,2025,3,Thursday,9,43.55,52
+Hanoi,2025,3,Thursday,10,39.07,52
+Hanoi,2025,3,Thursday,11,36.95,52
+Hanoi,2025,3,Thursday,12,36.7,52
+Hanoi,2025,3,Thursday,13,37.34,52
+Hanoi,2025,3,Thursday,14,37.94,52
+Hanoi,2025,3,Thursday,15,38.17,52
+Hanoi,2025,3,Thursday,16,38.57,52
+Hanoi,2025,3,Thursday,17,42.38,52
+Hanoi,2025,3,Thursday,18,51.8,52
+Hanoi,2025,3,Thursday,19,60.62,52
+Hanoi,2025,3,Thursday,20,63.56,52
+Hanoi,2025,3,Thursday,21,63.28,52
+Hanoi,2025,3,Thursday,22,63.68,52
+Hanoi,2025,3,Thursday,23,62.65,52
+Hanoi,2025,4,Friday,0,60.59,52
+Hanoi,2025,4,Friday,1,59.58,52
+Hanoi,2025,4,Friday,2,58.64,52
+Hanoi,2025,4,Friday,3,57.95,52
+Hanoi,2025,4,Friday,4,57.24,52
+Hanoi,2025,4,Friday,5,57.12,52
+Hanoi,2025,4,Friday,6,58.37,52
+Hanoi,2025,4,Friday,7,56.27,52
+Hanoi,2025,4,Friday,8,49.93,52
+Hanoi,2025,4,Friday,9,42.12,52
+Hanoi,2025,4,Friday,10,37.77,52
+Hanoi,2025,4,Friday,11,35.63,52
+Hanoi,2025,4,Friday,12,35.21,52
+Hanoi,2025,4,Friday,13,35.47,52
+Hanoi,2025,4,Friday,14,36.02,52
+Hanoi,2025,4,Friday,15,36.4,52
+Hanoi,2025,4,Friday,16,37.16,52
+Hanoi,2025,4,Friday,17,42.17,52
+Hanoi,2025,4,Friday,18,52.28,52
+Hanoi,2025,4,Friday,19,58.23,52
+Hanoi,2025,4,Friday,20,59.72,52
+Hanoi,2025,4,Friday,21,59.97,52
+Hanoi,2025,4,Friday,22,60.62,52
+Hanoi,2025,4,Friday,23,60.54,52
+Hanoi,2025,5,Saturday,0,58.37,52
+Hanoi,2025,5,Saturday,1,57.09,52
+Hanoi,2025,5,Saturday,2,56.61,52
+Hanoi,2025,5,Saturday,3,55.96,52
+Hanoi,2025,5,Saturday,4,56.26,52
+Hanoi,2025,5,Saturday,5,56.97,52
+Hanoi,2025,5,Saturday,6,59.05,52
+Hanoi,2025,5,Saturday,7,56.54,52
+Hanoi,2025,5,Saturday,8,48.48,52
+Hanoi,2025,5,Saturday,9,40.91,52
+Hanoi,2025,5,Saturday,10,36.55,52
+Hanoi,2025,5,Saturday,11,34.25,52
+Hanoi,2025,5,Saturday,12,33.58,52
+Hanoi,2025,5,Saturday,13,33.98,52
+Hanoi,2025,5,Saturday,14,34.45,52
+Hanoi,2025,5,Saturday,15,34.42,52
+Hanoi,2025,5,Saturday,16,34.72,52
+Hanoi,2025,5,Saturday,17,40.39,52
+Hanoi,2025,5,Saturday,18,50.9,52
+Hanoi,2025,5,Saturday,19,59.75,52
+Hanoi,2025,5,Saturday,20,63.1,52
+Hanoi,2025,5,Saturday,21,64.47,52
+Hanoi,2025,5,Saturday,22,66.51,52
+Hanoi,2025,5,Saturday,23,67.56,52
+Hanoi,2025,6,Sunday,0,65.95,52
+Hanoi,2025,6,Sunday,1,64.32,52
+Hanoi,2025,6,Sunday,2,63.45,52
+Hanoi,2025,6,Sunday,3,62.5,52
+Hanoi,2025,6,Sunday,4,61.07,52
+Hanoi,2025,6,Sunday,5,59.54,52
+Hanoi,2025,6,Sunday,6,59.0,52
+Hanoi,2025,6,Sunday,7,58.98,52
+Hanoi,2025,6,Sunday,8,51.25,52
+Hanoi,2025,6,Sunday,9,42.43,52
+Hanoi,2025,6,Sunday,10,36.47,52
+Hanoi,2025,6,Sunday,11,33.68,52
+Hanoi,2025,6,Sunday,12,32.96,52
+Hanoi,2025,6,Sunday,13,33.2,52
+Hanoi,2025,6,Sunday,14,33.76,52
+Hanoi,2025,6,Sunday,15,34.29,52
+Hanoi,2025,6,Sunday,16,34.98,52
+Hanoi,2025,6,Sunday,17,40.7,52
+Hanoi,2025,6,Sunday,18,53.3,52
+Hanoi,2025,6,Sunday,19,63.12,52
+Hanoi,2025,6,Sunday,20,68.26,52
+Hanoi,2025,6,Sunday,21,70.25,52
+Hanoi,2025,6,Sunday,22,71.85,52
+Hanoi,2025,6,Sunday,23,71.26,52
+Hanoi,2026,0,Monday,0,51.99,43
+Hanoi,2026,0,Monday,1,52.06,43
+Hanoi,2026,0,Monday,2,52.26,43
+Hanoi,2026,0,Monday,3,52.14,43
+Hanoi,2026,0,Monday,4,51.37,43
+Hanoi,2026,0,Monday,5,50.51,43
+Hanoi,2026,0,Monday,6,50.87,43
+Hanoi,2026,0,Monday,7,48.43,43
+Hanoi,2026,0,Monday,8,44.29,43
+Hanoi,2026,0,Monday,9,37.75,43
+Hanoi,2026,0,Monday,10,34.27,43
+Hanoi,2026,0,Monday,11,34.13,43
+Hanoi,2026,0,Monday,12,34.65,43
+Hanoi,2026,0,Monday,13,35.2,43
+Hanoi,2026,0,Monday,14,35.75,43
+Hanoi,2026,0,Monday,15,35.73,43
+Hanoi,2026,0,Monday,16,35.87,43
+Hanoi,2026,0,Monday,17,38.18,43
+Hanoi,2026,0,Monday,18,45.45,43
+Hanoi,2026,0,Monday,19,52.81,43
+Hanoi,2026,0,Monday,20,55.89,43
+Hanoi,2026,0,Monday,21,56.63,43
+Hanoi,2026,0,Monday,22,57.59,43
+Hanoi,2026,0,Monday,23,57.87,43
+Hanoi,2026,1,Tuesday,0,56.7,43
+Hanoi,2026,1,Tuesday,1,56.17,43
+Hanoi,2026,1,Tuesday,2,56.21,43
+Hanoi,2026,1,Tuesday,3,56.34,43
+Hanoi,2026,1,Tuesday,4,56.11,43
+Hanoi,2026,1,Tuesday,5,55.48,43
+Hanoi,2026,1,Tuesday,6,55.78,43
+Hanoi,2026,1,Tuesday,7,53.85,43
+Hanoi,2026,1,Tuesday,8,47.9,43
+Hanoi,2026,1,Tuesday,9,40.73,43
+Hanoi,2026,1,Tuesday,10,36.57,43
+Hanoi,2026,1,Tuesday,11,36.75,43
+Hanoi,2026,1,Tuesday,12,37.82,43
+Hanoi,2026,1,Tuesday,13,38.3,43
+Hanoi,2026,1,Tuesday,14,38.88,43
+Hanoi,2026,1,Tuesday,15,39.27,43
+Hanoi,2026,1,Tuesday,16,39.96,43
+Hanoi,2026,1,Tuesday,17,43.84,43
+Hanoi,2026,1,Tuesday,18,53.2,43
+Hanoi,2026,1,Tuesday,19,62.61,43
+Hanoi,2026,1,Tuesday,20,65.2,43
+Hanoi,2026,1,Tuesday,21,64.79,43
+Hanoi,2026,1,Tuesday,22,63.49,43
+Hanoi,2026,1,Tuesday,23,60.91,43
+Hanoi,2026,2,Wednesday,0,57.45,43
+Hanoi,2026,2,Wednesday,1,55.47,43
+Hanoi,2026,2,Wednesday,2,54.47,43
+Hanoi,2026,2,Wednesday,3,53.74,43
+Hanoi,2026,2,Wednesday,4,52.64,43
+Hanoi,2026,2,Wednesday,5,52.62,43
+Hanoi,2026,2,Wednesday,6,52.9,43
+Hanoi,2026,2,Wednesday,7,47.67,43
+Hanoi,2026,2,Wednesday,8,41.85,43
+Hanoi,2026,2,Wednesday,9,35.44,43
+Hanoi,2026,2,Wednesday,10,32.71,43
+Hanoi,2026,2,Wednesday,11,32.3,43
+Hanoi,2026,2,Wednesday,12,33.03,43
+Hanoi,2026,2,Wednesday,13,34.03,43
+Hanoi,2026,2,Wednesday,14,34.63,43
+Hanoi,2026,2,Wednesday,15,35.06,43
+Hanoi,2026,2,Wednesday,16,35.38,43
+Hanoi,2026,2,Wednesday,17,38.89,43
+Hanoi,2026,2,Wednesday,18,48.0,43
+Hanoi,2026,2,Wednesday,19,56.98,43
+Hanoi,2026,2,Wednesday,20,62.17,43
+Hanoi,2026,2,Wednesday,21,64.59,43
+Hanoi,2026,2,Wednesday,22,65.75,43
+Hanoi,2026,2,Wednesday,23,65.69,43
+Hanoi,2026,3,Thursday,0,63.82,44
+Hanoi,2026,3,Thursday,1,62.88,44
+Hanoi,2026,3,Thursday,2,59.87,44
+Hanoi,2026,3,Thursday,3,57.49,44
+Hanoi,2026,3,Thursday,4,56.0,44
+Hanoi,2026,3,Thursday,5,54.58,44
+Hanoi,2026,3,Thursday,6,54.54,44
+Hanoi,2026,3,Thursday,7,52.76,44
+Hanoi,2026,3,Thursday,8,46.91,44
+Hanoi,2026,3,Thursday,9,40.63,44
+Hanoi,2026,3,Thursday,10,36.76,44
+Hanoi,2026,3,Thursday,11,35.12,44
+Hanoi,2026,3,Thursday,12,34.65,44
+Hanoi,2026,3,Thursday,13,35.42,44
+Hanoi,2026,3,Thursday,14,35.95,44
+Hanoi,2026,3,Thursday,15,35.9,44
+Hanoi,2026,3,Thursday,16,35.96,44
+Hanoi,2026,3,Thursday,17,38.74,44
+Hanoi,2026,3,Thursday,18,47.29,44
+Hanoi,2026,3,Thursday,19,57.49,44
+Hanoi,2026,3,Thursday,20,64.05,44
+Hanoi,2026,3,Thursday,21,67.94,44
+Hanoi,2026,3,Thursday,22,69.48,44
+Hanoi,2026,3,Thursday,23,69.14,44
+Hanoi,2026,4,Friday,0,66.29,44
+Hanoi,2026,4,Friday,1,63.36,44
+Hanoi,2026,4,Friday,2,59.15,44
+Hanoi,2026,4,Friday,3,56.76,44
+Hanoi,2026,4,Friday,4,55.47,44
+Hanoi,2026,4,Friday,5,54.22,44
+Hanoi,2026,4,Friday,6,53.99,44
+Hanoi,2026,4,Friday,7,53.77,44
+Hanoi,2026,4,Friday,8,47.06,44
+Hanoi,2026,4,Friday,9,40.81,44
+Hanoi,2026,4,Friday,10,37.03,44
+Hanoi,2026,4,Friday,11,34.5,44
+Hanoi,2026,4,Friday,12,34.18,44
+Hanoi,2026,4,Friday,13,34.96,44
+Hanoi,2026,4,Friday,14,35.52,44
+Hanoi,2026,4,Friday,15,35.98,44
+Hanoi,2026,4,Friday,16,36.5,44
+Hanoi,2026,4,Friday,17,39.55,44
+Hanoi,2026,4,Friday,18,47.28,44
+Hanoi,2026,4,Friday,19,59.63,44
+Hanoi,2026,4,Friday,20,61.02,44
+Hanoi,2026,4,Friday,21,59.04,44
+Hanoi,2026,4,Friday,22,58.85,44
+Hanoi,2026,4,Friday,23,59.7,44
+Hanoi,2026,5,Saturday,0,60.53,44
+Hanoi,2026,5,Saturday,1,61.62,44
+Hanoi,2026,5,Saturday,2,61.83,44
+Hanoi,2026,5,Saturday,3,60.89,44
+Hanoi,2026,5,Saturday,4,58.85,44
+Hanoi,2026,5,Saturday,5,57.5,44
+Hanoi,2026,5,Saturday,6,57.4,44
+Hanoi,2026,5,Saturday,7,52.35,44
+Hanoi,2026,5,Saturday,8,45.23,44
+Hanoi,2026,5,Saturday,9,38.6,44
+Hanoi,2026,5,Saturday,10,35.03,44
+Hanoi,2026,5,Saturday,11,32.81,44
+Hanoi,2026,5,Saturday,12,31.75,44
+Hanoi,2026,5,Saturday,13,31.98,44
+Hanoi,2026,5,Saturday,14,32.22,44
+Hanoi,2026,5,Saturday,15,32.53,44
+Hanoi,2026,5,Saturday,16,32.91,44
+Hanoi,2026,5,Saturday,17,35.71,44
+Hanoi,2026,5,Saturday,18,42.86,44
+Hanoi,2026,5,Saturday,19,52.88,44
+Hanoi,2026,5,Saturday,20,55.88,44
+Hanoi,2026,5,Saturday,21,55.74,44
+Hanoi,2026,5,Saturday,22,55.82,44
+Hanoi,2026,5,Saturday,23,56.3,44
+Hanoi,2026,6,Sunday,0,57.56,43
+Hanoi,2026,6,Sunday,1,58.68,43
+Hanoi,2026,6,Sunday,2,59.68,43
+Hanoi,2026,6,Sunday,3,60.75,43
+Hanoi,2026,6,Sunday,4,60.54,43
+Hanoi,2026,6,Sunday,5,60.61,43
+Hanoi,2026,6,Sunday,6,60.0,43
+Hanoi,2026,6,Sunday,7,55.35,43
+Hanoi,2026,6,Sunday,8,48.04,43
+Hanoi,2026,6,Sunday,9,41.1,43
+Hanoi,2026,6,Sunday,10,36.91,43
+Hanoi,2026,6,Sunday,11,35.54,43
+Hanoi,2026,6,Sunday,12,35.84,43
+Hanoi,2026,6,Sunday,13,35.46,43
+Hanoi,2026,6,Sunday,14,35.14,43
+Hanoi,2026,6,Sunday,15,34.42,43
+Hanoi,2026,6,Sunday,16,34.26,43
+Hanoi,2026,6,Sunday,17,37.24,43
+Hanoi,2026,6,Sunday,18,44.37,43
+Hanoi,2026,6,Sunday,19,53.24,43
+Hanoi,2026,6,Sunday,20,56.26,43
+Hanoi,2026,6,Sunday,21,56.4,43
+Hanoi,2026,6,Sunday,22,55.22,43
+Hanoi,2026,6,Sunday,23,53.72,43
+Ho Chi Minh City,2023,0,Monday,0,27.9,52
+Ho Chi Minh City,2023,0,Monday,1,27.12,52
+Ho Chi Minh City,2023,0,Monday,2,26.19,52
+Ho Chi Minh City,2023,0,Monday,3,25.16,52
+Ho Chi Minh City,2023,0,Monday,4,24.61,52
+Ho Chi Minh City,2023,0,Monday,5,24.14,52
+Ho Chi Minh City,2023,0,Monday,6,24.42,52
+Ho Chi Minh City,2023,0,Monday,7,25.72,52
+Ho Chi Minh City,2023,0,Monday,8,22.22,52
+Ho Chi Minh City,2023,0,Monday,9,20.17,52
+Ho Chi Minh City,2023,0,Monday,10,19.68,52
+Ho Chi Minh City,2023,0,Monday,11,20.31,52
+Ho Chi Minh City,2023,0,Monday,12,21.12,52
+Ho Chi Minh City,2023,0,Monday,13,21.76,52
+Ho Chi Minh City,2023,0,Monday,14,22.72,52
+Ho Chi Minh City,2023,0,Monday,15,22.75,52
+Ho Chi Minh City,2023,0,Monday,16,22.73,52
+Ho Chi Minh City,2023,0,Monday,17,23.3,52
+Ho Chi Minh City,2023,0,Monday,18,24.97,52
+Ho Chi Minh City,2023,0,Monday,19,31.73,52
+Ho Chi Minh City,2023,0,Monday,20,30.29,52
+Ho Chi Minh City,2023,0,Monday,21,30.15,52
+Ho Chi Minh City,2023,0,Monday,22,30.29,52
+Ho Chi Minh City,2023,0,Monday,23,29.8,52
+Ho Chi Minh City,2023,1,Tuesday,0,28.45,52
+Ho Chi Minh City,2023,1,Tuesday,1,27.22,52
+Ho Chi Minh City,2023,1,Tuesday,2,26.28,52
+Ho Chi Minh City,2023,1,Tuesday,3,25.48,52
+Ho Chi Minh City,2023,1,Tuesday,4,25.17,52
+Ho Chi Minh City,2023,1,Tuesday,5,25.09,52
+Ho Chi Minh City,2023,1,Tuesday,6,26.01,52
+Ho Chi Minh City,2023,1,Tuesday,7,26.24,52
+Ho Chi Minh City,2023,1,Tuesday,8,22.74,52
+Ho Chi Minh City,2023,1,Tuesday,9,20.96,52
+Ho Chi Minh City,2023,1,Tuesday,10,20.66,52
+Ho Chi Minh City,2023,1,Tuesday,11,21.34,52
+Ho Chi Minh City,2023,1,Tuesday,12,22.51,52
+Ho Chi Minh City,2023,1,Tuesday,13,23.88,52
+Ho Chi Minh City,2023,1,Tuesday,14,24.1,52
+Ho Chi Minh City,2023,1,Tuesday,15,24.19,52
+Ho Chi Minh City,2023,1,Tuesday,16,23.42,52
+Ho Chi Minh City,2023,1,Tuesday,17,23.8,52
+Ho Chi Minh City,2023,1,Tuesday,18,25.05,52
+Ho Chi Minh City,2023,1,Tuesday,19,30.4,52
+Ho Chi Minh City,2023,1,Tuesday,20,30.16,52
+Ho Chi Minh City,2023,1,Tuesday,21,29.56,52
+Ho Chi Minh City,2023,1,Tuesday,22,29.08,52
+Ho Chi Minh City,2023,1,Tuesday,23,27.77,52
+Ho Chi Minh City,2023,2,Wednesday,0,25.68,52
+Ho Chi Minh City,2023,2,Wednesday,1,24.32,52
+Ho Chi Minh City,2023,2,Wednesday,2,23.71,52
+Ho Chi Minh City,2023,2,Wednesday,3,23.36,52
+Ho Chi Minh City,2023,2,Wednesday,4,23.35,52
+Ho Chi Minh City,2023,2,Wednesday,5,23.46,52
+Ho Chi Minh City,2023,2,Wednesday,6,24.61,52
+Ho Chi Minh City,2023,2,Wednesday,7,25.62,52
+Ho Chi Minh City,2023,2,Wednesday,8,22.34,52
+Ho Chi Minh City,2023,2,Wednesday,9,20.57,52
+Ho Chi Minh City,2023,2,Wednesday,10,19.83,52
+Ho Chi Minh City,2023,2,Wednesday,11,20.46,52
+Ho Chi Minh City,2023,2,Wednesday,12,21.31,52
+Ho Chi Minh City,2023,2,Wednesday,13,22.04,52
+Ho Chi Minh City,2023,2,Wednesday,14,22.46,52
+Ho Chi Minh City,2023,2,Wednesday,15,22.19,52
+Ho Chi Minh City,2023,2,Wednesday,16,21.62,52
+Ho Chi Minh City,2023,2,Wednesday,17,21.89,52
+Ho Chi Minh City,2023,2,Wednesday,18,23.64,52
+Ho Chi Minh City,2023,2,Wednesday,19,30.07,52
+Ho Chi Minh City,2023,2,Wednesday,20,29.66,52
+Ho Chi Minh City,2023,2,Wednesday,21,28.65,52
+Ho Chi Minh City,2023,2,Wednesday,22,27.73,52
+Ho Chi Minh City,2023,2,Wednesday,23,26.07,52
+Ho Chi Minh City,2023,3,Thursday,0,23.85,52
+Ho Chi Minh City,2023,3,Thursday,1,22.1,52
+Ho Chi Minh City,2023,3,Thursday,2,20.91,52
+Ho Chi Minh City,2023,3,Thursday,3,20.18,52
+Ho Chi Minh City,2023,3,Thursday,4,20.14,52
+Ho Chi Minh City,2023,3,Thursday,5,20.58,52
+Ho Chi Minh City,2023,3,Thursday,6,22.2,52
+Ho Chi Minh City,2023,3,Thursday,7,23.3,52
+Ho Chi Minh City,2023,3,Thursday,8,20.77,52
+Ho Chi Minh City,2023,3,Thursday,9,19.3,52
+Ho Chi Minh City,2023,3,Thursday,10,19.03,52
+Ho Chi Minh City,2023,3,Thursday,11,19.75,52
+Ho Chi Minh City,2023,3,Thursday,12,20.74,52
+Ho Chi Minh City,2023,3,Thursday,13,21.7,52
+Ho Chi Minh City,2023,3,Thursday,14,22.22,52
+Ho Chi Minh City,2023,3,Thursday,15,21.9,52
+Ho Chi Minh City,2023,3,Thursday,16,21.53,52
+Ho Chi Minh City,2023,3,Thursday,17,22.02,52
+Ho Chi Minh City,2023,3,Thursday,18,24.31,52
+Ho Chi Minh City,2023,3,Thursday,19,28.78,52
+Ho Chi Minh City,2023,3,Thursday,20,28.14,52
+Ho Chi Minh City,2023,3,Thursday,21,27.78,52
+Ho Chi Minh City,2023,3,Thursday,22,28.06,52
+Ho Chi Minh City,2023,3,Thursday,23,27.64,52
+Ho Chi Minh City,2023,4,Friday,0,25.89,52
+Ho Chi Minh City,2023,4,Friday,1,24.79,52
+Ho Chi Minh City,2023,4,Friday,2,24.06,52
+Ho Chi Minh City,2023,4,Friday,3,23.92,52
+Ho Chi Minh City,2023,4,Friday,4,23.91,52
+Ho Chi Minh City,2023,4,Friday,5,24.43,52
+Ho Chi Minh City,2023,4,Friday,6,26.05,52
+Ho Chi Minh City,2023,4,Friday,7,25.51,52
+Ho Chi Minh City,2023,4,Friday,8,22.15,52
+Ho Chi Minh City,2023,4,Friday,9,20.14,52
+Ho Chi Minh City,2023,4,Friday,10,19.94,52
+Ho Chi Minh City,2023,4,Friday,11,21.07,52
+Ho Chi Minh City,2023,4,Friday,12,22.46,52
+Ho Chi Minh City,2023,4,Friday,13,23.58,52
+Ho Chi Minh City,2023,4,Friday,14,24.34,52
+Ho Chi Minh City,2023,4,Friday,15,24.39,52
+Ho Chi Minh City,2023,4,Friday,16,23.95,52
+Ho Chi Minh City,2023,4,Friday,17,23.69,52
+Ho Chi Minh City,2023,4,Friday,18,25.49,52
+Ho Chi Minh City,2023,4,Friday,19,31.48,52
+Ho Chi Minh City,2023,4,Friday,20,30.41,52
+Ho Chi Minh City,2023,4,Friday,21,28.65,52
+Ho Chi Minh City,2023,4,Friday,22,27.44,52
+Ho Chi Minh City,2023,4,Friday,23,26.12,52
+Ho Chi Minh City,2023,5,Saturday,0,24.28,52
+Ho Chi Minh City,2023,5,Saturday,1,23.02,52
+Ho Chi Minh City,2023,5,Saturday,2,22.16,52
+Ho Chi Minh City,2023,5,Saturday,3,21.65,52
+Ho Chi Minh City,2023,5,Saturday,4,21.49,52
+Ho Chi Minh City,2023,5,Saturday,5,21.47,52
+Ho Chi Minh City,2023,5,Saturday,6,22.64,52
+Ho Chi Minh City,2023,5,Saturday,7,21.85,52
+Ho Chi Minh City,2023,5,Saturday,8,19.19,52
+Ho Chi Minh City,2023,5,Saturday,9,17.78,52
+Ho Chi Minh City,2023,5,Saturday,10,17.99,52
+Ho Chi Minh City,2023,5,Saturday,11,19.18,52
+Ho Chi Minh City,2023,5,Saturday,12,20.65,52
+Ho Chi Minh City,2023,5,Saturday,13,22.56,52
+Ho Chi Minh City,2023,5,Saturday,14,23.62,52
+Ho Chi Minh City,2023,5,Saturday,15,23.87,52
+Ho Chi Minh City,2023,5,Saturday,16,23.38,52
+Ho Chi Minh City,2023,5,Saturday,17,23.38,52
+Ho Chi Minh City,2023,5,Saturday,18,24.96,52
+Ho Chi Minh City,2023,5,Saturday,19,29.72,52
+Ho Chi Minh City,2023,5,Saturday,20,28.81,52
+Ho Chi Minh City,2023,5,Saturday,21,28.06,52
+Ho Chi Minh City,2023,5,Saturday,22,27.94,52
+Ho Chi Minh City,2023,5,Saturday,23,27.28,52
+Ho Chi Minh City,2023,6,Sunday,0,26.41,53
+Ho Chi Minh City,2023,6,Sunday,1,25.13,53
+Ho Chi Minh City,2023,6,Sunday,2,24.24,53
+Ho Chi Minh City,2023,6,Sunday,3,23.63,53
+Ho Chi Minh City,2023,6,Sunday,4,22.93,53
+Ho Chi Minh City,2023,6,Sunday,5,22.99,53
+Ho Chi Minh City,2023,6,Sunday,6,24.21,53
+Ho Chi Minh City,2023,6,Sunday,7,23.88,53
+Ho Chi Minh City,2023,6,Sunday,8,20.4,53
+Ho Chi Minh City,2023,6,Sunday,9,18.44,53
+Ho Chi Minh City,2023,6,Sunday,10,18.35,53
+Ho Chi Minh City,2023,6,Sunday,11,19.26,53
+Ho Chi Minh City,2023,6,Sunday,12,20.5,53
+Ho Chi Minh City,2023,6,Sunday,13,21.62,53
+Ho Chi Minh City,2023,6,Sunday,14,22.52,53
+Ho Chi Minh City,2023,6,Sunday,15,21.95,53
+Ho Chi Minh City,2023,6,Sunday,16,21.29,53
+Ho Chi Minh City,2023,6,Sunday,17,21.89,53
+Ho Chi Minh City,2023,6,Sunday,18,24.23,53
+Ho Chi Minh City,2023,6,Sunday,19,30.12,53
+Ho Chi Minh City,2023,6,Sunday,20,30.63,53
+Ho Chi Minh City,2023,6,Sunday,21,30.42,53
+Ho Chi Minh City,2023,6,Sunday,22,30.17,53
+Ho Chi Minh City,2023,6,Sunday,23,29.27,53
+Ho Chi Minh City,2024,0,Monday,0,23.03,53
+Ho Chi Minh City,2024,0,Monday,1,21.72,53
+Ho Chi Minh City,2024,0,Monday,2,20.65,53
+Ho Chi Minh City,2024,0,Monday,3,19.74,53
+Ho Chi Minh City,2024,0,Monday,4,19.33,53
+Ho Chi Minh City,2024,0,Monday,5,19.35,53
+Ho Chi Minh City,2024,0,Monday,6,20.47,53
+Ho Chi Minh City,2024,0,Monday,7,21.94,53
+Ho Chi Minh City,2024,0,Monday,8,20.43,53
+Ho Chi Minh City,2024,0,Monday,9,19.41,53
+Ho Chi Minh City,2024,0,Monday,10,19.58,53
+Ho Chi Minh City,2024,0,Monday,11,20.28,53
+Ho Chi Minh City,2024,0,Monday,12,20.84,53
+Ho Chi Minh City,2024,0,Monday,13,21.34,53
+Ho Chi Minh City,2024,0,Monday,14,21.71,53
+Ho Chi Minh City,2024,0,Monday,15,21.48,53
+Ho Chi Minh City,2024,0,Monday,16,21.25,53
+Ho Chi Minh City,2024,0,Monday,17,22.24,53
+Ho Chi Minh City,2024,0,Monday,18,24.61,53
+Ho Chi Minh City,2024,0,Monday,19,30.3,53
+Ho Chi Minh City,2024,0,Monday,20,29.62,53
+Ho Chi Minh City,2024,0,Monday,21,28.71,53
+Ho Chi Minh City,2024,0,Monday,22,28.11,53
+Ho Chi Minh City,2024,0,Monday,23,26.92,53
+Ho Chi Minh City,2024,1,Tuesday,0,24.81,53
+Ho Chi Minh City,2024,1,Tuesday,1,23.4,53
+Ho Chi Minh City,2024,1,Tuesday,2,22.38,53
+Ho Chi Minh City,2024,1,Tuesday,3,21.83,53
+Ho Chi Minh City,2024,1,Tuesday,4,21.22,53
+Ho Chi Minh City,2024,1,Tuesday,5,21.07,53
+Ho Chi Minh City,2024,1,Tuesday,6,22.39,53
+Ho Chi Minh City,2024,1,Tuesday,7,24.28,53
+Ho Chi Minh City,2024,1,Tuesday,8,22.14,53
+Ho Chi Minh City,2024,1,Tuesday,9,20.78,53
+Ho Chi Minh City,2024,1,Tuesday,10,20.77,53
+Ho Chi Minh City,2024,1,Tuesday,11,21.73,53
+Ho Chi Minh City,2024,1,Tuesday,12,22.27,53
+Ho Chi Minh City,2024,1,Tuesday,13,22.81,53
+Ho Chi Minh City,2024,1,Tuesday,14,23.13,53
+Ho Chi Minh City,2024,1,Tuesday,15,22.85,53
+Ho Chi Minh City,2024,1,Tuesday,16,22.48,53
+Ho Chi Minh City,2024,1,Tuesday,17,23.02,53
+Ho Chi Minh City,2024,1,Tuesday,18,24.68,53
+Ho Chi Minh City,2024,1,Tuesday,19,30.84,53
+Ho Chi Minh City,2024,1,Tuesday,20,29.47,53
+Ho Chi Minh City,2024,1,Tuesday,21,28.25,53
+Ho Chi Minh City,2024,1,Tuesday,22,28.03,53
+Ho Chi Minh City,2024,1,Tuesday,23,27.1,53
+Ho Chi Minh City,2024,2,Wednesday,0,25.0,52
+Ho Chi Minh City,2024,2,Wednesday,1,23.38,52
+Ho Chi Minh City,2024,2,Wednesday,2,22.09,52
+Ho Chi Minh City,2024,2,Wednesday,3,21.26,52
+Ho Chi Minh City,2024,2,Wednesday,4,20.64,52
+Ho Chi Minh City,2024,2,Wednesday,5,20.32,52
+Ho Chi Minh City,2024,2,Wednesday,6,21.34,52
+Ho Chi Minh City,2024,2,Wednesday,7,24.5,52
+Ho Chi Minh City,2024,2,Wednesday,8,22.3,52
+Ho Chi Minh City,2024,2,Wednesday,9,20.92,52
+Ho Chi Minh City,2024,2,Wednesday,10,20.85,52
+Ho Chi Minh City,2024,2,Wednesday,11,21.22,52
+Ho Chi Minh City,2024,2,Wednesday,12,21.56,52
+Ho Chi Minh City,2024,2,Wednesday,13,22.13,52
+Ho Chi Minh City,2024,2,Wednesday,14,22.33,52
+Ho Chi Minh City,2024,2,Wednesday,15,22.24,52
+Ho Chi Minh City,2024,2,Wednesday,16,21.86,52
+Ho Chi Minh City,2024,2,Wednesday,17,22.26,52
+Ho Chi Minh City,2024,2,Wednesday,18,24.08,52
+Ho Chi Minh City,2024,2,Wednesday,19,27.66,52
+Ho Chi Minh City,2024,2,Wednesday,20,27.19,52
+Ho Chi Minh City,2024,2,Wednesday,21,26.26,52
+Ho Chi Minh City,2024,2,Wednesday,22,26.04,52
+Ho Chi Minh City,2024,2,Wednesday,23,25.58,52
+Ho Chi Minh City,2024,3,Thursday,0,24.02,52
+Ho Chi Minh City,2024,3,Thursday,1,22.74,52
+Ho Chi Minh City,2024,3,Thursday,2,21.74,52
+Ho Chi Minh City,2024,3,Thursday,3,20.98,52
+Ho Chi Minh City,2024,3,Thursday,4,20.35,52
+Ho Chi Minh City,2024,3,Thursday,5,20.01,52
+Ho Chi Minh City,2024,3,Thursday,6,21.05,52
+Ho Chi Minh City,2024,3,Thursday,7,20.73,52
+Ho Chi Minh City,2024,3,Thursday,8,19.12,52
+Ho Chi Minh City,2024,3,Thursday,9,17.82,52
+Ho Chi Minh City,2024,3,Thursday,10,17.74,52
+Ho Chi Minh City,2024,3,Thursday,11,18.48,52
+Ho Chi Minh City,2024,3,Thursday,12,19.43,52
+Ho Chi Minh City,2024,3,Thursday,13,19.97,52
+Ho Chi Minh City,2024,3,Thursday,14,20.27,52
+Ho Chi Minh City,2024,3,Thursday,15,20.54,52
+Ho Chi Minh City,2024,3,Thursday,16,20.02,52
+Ho Chi Minh City,2024,3,Thursday,17,20.67,52
+Ho Chi Minh City,2024,3,Thursday,18,22.48,52
+Ho Chi Minh City,2024,3,Thursday,19,26.46,52
+Ho Chi Minh City,2024,3,Thursday,20,26.27,52
+Ho Chi Minh City,2024,3,Thursday,21,25.99,52
+Ho Chi Minh City,2024,3,Thursday,22,26.04,52
+Ho Chi Minh City,2024,3,Thursday,23,24.95,52
+Ho Chi Minh City,2024,4,Friday,0,22.92,52
+Ho Chi Minh City,2024,4,Friday,1,21.31,52
+Ho Chi Minh City,2024,4,Friday,2,20.14,52
+Ho Chi Minh City,2024,4,Friday,3,19.39,52
+Ho Chi Minh City,2024,4,Friday,4,18.94,52
+Ho Chi Minh City,2024,4,Friday,5,18.79,52
+Ho Chi Minh City,2024,4,Friday,6,19.88,52
+Ho Chi Minh City,2024,4,Friday,7,21.98,52
+Ho Chi Minh City,2024,4,Friday,8,20.26,52
+Ho Chi Minh City,2024,4,Friday,9,19.1,52
+Ho Chi Minh City,2024,4,Friday,10,19.02,52
+Ho Chi Minh City,2024,4,Friday,11,19.62,52
+Ho Chi Minh City,2024,4,Friday,12,20.35,52
+Ho Chi Minh City,2024,4,Friday,13,20.83,52
+Ho Chi Minh City,2024,4,Friday,14,21.18,52
+Ho Chi Minh City,2024,4,Friday,15,21.16,52
+Ho Chi Minh City,2024,4,Friday,16,20.95,52
+Ho Chi Minh City,2024,4,Friday,17,21.58,52
+Ho Chi Minh City,2024,4,Friday,18,23.41,52
+Ho Chi Minh City,2024,4,Friday,19,27.26,52
+Ho Chi Minh City,2024,4,Friday,20,26.91,52
+Ho Chi Minh City,2024,4,Friday,21,26.12,52
+Ho Chi Minh City,2024,4,Friday,22,25.52,52
+Ho Chi Minh City,2024,4,Friday,23,24.28,52
+Ho Chi Minh City,2024,5,Saturday,0,22.49,52
+Ho Chi Minh City,2024,5,Saturday,1,21.19,52
+Ho Chi Minh City,2024,5,Saturday,2,20.25,52
+Ho Chi Minh City,2024,5,Saturday,3,19.68,52
+Ho Chi Minh City,2024,5,Saturday,4,19.39,52
+Ho Chi Minh City,2024,5,Saturday,5,19.6,52
+Ho Chi Minh City,2024,5,Saturday,6,20.99,52
+Ho Chi Minh City,2024,5,Saturday,7,23.04,52
+Ho Chi Minh City,2024,5,Saturday,8,20.95,52
+Ho Chi Minh City,2024,5,Saturday,9,19.85,52
+Ho Chi Minh City,2024,5,Saturday,10,19.8,52
+Ho Chi Minh City,2024,5,Saturday,11,20.54,52
+Ho Chi Minh City,2024,5,Saturday,12,21.19,52
+Ho Chi Minh City,2024,5,Saturday,13,21.75,52
+Ho Chi Minh City,2024,5,Saturday,14,22.11,52
+Ho Chi Minh City,2024,5,Saturday,15,22.08,52
+Ho Chi Minh City,2024,5,Saturday,16,21.73,52
+Ho Chi Minh City,2024,5,Saturday,17,22.07,52
+Ho Chi Minh City,2024,5,Saturday,18,23.71,52
+Ho Chi Minh City,2024,5,Saturday,19,27.7,52
+Ho Chi Minh City,2024,5,Saturday,20,27.31,52
+Ho Chi Minh City,2024,5,Saturday,21,26.89,52
+Ho Chi Minh City,2024,5,Saturday,22,26.84,52
+Ho Chi Minh City,2024,5,Saturday,23,26.18,52
+Ho Chi Minh City,2024,6,Sunday,0,24.87,52
+Ho Chi Minh City,2024,6,Sunday,1,23.75,52
+Ho Chi Minh City,2024,6,Sunday,2,22.84,52
+Ho Chi Minh City,2024,6,Sunday,3,22.22,52
+Ho Chi Minh City,2024,6,Sunday,4,21.58,52
+Ho Chi Minh City,2024,6,Sunday,5,21.34,52
+Ho Chi Minh City,2024,6,Sunday,6,22.13,52
+Ho Chi Minh City,2024,6,Sunday,7,23.94,52
+Ho Chi Minh City,2024,6,Sunday,8,21.66,52
+Ho Chi Minh City,2024,6,Sunday,9,20.23,52
+Ho Chi Minh City,2024,6,Sunday,10,20.29,52
+Ho Chi Minh City,2024,6,Sunday,11,21.23,52
+Ho Chi Minh City,2024,6,Sunday,12,22.18,52
+Ho Chi Minh City,2024,6,Sunday,13,22.98,52
+Ho Chi Minh City,2024,6,Sunday,14,23.54,52
+Ho Chi Minh City,2024,6,Sunday,15,23.46,52
+Ho Chi Minh City,2024,6,Sunday,16,22.89,52
+Ho Chi Minh City,2024,6,Sunday,17,23.39,52
+Ho Chi Minh City,2024,6,Sunday,18,25.2,52
+Ho Chi Minh City,2024,6,Sunday,19,29.08,52
+Ho Chi Minh City,2024,6,Sunday,20,27.56,52
+Ho Chi Minh City,2024,6,Sunday,21,26.15,52
+Ho Chi Minh City,2024,6,Sunday,22,25.71,52
+Ho Chi Minh City,2024,6,Sunday,23,24.73,52
+Ho Chi Minh City,2025,0,Monday,0,38.51,52
+Ho Chi Minh City,2025,0,Monday,1,38.18,52
+Ho Chi Minh City,2025,0,Monday,2,37.63,52
+Ho Chi Minh City,2025,0,Monday,3,36.85,52
+Ho Chi Minh City,2025,0,Monday,4,36.53,52
+Ho Chi Minh City,2025,0,Monday,5,36.84,52
+Ho Chi Minh City,2025,0,Monday,6,38.74,52
+Ho Chi Minh City,2025,0,Monday,7,37.78,52
+Ho Chi Minh City,2025,0,Monday,8,32.16,52
+Ho Chi Minh City,2025,0,Monday,9,26.88,52
+Ho Chi Minh City,2025,0,Monday,10,24.0,52
+Ho Chi Minh City,2025,0,Monday,11,22.3,52
+Ho Chi Minh City,2025,0,Monday,12,21.78,52
+Ho Chi Minh City,2025,0,Monday,13,21.75,52
+Ho Chi Minh City,2025,0,Monday,14,22.08,52
+Ho Chi Minh City,2025,0,Monday,15,21.98,52
+Ho Chi Minh City,2025,0,Monday,16,22.23,52
+Ho Chi Minh City,2025,0,Monday,17,23.87,52
+Ho Chi Minh City,2025,0,Monday,18,28.23,52
+Ho Chi Minh City,2025,0,Monday,19,36.58,52
+Ho Chi Minh City,2025,0,Monday,20,36.96,52
+Ho Chi Minh City,2025,0,Monday,21,37.82,52
+Ho Chi Minh City,2025,0,Monday,22,38.74,52
+Ho Chi Minh City,2025,0,Monday,23,38.82,52
+Ho Chi Minh City,2025,1,Tuesday,0,37.61,52
+Ho Chi Minh City,2025,1,Tuesday,1,36.0,52
+Ho Chi Minh City,2025,1,Tuesday,2,34.78,52
+Ho Chi Minh City,2025,1,Tuesday,3,34.43,52
+Ho Chi Minh City,2025,1,Tuesday,4,34.88,52
+Ho Chi Minh City,2025,1,Tuesday,5,35.78,52
+Ho Chi Minh City,2025,1,Tuesday,6,37.8,52
+Ho Chi Minh City,2025,1,Tuesday,7,36.08,52
+Ho Chi Minh City,2025,1,Tuesday,8,30.43,52
+Ho Chi Minh City,2025,1,Tuesday,9,26.3,52
+Ho Chi Minh City,2025,1,Tuesday,10,23.61,52
+Ho Chi Minh City,2025,1,Tuesday,11,22.22,52
+Ho Chi Minh City,2025,1,Tuesday,12,21.49,52
+Ho Chi Minh City,2025,1,Tuesday,13,21.46,52
+Ho Chi Minh City,2025,1,Tuesday,14,21.72,52
+Ho Chi Minh City,2025,1,Tuesday,15,21.97,52
+Ho Chi Minh City,2025,1,Tuesday,16,22.24,52
+Ho Chi Minh City,2025,1,Tuesday,17,24.05,52
+Ho Chi Minh City,2025,1,Tuesday,18,28.94,52
+Ho Chi Minh City,2025,1,Tuesday,19,36.25,52
+Ho Chi Minh City,2025,1,Tuesday,20,37.67,52
+Ho Chi Minh City,2025,1,Tuesday,21,38.57,52
+Ho Chi Minh City,2025,1,Tuesday,22,39.7,52
+Ho Chi Minh City,2025,1,Tuesday,23,39.54,52
+Ho Chi Minh City,2025,2,Wednesday,0,38.16,53
+Ho Chi Minh City,2025,2,Wednesday,1,36.94,53
+Ho Chi Minh City,2025,2,Wednesday,2,36.39,53
+Ho Chi Minh City,2025,2,Wednesday,3,36.71,53
+Ho Chi Minh City,2025,2,Wednesday,4,37.58,53
+Ho Chi Minh City,2025,2,Wednesday,5,38.5,53
+Ho Chi Minh City,2025,2,Wednesday,6,40.61,53
+Ho Chi Minh City,2025,2,Wednesday,7,37.63,53
+Ho Chi Minh City,2025,2,Wednesday,8,31.08,53
+Ho Chi Minh City,2025,2,Wednesday,9,26.17,53
+Ho Chi Minh City,2025,2,Wednesday,10,23.66,53
+Ho Chi Minh City,2025,2,Wednesday,11,22.39,53
+Ho Chi Minh City,2025,2,Wednesday,12,22.2,53
+Ho Chi Minh City,2025,2,Wednesday,13,22.37,53
+Ho Chi Minh City,2025,2,Wednesday,14,22.92,53
+Ho Chi Minh City,2025,2,Wednesday,15,23.22,53
+Ho Chi Minh City,2025,2,Wednesday,16,23.52,53
+Ho Chi Minh City,2025,2,Wednesday,17,25.01,53
+Ho Chi Minh City,2025,2,Wednesday,18,29.18,53
+Ho Chi Minh City,2025,2,Wednesday,19,34.41,53
+Ho Chi Minh City,2025,2,Wednesday,20,35.69,53
+Ho Chi Minh City,2025,2,Wednesday,21,36.75,53
+Ho Chi Minh City,2025,2,Wednesday,22,37.72,53
+Ho Chi Minh City,2025,2,Wednesday,23,38.49,53
+Ho Chi Minh City,2025,3,Thursday,0,37.7,52
+Ho Chi Minh City,2025,3,Thursday,1,37.16,52
+Ho Chi Minh City,2025,3,Thursday,2,37.38,52
+Ho Chi Minh City,2025,3,Thursday,3,38.43,52
+Ho Chi Minh City,2025,3,Thursday,4,38.72,52
+Ho Chi Minh City,2025,3,Thursday,5,39.1,52
+Ho Chi Minh City,2025,3,Thursday,6,40.49,52
+Ho Chi Minh City,2025,3,Thursday,7,40.0,52
+Ho Chi Minh City,2025,3,Thursday,8,33.93,52
+Ho Chi Minh City,2025,3,Thursday,9,28.48,52
+Ho Chi Minh City,2025,3,Thursday,10,24.85,52
+Ho Chi Minh City,2025,3,Thursday,11,22.95,52
+Ho Chi Minh City,2025,3,Thursday,12,22.18,52
+Ho Chi Minh City,2025,3,Thursday,13,22.12,52
+Ho Chi Minh City,2025,3,Thursday,14,22.41,52
+Ho Chi Minh City,2025,3,Thursday,15,22.83,52
+Ho Chi Minh City,2025,3,Thursday,16,23.88,52
+Ho Chi Minh City,2025,3,Thursday,17,25.81,52
+Ho Chi Minh City,2025,3,Thursday,18,30.0,52
+Ho Chi Minh City,2025,3,Thursday,19,34.57,52
+Ho Chi Minh City,2025,3,Thursday,20,35.04,52
+Ho Chi Minh City,2025,3,Thursday,21,35.8,52
+Ho Chi Minh City,2025,3,Thursday,22,36.54,52
+Ho Chi Minh City,2025,3,Thursday,23,36.17,52
+Ho Chi Minh City,2025,4,Friday,0,34.97,52
+Ho Chi Minh City,2025,4,Friday,1,34.35,52
+Ho Chi Minh City,2025,4,Friday,2,34.53,52
+Ho Chi Minh City,2025,4,Friday,3,35.23,52
+Ho Chi Minh City,2025,4,Friday,4,35.91,52
+Ho Chi Minh City,2025,4,Friday,5,37.06,52
+Ho Chi Minh City,2025,4,Friday,6,39.55,52
+Ho Chi Minh City,2025,4,Friday,7,38.44,52
+Ho Chi Minh City,2025,4,Friday,8,31.4,52
+Ho Chi Minh City,2025,4,Friday,9,27.09,52
+Ho Chi Minh City,2025,4,Friday,10,24.2,52
+Ho Chi Minh City,2025,4,Friday,11,22.45,52
+Ho Chi Minh City,2025,4,Friday,12,22.09,52
+Ho Chi Minh City,2025,4,Friday,13,22.16,52
+Ho Chi Minh City,2025,4,Friday,14,22.2,52
+Ho Chi Minh City,2025,4,Friday,15,22.44,52
+Ho Chi Minh City,2025,4,Friday,16,22.77,52
+Ho Chi Minh City,2025,4,Friday,17,24.68,52
+Ho Chi Minh City,2025,4,Friday,18,29.84,52
+Ho Chi Minh City,2025,4,Friday,19,35.85,52
+Ho Chi Minh City,2025,4,Friday,20,37.35,52
+Ho Chi Minh City,2025,4,Friday,21,38.16,52
+Ho Chi Minh City,2025,4,Friday,22,38.61,52
+Ho Chi Minh City,2025,4,Friday,23,38.61,52
+Ho Chi Minh City,2025,5,Saturday,0,37.78,52
+Ho Chi Minh City,2025,5,Saturday,1,37.23,52
+Ho Chi Minh City,2025,5,Saturday,2,36.9,52
+Ho Chi Minh City,2025,5,Saturday,3,37.01,52
+Ho Chi Minh City,2025,5,Saturday,4,37.08,52
+Ho Chi Minh City,2025,5,Saturday,5,37.34,52
+Ho Chi Minh City,2025,5,Saturday,6,39.16,52
+Ho Chi Minh City,2025,5,Saturday,7,40.57,52
+Ho Chi Minh City,2025,5,Saturday,8,33.73,52
+Ho Chi Minh City,2025,5,Saturday,9,27.99,52
+Ho Chi Minh City,2025,5,Saturday,10,24.73,52
+Ho Chi Minh City,2025,5,Saturday,11,23.13,52
+Ho Chi Minh City,2025,5,Saturday,12,22.37,52
+Ho Chi Minh City,2025,5,Saturday,13,21.99,52
+Ho Chi Minh City,2025,5,Saturday,14,22.78,52
+Ho Chi Minh City,2025,5,Saturday,15,22.94,52
+Ho Chi Minh City,2025,5,Saturday,16,23.83,52
+Ho Chi Minh City,2025,5,Saturday,17,25.78,52
+Ho Chi Minh City,2025,5,Saturday,18,30.57,52
+Ho Chi Minh City,2025,5,Saturday,19,36.3,52
+Ho Chi Minh City,2025,5,Saturday,20,37.7,52
+Ho Chi Minh City,2025,5,Saturday,21,38.51,52
+Ho Chi Minh City,2025,5,Saturday,22,39.21,52
+Ho Chi Minh City,2025,5,Saturday,23,39.58,52
+Ho Chi Minh City,2025,6,Sunday,0,38.55,52
+Ho Chi Minh City,2025,6,Sunday,1,37.77,52
+Ho Chi Minh City,2025,6,Sunday,2,36.84,52
+Ho Chi Minh City,2025,6,Sunday,3,36.72,52
+Ho Chi Minh City,2025,6,Sunday,4,36.71,52
+Ho Chi Minh City,2025,6,Sunday,5,37.51,52
+Ho Chi Minh City,2025,6,Sunday,6,39.76,52
+Ho Chi Minh City,2025,6,Sunday,7,37.08,52
+Ho Chi Minh City,2025,6,Sunday,8,31.13,52
+Ho Chi Minh City,2025,6,Sunday,9,26.09,52
+Ho Chi Minh City,2025,6,Sunday,10,22.59,52
+Ho Chi Minh City,2025,6,Sunday,11,21.12,52
+Ho Chi Minh City,2025,6,Sunday,12,21.2,52
+Ho Chi Minh City,2025,6,Sunday,13,21.6,52
+Ho Chi Minh City,2025,6,Sunday,14,21.62,52
+Ho Chi Minh City,2025,6,Sunday,15,21.89,52
+Ho Chi Minh City,2025,6,Sunday,16,22.19,52
+Ho Chi Minh City,2025,6,Sunday,17,24.49,52
+Ho Chi Minh City,2025,6,Sunday,18,28.43,52
+Ho Chi Minh City,2025,6,Sunday,19,34.32,52
+Ho Chi Minh City,2025,6,Sunday,20,35.88,52
+Ho Chi Minh City,2025,6,Sunday,21,37.46,52
+Ho Chi Minh City,2025,6,Sunday,22,39.11,52
+Ho Chi Minh City,2025,6,Sunday,23,39.68,52
+Ho Chi Minh City,2026,0,Monday,0,30.55,43
+Ho Chi Minh City,2026,0,Monday,1,30.38,43
+Ho Chi Minh City,2026,0,Monday,2,30.58,43
+Ho Chi Minh City,2026,0,Monday,3,31.16,43
+Ho Chi Minh City,2026,0,Monday,4,32.2,43
+Ho Chi Minh City,2026,0,Monday,5,33.46,43
+Ho Chi Minh City,2026,0,Monday,6,35.66,43
+Ho Chi Minh City,2026,0,Monday,7,32.62,43
+Ho Chi Minh City,2026,0,Monday,8,28.36,43
+Ho Chi Minh City,2026,0,Monday,9,24.84,43
+Ho Chi Minh City,2026,0,Monday,10,23.5,43
+Ho Chi Minh City,2026,0,Monday,11,22.73,43
+Ho Chi Minh City,2026,0,Monday,12,22.42,43
+Ho Chi Minh City,2026,0,Monday,13,22.33,43
+Ho Chi Minh City,2026,0,Monday,14,22.63,43
+Ho Chi Minh City,2026,0,Monday,15,22.63,43
+Ho Chi Minh City,2026,0,Monday,16,22.44,43
+Ho Chi Minh City,2026,0,Monday,17,23.51,43
+Ho Chi Minh City,2026,0,Monday,18,26.58,43
+Ho Chi Minh City,2026,0,Monday,19,31.74,43
+Ho Chi Minh City,2026,0,Monday,20,31.69,43
+Ho Chi Minh City,2026,0,Monday,21,31.93,43
+Ho Chi Minh City,2026,0,Monday,22,33.36,43
+Ho Chi Minh City,2026,0,Monday,23,33.6,43
+Ho Chi Minh City,2026,1,Tuesday,0,31.81,43
+Ho Chi Minh City,2026,1,Tuesday,1,30.4,43
+Ho Chi Minh City,2026,1,Tuesday,2,29.29,43
+Ho Chi Minh City,2026,1,Tuesday,3,29.21,43
+Ho Chi Minh City,2026,1,Tuesday,4,30.15,43
+Ho Chi Minh City,2026,1,Tuesday,5,31.88,43
+Ho Chi Minh City,2026,1,Tuesday,6,34.73,43
+Ho Chi Minh City,2026,1,Tuesday,7,30.9,43
+Ho Chi Minh City,2026,1,Tuesday,8,27.73,43
+Ho Chi Minh City,2026,1,Tuesday,9,25.26,43
+Ho Chi Minh City,2026,1,Tuesday,10,24.23,43
+Ho Chi Minh City,2026,1,Tuesday,11,23.86,43
+Ho Chi Minh City,2026,1,Tuesday,12,23.5,43
+Ho Chi Minh City,2026,1,Tuesday,13,23.23,43
+Ho Chi Minh City,2026,1,Tuesday,14,23.18,43
+Ho Chi Minh City,2026,1,Tuesday,15,23.19,43
+Ho Chi Minh City,2026,1,Tuesday,16,23.68,43
+Ho Chi Minh City,2026,1,Tuesday,17,24.53,43
+Ho Chi Minh City,2026,1,Tuesday,18,28.37,43
+Ho Chi Minh City,2026,1,Tuesday,19,34.09,43
+Ho Chi Minh City,2026,1,Tuesday,20,35.49,43
+Ho Chi Minh City,2026,1,Tuesday,21,36.13,43
+Ho Chi Minh City,2026,1,Tuesday,22,37.47,43
+Ho Chi Minh City,2026,1,Tuesday,23,36.24,43
+Ho Chi Minh City,2026,2,Wednesday,0,34.27,43
+Ho Chi Minh City,2026,2,Wednesday,1,32.6,43
+Ho Chi Minh City,2026,2,Wednesday,2,32.21,43
+Ho Chi Minh City,2026,2,Wednesday,3,32.6,43
+Ho Chi Minh City,2026,2,Wednesday,4,32.9,43
+Ho Chi Minh City,2026,2,Wednesday,5,34.27,43
+Ho Chi Minh City,2026,2,Wednesday,6,37.66,43
+Ho Chi Minh City,2026,2,Wednesday,7,35.0,43
+Ho Chi Minh City,2026,2,Wednesday,8,30.33,43
+Ho Chi Minh City,2026,2,Wednesday,9,26.06,43
+Ho Chi Minh City,2026,2,Wednesday,10,24.25,43
+Ho Chi Minh City,2026,2,Wednesday,11,23.52,43
+Ho Chi Minh City,2026,2,Wednesday,12,23.34,43
+Ho Chi Minh City,2026,2,Wednesday,13,23.29,43
+Ho Chi Minh City,2026,2,Wednesday,14,23.38,43
+Ho Chi Minh City,2026,2,Wednesday,15,23.61,43
+Ho Chi Minh City,2026,2,Wednesday,16,23.92,43
+Ho Chi Minh City,2026,2,Wednesday,17,24.91,43
+Ho Chi Minh City,2026,2,Wednesday,18,28.25,43
+Ho Chi Minh City,2026,2,Wednesday,19,33.77,43
+Ho Chi Minh City,2026,2,Wednesday,20,33.88,43
+Ho Chi Minh City,2026,2,Wednesday,21,33.22,43
+Ho Chi Minh City,2026,2,Wednesday,22,32.7,43
+Ho Chi Minh City,2026,2,Wednesday,23,31.55,43
+Ho Chi Minh City,2026,3,Thursday,0,29.96,44
+Ho Chi Minh City,2026,3,Thursday,1,29.53,44
+Ho Chi Minh City,2026,3,Thursday,2,29.37,44
+Ho Chi Minh City,2026,3,Thursday,3,29.4,44
+Ho Chi Minh City,2026,3,Thursday,4,29.68,44
+Ho Chi Minh City,2026,3,Thursday,5,30.16,44
+Ho Chi Minh City,2026,3,Thursday,6,32.35,44
+Ho Chi Minh City,2026,3,Thursday,7,30.68,44
+Ho Chi Minh City,2026,3,Thursday,8,26.98,44
+Ho Chi Minh City,2026,3,Thursday,9,24.5,44
+Ho Chi Minh City,2026,3,Thursday,10,23.12,44
+Ho Chi Minh City,2026,3,Thursday,11,22.42,44
+Ho Chi Minh City,2026,3,Thursday,12,22.32,44
+Ho Chi Minh City,2026,3,Thursday,13,22.21,44
+Ho Chi Minh City,2026,3,Thursday,14,22.15,44
+Ho Chi Minh City,2026,3,Thursday,15,22.07,44
+Ho Chi Minh City,2026,3,Thursday,16,22.02,44
+Ho Chi Minh City,2026,3,Thursday,17,22.57,44
+Ho Chi Minh City,2026,3,Thursday,18,25.86,44
+Ho Chi Minh City,2026,3,Thursday,19,30.34,44
+Ho Chi Minh City,2026,3,Thursday,20,30.74,44
+Ho Chi Minh City,2026,3,Thursday,21,30.91,44
+Ho Chi Minh City,2026,3,Thursday,22,31.2,44
+Ho Chi Minh City,2026,3,Thursday,23,30.76,44
+Ho Chi Minh City,2026,4,Friday,0,28.92,44
+Ho Chi Minh City,2026,4,Friday,1,27.79,44
+Ho Chi Minh City,2026,4,Friday,2,27.58,44
+Ho Chi Minh City,2026,4,Friday,3,28.2,44
+Ho Chi Minh City,2026,4,Friday,4,28.94,44
+Ho Chi Minh City,2026,4,Friday,5,29.99,44
+Ho Chi Minh City,2026,4,Friday,6,32.24,44
+Ho Chi Minh City,2026,4,Friday,7,30.5,44
+Ho Chi Minh City,2026,4,Friday,8,26.58,44
+Ho Chi Minh City,2026,4,Friday,9,23.76,44
+Ho Chi Minh City,2026,4,Friday,10,22.47,44
+Ho Chi Minh City,2026,4,Friday,11,21.83,44
+Ho Chi Minh City,2026,4,Friday,12,21.57,44
+Ho Chi Minh City,2026,4,Friday,13,21.65,44
+Ho Chi Minh City,2026,4,Friday,14,21.93,44
+Ho Chi Minh City,2026,4,Friday,15,22.12,44
+Ho Chi Minh City,2026,4,Friday,16,22.6,44
+Ho Chi Minh City,2026,4,Friday,17,23.81,44
+Ho Chi Minh City,2026,4,Friday,18,27.19,44
+Ho Chi Minh City,2026,4,Friday,19,29.85,44
+Ho Chi Minh City,2026,4,Friday,20,29.86,44
+Ho Chi Minh City,2026,4,Friday,21,30.97,44
+Ho Chi Minh City,2026,4,Friday,22,32.3,44
+Ho Chi Minh City,2026,4,Friday,23,33.12,44
+Ho Chi Minh City,2026,5,Saturday,0,32.56,44
+Ho Chi Minh City,2026,5,Saturday,1,32.17,44
+Ho Chi Minh City,2026,5,Saturday,2,32.08,44
+Ho Chi Minh City,2026,5,Saturday,3,32.33,44
+Ho Chi Minh City,2026,5,Saturday,4,32.91,44
+Ho Chi Minh City,2026,5,Saturday,5,34.05,44
+Ho Chi Minh City,2026,5,Saturday,6,37.2,44
+Ho Chi Minh City,2026,5,Saturday,7,34.4,44
+Ho Chi Minh City,2026,5,Saturday,8,29.4,44
+Ho Chi Minh City,2026,5,Saturday,9,26.03,44
+Ho Chi Minh City,2026,5,Saturday,10,24.14,44
+Ho Chi Minh City,2026,5,Saturday,11,23.49,44
+Ho Chi Minh City,2026,5,Saturday,12,23.35,44
+Ho Chi Minh City,2026,5,Saturday,13,23.53,44
+Ho Chi Minh City,2026,5,Saturday,14,23.64,44
+Ho Chi Minh City,2026,5,Saturday,15,23.61,44
+Ho Chi Minh City,2026,5,Saturday,16,23.15,44
+Ho Chi Minh City,2026,5,Saturday,17,23.65,44
+Ho Chi Minh City,2026,5,Saturday,18,25.79,44
+Ho Chi Minh City,2026,5,Saturday,19,31.42,44
+Ho Chi Minh City,2026,5,Saturday,20,30.92,44
+Ho Chi Minh City,2026,5,Saturday,21,31.19,44
+Ho Chi Minh City,2026,5,Saturday,22,32.69,44
+Ho Chi Minh City,2026,5,Saturday,23,33.52,44
+Ho Chi Minh City,2026,6,Sunday,0,33.1,43
+Ho Chi Minh City,2026,6,Sunday,1,33.09,43
+Ho Chi Minh City,2026,6,Sunday,2,33.45,43
+Ho Chi Minh City,2026,6,Sunday,3,34.03,43
+Ho Chi Minh City,2026,6,Sunday,4,34.98,43
+Ho Chi Minh City,2026,6,Sunday,5,36.81,43
+Ho Chi Minh City,2026,6,Sunday,6,39.94,43
+Ho Chi Minh City,2026,6,Sunday,7,34.84,43
+Ho Chi Minh City,2026,6,Sunday,8,29.29,43
+Ho Chi Minh City,2026,6,Sunday,9,25.19,43
+Ho Chi Minh City,2026,6,Sunday,10,23.71,43
+Ho Chi Minh City,2026,6,Sunday,11,23.17,43
+Ho Chi Minh City,2026,6,Sunday,12,22.47,43
+Ho Chi Minh City,2026,6,Sunday,13,21.91,43
+Ho Chi Minh City,2026,6,Sunday,14,21.66,43
+Ho Chi Minh City,2026,6,Sunday,15,21.52,43
+Ho Chi Minh City,2026,6,Sunday,16,21.3,43
+Ho Chi Minh City,2026,6,Sunday,17,21.94,43
+Ho Chi Minh City,2026,6,Sunday,18,24.83,43
+Ho Chi Minh City,2026,6,Sunday,19,29.46,43
+Ho Chi Minh City,2026,6,Sunday,20,30.65,43
+Ho Chi Minh City,2026,6,Sunday,21,31.31,43
+Ho Chi Minh City,2026,6,Sunday,22,31.53,43
+Ho Chi Minh City,2026,6,Sunday,23,31.23,43

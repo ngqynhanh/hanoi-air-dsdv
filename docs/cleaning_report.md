@@ -102,7 +102,7 @@ Largest flagged episodes (full list in `data/clean/outlier_review.csv`):
 
 ## Merge and completeness
 
-- Join key: `city` + `datetime_local`; outer join result: {'both': 134400, 'left_only': 0, 'right_only': 0}
+- Join key: `city` + `datetime_local`; join breakdown: {'both': 134400, 'aq_only': 0, 'weather_only': 0, 'neither_missing_timestamp': 0}
 
 | city             |   hours | first                     | last                      |   with_air_quality |   with_weather |   pm2_5_available |   all_core_vars_available |
 |:-----------------|--------:|:--------------------------|:--------------------------|-------------------:|---------------:|------------------:|--------------------------:|

@@ -1,68 +1,390 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>AirLens – Exploring air quality in Hanoi</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="front/css/styles.css"></head><body>
-<header class="nav"><a class="brand" href="#top" id="top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="var(--ac)" stroke-width="2.5"/><path d="M6 11c2-2 4-2 6 0s4 2 6 0M6 16c2-2 4-2 6 0s4 2 6 0" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linecap="round"/></svg>AirLens</a>
-<nav aria-label="Sections"><a href="#when">Charts</a><a href="#notes">Insights</a><a href="#causes">Correlations</a><a href="#compare">Cities</a><a href="#guide">Guide</a></nav>
-<div class="r"><a href="https://github.com/oct1st68/Hanoi-air">GitHub</a><button class="ic" id="theme" title="Toggle theme" aria-label="Toggle theme">☾</button></div></header>
-<section class="hero"><h1>Air quality in Hanoi,<br>explored over time</h1>
-<p>See when the air is worst, whether it is getting worse, and how Hanoi compares with Ho Chi Minh City, Da Nang and Hai Phong. Hourly modelled data, 2023 to 2026.</p>
-<div class="btns"><a class="btn solid" href="#when">Explore the charts</a><a class="btn" href="#guide">How to read this</a></div>
-<div class="facts"><span><b id="f-c">4</b>cities</span><span><b id="f-h">–</b>hourly values per city</span><span><b id="f-v">20</b>air and weather measures</span></div></section>
-<main>
-<p id="banner" class="note">Loading data…</p>
-<details class="guide" id="guide" open><summary>How to read this page</summary>
-<ol><li>Pick a <b>city</b> and a <b>period</b> in the bar below. The cards, trend, notes and map follow them.</li>
-<li><b>Click a cell</b> in the heatmap to look at that weekday only. Click it again, or press × on its chip, to clear.</li>
-<li><b>Switch cities on</b> to draw them as extra lines in the trend chart.</li>
-<li><b>Hover</b> any chart for details (tap on a phone).</li></ol>
-<div class="gg"><div><h4>What the charts show</h4><ul>
-<li><b>Hour heatmap:</b> each cell is the average PM2.5 for one weekday and hour. Green is cleaner, red and purple are worse.</li>
-<li><b>Trend lines:</b> height is average PM2.5. The thick line is your city. Dashed lines mark 15 (WHO), 35 and 55.</li>
-<li><b>Correlation:</b> red means two measures rise together, blue means they move opposite. The number runs from −1 to 1.</li>
-<li><b>Map:</b> marker colour is average PM2.5, size is how complete the data is, faded markers are not being compared.</li></ul></div>
-<div><h4>Words and numbers</h4><ul>
-<li><b>PM2.5:</b> tiny particles in µg/m³. Lower is better.</li>
-<li><b>WHO guideline:</b> 15 µg/m³ as a 24-hour average. “Days above” counts days whose average is over it.</li>
-<li><b>Worst hour / month:</b> the hour of day or month of year with the highest average.</li></ul></div>
-<div><h4>Limits to keep in mind</h4><ul>
-<li>Values come from an atmospheric model, not street sensors, so they can differ from official readings.</li>
-<li>The hour heatmap and the correlations cover the whole data set; the period buttons do not change them.</li>
-<li>Correlation shows things moving together, not cause. Season affects both pollution and weather.</li>
-<li>Carbon dioxide starts only in late Oct 2024 and mixing height has a gap in early 2024, so those pairs use fewer data points. 2026 ends in October.</li></ul></div></div></details>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AirLens — Exploring air quality in Vietnam</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 26%27%3E%3Ccircle cx=%2713%27 cy=%2713%27 r=%2710.5%27 fill=%27none%27 stroke=%27%232f5d8a%27 stroke-width=%272.5%27/%3E%3Cpath d=%27M6.5 11c2-2 4-2 6 0s4 2 6 0M6.5 16c2-2 4-2 6 0s4 2 6 0%27 fill=%27none%27 stroke=%27%232f5d8a%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="front/css/styles.css">
+</head>
+<body class="loading">
+  <header class="nav">
+    <a class="brand" href="./" id="brandHome" title="Back to the overview">
+      <svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="13" cy="13" r="10.5" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+        <path d="M6.5 11c2-2 4-2 6 0s4 2 6 0M6.5 16c2-2 4-2 6 0s4 2 6 0" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">AirLens</span>
+    </a>
 
-<div class="ctl" role="group" aria-label="Filters">
-<label>City<select id="city"></select></label>
-<label>Period<span class="seg" id="yrs"></span></label>
-<label>Trend detail<select id="agg"><option value="daily">Daily</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label>
-<label>Compare with<span class="seg" id="chips"></span></label>
-</div>
-<div class="act"><span id="active"></span><span id="stat"></span><button id="reset">Reset all</button>
-<label class="file">Load data files <input type="file" id="file" accept=".csv" multiple></label></div>
+    <div class="nav-actions">
+      <button type="button" id="openGuide" title="A step-by-step walkthrough with a live cursor">Guided tour</button>
+      <a class="icon-link" href="https://github.com/oct1st68/Hanoi-air" target="_blank" rel="noopener" aria-label="AirLens on GitHub" title="View the project on GitHub">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+  </header>
 
-<section id="summary" aria-label="Summary for the current filters"><div class="cards" id="cards"></div></section>
+  <div class="shell" id="shell" data-view="overview">
+    <aside class="toc" id="toc" aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <nav class="toc-nav" id="tabs" role="tablist" aria-orientation="vertical" aria-label="Dashboard views">
+        <button type="button" role="tab" id="tab-overview" aria-controls="landing" class="toc-back on" data-tab="overview">Overview</button>
+        <button type="button" role="tab" id="tab-timing" aria-controls="workspace" data-tab="timing">1. When</button>
+        <button type="button" role="tab" id="tab-trends" aria-controls="workspace" data-tab="trends">2. Trends</button>
+        <button type="button" role="tab" id="tab-cities" aria-controls="workspace" data-tab="cities">3. Cities</button>
+        <button type="button" role="tab" id="tab-weather" aria-controls="workspace" data-tab="weather">4. Weather</button>
+        <button type="button" role="tab" id="tab-all" aria-controls="workspace" data-tab="all">All views</button>
+      </nav>
+    </aside>
 
-<section id="when"><h2>When is the air worst?</h2><p class="q">Hours of the day against weekdays, for the selected city.</p>
-<div class="grid"><div class="card"><h3>PM2.5 by hour and weekday</h3><p class="cap">Average µg/m³. The lightest colour is “least bad”, not safe. Click a cell to focus on that weekday.</p>
-<svg id="hm" role="img" aria-label="Hour by weekday heatmap"></svg><div class="leg" id="leg"></div>
-<div class="legl"><span>10</span><span>15 WHO</span><span>35</span><span>55</span><span>80+ µg/m³</span></div><p class="cap" id="hnote" style="margin-top:8px"></p></div>
-<div class="card"><h3>Is it getting worse?</h3><p class="cap" id="tcap"></p><svg id="tr" role="img" aria-label="PM2.5 trend lines"></svg></div></div></section>
+    <div class="content">
+    <!-- LANDING: what this project is and which problem it answers -->
+    <article id="landing" class="landing" aria-labelledby="landTitle">
+      <h1 id="landTitle">When is the air worst in Vietnam&rsquo;s cities, and is it getting better?</h1>
+      <p class="land-lede">AirLens turns almost four years of hourly PM2.5 and weather data for Hanoi, Ho Chi Minh City, Da Nang and Hai Phong into one place where you can see the pattern, then check it yourself.</p>
+      <div class="land-cta">
+        <button type="button" class="on" id="exploreBtn">Explore the data</button>
+        <button type="button" id="landGuide">Take the guided tour</button>
+      </div>
 
-<section id="notes"><h2>What the data says</h2><p class="q">Written automatically from the data in the chosen period.</p>
-<div class="card"><ul id="ins"></ul><p class="cap">Patterns, not proof of cause. Values are model output, so they can differ from station readings.</p></div></section>
+      <table class="spec" aria-label="Project at a glance">
+        <tbody>
+          <tr><th scope="row">Question</th><td>Which hours, weekdays and seasons have the highest PM2.5, and how do the four cities compare?</td></tr>
+          <tr><th scope="row">Data</th><td><span id="landData">Hourly modelled PM2.5 and weather variables, four cities.</span> <span class="note banner" id="banner">Loading dataset…</span></td></tr>
+          <tr><th scope="row">Source</th><td>Open-Meteo Air Quality API (CAMS global / ECMWF). Modelled output on a ~40 km grid, not street sensors.</td></tr>
+          <tr><th scope="row">Yardstick</th><td>WHO 2021 daily guideline of 15 &micro;g/m&sup3;. The charts also mark 35 and 55 &micro;g/m&sup3;.</td></tr>
+        </tbody>
+      </table>
 
-<section id="causes"><h2>What goes together with PM2.5?</h2><p class="q">Click a cell or choose a measure to rank its relationships. Correlation does not mean one thing causes the other.</p>
-<div class="grid"><div class="card"><h3>Correlation heatmap</h3><p class="cap"><label class="inl">Based on <select id="lv"><option value="daily_mean">Daily averages</option><option value="hourly">Hourly values</option></select></label> Whole data set. Red: rise together. Blue: move opposite.</p><svg id="ch" role="img" aria-label="Correlation heatmap"></svg></div>
-<div class="card"><h3>Ranked correlations</h3><p class="cap"><label class="inl">Measure <select id="cv"></select></label></p><div id="rk"></div></div></div></section>
+      <h2>The problem</h2>
+      <p>A single yearly average hides what matters to people who live there. Whether to jog, open the windows or commute by motorbike depends on <em>when</em> the air is bad, and that changes by hour, by weekday and by season. <span id="landObs">Hourly readings</span> are too many to read as a table, so the pattern stays invisible.</p>
 
-<section id="compare"><h2>How does the city compare?</h2><p class="q">Hover or tap a marker for details. Click one to select that city everywhere.</p>
-<div class="grid"><div class="card"><h3>Vietnam map</h3><p class="cap">Hover or click the four shaded provinces (colour and number: average PM2.5). Grey provinces are background only. The pulsing marker is the selected city.</p><svg id="mp" viewBox="0 0 640 800" role="img" aria-label="Map of the four cities" style="max-width:640px;margin:auto"></svg></div>
-<div class="card"><h3>City ranking</h3><p class="cap">Highest average first. Click a bar to select.</p><div id="rank"></div><div id="cityinfo" class="info"></div></div></div></section>
-</main>
-<footer><div class="fg"><div><h4>AirLens</h4>Exploring air quality in Hanoi.<br>Data Science and Data Visualization project, International University, VNU-HCM.</div>
-<div><h4>On this page</h4><a href="#when">Charts</a><a href="#notes">Insights</a><a href="#causes">Correlations</a><a href="#compare">Cities</a></div>
-<div><h4>Data</h4><a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo Air Quality API</a><a href="https://creativecommons.org/licenses/by/4.0/">Licence: CC BY 4.0</a><a href="https://github.com/oct1st68/Hanoi-air">Project repository</a></div></div>
-<div class="copy">Air quality and weather data by Open-Meteo.com (CAMS global model). Province boundaries: Nguyễn Duy Liêm (2025), Vietnam GIS Data, 34 provinces from 01/07/2025. Modelled values, not station readings. AirLens is an independent student project and is not affiliated with Open-Meteo.</div></footer>
-<div id="tip" role="tooltip"></div>
-<script src="front/js/config.js"></script><script src="front/js/data.js"></script><script src="front/js/charts.js"></script><script src="front/js/main.js"></script>
-</body></html>
+      <h2>What we found</h2>
+      <p class="land-city">Showing <label class="inl"><span class="sr-only">City</span><select id="landCity"></select></label>. The answers update with the city and period you pick in the explorer.</p>
+      <ol class="story-steps">
+        <li class="story-step">
+          <span class="story-q">When is the air worst?</span>
+          <p class="story-a" id="q1a"></p>
+          <svg id="q1c" viewBox="0 0 240 56" role="img" aria-label="Average PM2.5 by hour of day"></svg>
+        </li>
+        <li class="story-step">
+          <span class="story-q">Is it getting worse?</span>
+          <p class="story-a" id="q2a"></p>
+          <svg id="q2c" viewBox="0 0 240 56" role="img" aria-label="Monthly PM2.5 trend"></svg>
+        </li>
+        <li class="story-step">
+          <span class="story-q">How does it compare?</span>
+          <p class="story-a" id="q3a"></p>
+          <svg id="q3c" viewBox="0 0 240 56" role="img" aria-label="Average PM2.5 by city"></svg>
+        </li>
+      </ol>
+
+      <h2>How to explore</h2>
+      <ol class="views">
+        <li><button type="button" class="link" data-go="timing">1. When</button><span>Heatmap of PM2.5 by hour and weekday or month, plus a calendar of every day.</span></li>
+        <li><button type="button" class="link" data-go="trends">2. Trends</button><span>Monthly, daily or yearly lines for up to four cities against the WHO line.</span></li>
+        <li><button type="button" class="link" data-go="cities">3. Cities</button><span>Map and ranking by average PM2.5 or by days above 55 &micro;g/m&sup3;.</span></li>
+        <li><button type="button" class="link" data-go="weather">4. Weather</button><span>What moves together with PM2.5: wind, rain, humidity, mixing height.</span></li>
+      </ol>
+
+      <h2>What to keep in mind</h2>
+      <p>These are model estimates, so a cell or line is not a reading from a street monitor. Correlation shows what moves together, not what causes what: seasons drive both weather and PM2.5. CO&#8322; only starts in Oct 2024.</p>
+    </article>
+
+    <main id="workspace" data-tab="overview" role="tabpanel">
+    <header class="view-head">
+      <h1 id="viewTitle">When is the air worst?</h1>
+      <table class="spec" aria-label="Current selection">
+        <tbody>
+          <tr><th scope="row">City</th><td id="vtCity"></td></tr>
+          <tr><th scope="row">Period</th><td id="vtPeriod"></td></tr>
+          <tr><th scope="row">Filters</th><td id="vtScope">None</td></tr>
+          <tr><th scope="row">Finding</th><td id="vtFinding"></td></tr>
+        </tbody>
+      </table>
+    </header>
+
+    <div class="controls-wrap" role="group" aria-label="Global filters">
+      <div class="ctl">
+        <label>
+          City
+          <select id="city"></select>
+        </label>
+        <label>
+          Period
+          <span class="seg" id="yrs"></span>
+        </label>
+        <label class="ctl-agg">
+          Trend
+          <select id="agg">
+            <option value="daily">Daily</option>
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+        </label>
+        <label class="ctl-cmp">
+          Overlay
+          <span class="seg" id="chips"></span>
+        </label>
+        <div class="ctl-brush">
+          <span class="brush-label">Brush range</span>
+          <svg id="brush" role="img" aria-label="Brushable timeline range selector"></svg>
+        </div>
+      </div>
+
+      <div class="act">
+        <span class="chips-active" id="active"></span>
+        <div class="act-right">
+          <span id="stat"></span>
+          <button type="button" id="copyLink">Copy link</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards" id="cards" aria-label="Summary metrics">
+      <div class="sc skel"><small>&nbsp;</small><b>&nbsp;</b><span>&nbsp;</span></div>
+      <div class="sc skel"><small>&nbsp;</small><b>&nbsp;</b><span>&nbsp;</span></div>
+      <div class="sc skel"><small>&nbsp;</small><b>&nbsp;</b><span>&nbsp;</span></div>
+      <div class="sc skel"><small>&nbsp;</small><b>&nbsp;</b><span>&nbsp;</span></div>
+    </div>
+
+    <!-- SECTION 01: WHEN & TRENDS -->
+    <section id="when">
+      <div class="sec-head sec-head-full">
+        <div>
+          <span class="sec-num" hidden>01 · Timing &amp; Trajectory</span>
+          <h2>When is the air worst, and is it getting worse?</h2>
+        </div>
+      </div>
+
+      <div class="grid-when">
+        <div class="card card-hm">
+          <div class="card-top">
+            <div>
+              <h3 id="hmTitle">PM2.5 by hour of day</h3>
+              <span class="sub" id="hmSub">PM2.5 by hour of day (µg/m³)</span>
+            </div>
+            <span class="seg-wrap">
+              <span class="seg" id="hmMode" role="group" aria-label="Heatmap vertical axis">
+                <button type="button" class="on" data-hm="dow">Weekday</button>
+                <button type="button" data-hm="month">Month</button>
+              </span>
+              <span class="seg" id="hmScale" role="group" aria-label="Colour scale">
+                <button type="button" class="on" data-hs="rel" title="Stretch colours between this city's lowest and highest cell, so the daily pattern shows">This city's range</button>
+                <button type="button" data-hs="abs" title="Fixed scale: the same colour means the same level in every chart">Fixed WHO scale</button>
+              </span>
+            </span>
+          </div>
+          <p class="cap">Click a cell or row to filter every chart; hover to highlight matching days.</p>
+          <svg id="hm" role="img" aria-label="Hour by weekday or month heatmap"></svg>
+          <div class="leg" id="leg"></div>
+          <div class="legl" id="legl">
+            <span>10 (Least bad)</span>
+            <span>15 WHO</span>
+            <span>35</span>
+            <span>55</span>
+            <span>80+ µg/m³</span>
+          </div>
+          <p class="cap" id="hnote" style="margin-top:6px;margin-bottom:0"><span id="hnBase"></span><span id="hnActive" hidden> · Active: <b id="hnActiveB"></b></span><span id="hnScale" hidden></span></p>
+        </div>
+
+        <div class="card card-tr" data-zoomable>
+          <button type="button" class="zoom-btn" aria-label="Enlarge chart" title="Enlarge chart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+          <div class="card-top">
+            <div>
+              <h3 id="trTitle">Multi-city PM2.5 trend</h3>
+              <span class="sub" id="trSub">Multi-city PM2.5 trend (µg/m³)</span>
+            </div>
+            <span class="seg" id="thrGroup" role="group" aria-label="Reference threshold lines">
+              <button type="button" class="on" data-thr="15">15 WHO</button>
+              <button type="button" class="on" data-thr="35">35</button>
+              <button type="button" class="on" data-thr="55">55</button>
+            </span>
+          </div>
+          <p class="cap" id="tcap"></p>
+          <svg id="tr" role="img" aria-label="PM2.5 trend lines"></svg>
+        </div>
+      </div>
+
+      <div class="card card-full card-cal">
+        <div class="card-top">
+          <h3>Daily calendar heatmap</h3>
+          <label class="inl">
+            Year
+            <select id="calyr"></select>
+          </label>
+        </div>
+        <p class="cap" id="calcap"></p>
+        <svg id="cal" role="img" aria-label="Daily PM2.5 calendar heatmap"></svg>
+      </div>
+    </section>
+
+    <!-- SECTION 02: CITIES & MAP -->
+    <section id="compare">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num" hidden>02 · City Comparison</span>
+          <h2 id="cmpTitle">How does Hanoi compare across Vietnam?</h2>
+        </div>
+        <div class="sec-tools">
+          <span class="seg" id="metricToggle" role="group" aria-label="Comparison metric">
+            <button type="button" class="on" data-metric="mean">Average PM2.5</button>
+            <button type="button" data-metric="above55">Days &gt; 55 µg/m³</button>
+          </span>
+          <button type="button" id="jumpMap" class="ghost-btn">Open map →</button>
+        </div>
+      </div>
+
+      <div class="grid-compare">
+        <div class="card card-map">
+          <h3>City locations</h3>
+          <p class="cap">Markers sit at city coordinates (radius = data completeness). Hover to highlight trend; click to select.</p>
+          <svg id="mp" viewBox="0 0 600 760" role="img" aria-label="Map of the four compared cities" style="max-width:520px;margin:auto"></svg>
+        </div>
+
+        <div class="card card-rank">
+          <h3>City ranking &amp; snapshot</h3>
+          <p class="cap">Hover a row to highlight its trend line; click to select across all figures.</p>
+          <div id="rank"></div>
+          <div id="cityinfo" class="info"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: KEY FINDINGS -->
+    <section id="notes">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num" hidden>03 · Live Takeaways</span>
+          <h2>What the current slice shows</h2>
+        </div>
+      </div>
+      <div class="card">
+        <ul id="ins" class="insights-list"></ul>
+      </div>
+    </section>
+
+    <!-- SECTION 04: WEATHER & CORRELATIONS -->
+    <section id="causes">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num" hidden>04 · Weather &amp; Co-variation</span>
+          <h2>What moves together with PM2.5?</h2>
+        </div>
+      </div>
+
+      <div class="grid-causes">
+        <div class="card card-corr">
+          <div class="card-top">
+            <h3>What moves with PM2.5</h3>
+            <label class="inl">
+              <span class="sr-only">Compare PM2.5 with</span>
+              <select id="cv"></select>
+            </label>
+          </div>
+          <details class="more">
+            <summary>Options</summary>
+            <div class="inline-tools">
+              <label class="inl">
+                Level
+                <select id="lv">
+                  <option value="daily_mean">Daily averages</option>
+                  <option value="hourly">Hourly values</option>
+                </select>
+              </label>
+              <label class="inl">
+                Method
+                <select id="cm">
+                  <option value="pearson">Pearson</option>
+                  <option value="spearman">Spearman</option>
+                </select>
+              </label>
+              <button type="button" id="toggleMatrix" aria-expanded="false">Show full 13×13 matrix</button>
+            </div>
+          </details>
+          <div id="rk"></div>
+
+          <div id="matrixBox" class="matrix-box" hidden>
+            <p class="cap" style="margin-top:12px">Click any cell to focus that measure. Red = rise together · Blue = move opposite.</p>
+            <svg id="ch" role="img" aria-label="Correlation heatmap"></svg>
+          </div>
+        </div>
+
+        <div class="card card-scatter" data-zoomable>
+          <button type="button" class="zoom-btn" aria-label="Enlarge chart" title="Enlarge chart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+          <div class="card-top">
+            <h3>Daily PM2.5 vs. weather</h3>
+          </div>
+          <span class="seg wx-seg" id="wxpills"></span>
+          <div class="season-pills" id="seasonPills" role="group" aria-label="Filter by season"></div>
+          <p class="cap" id="sccap"></p>
+          <svg id="sc" role="img" aria-label="Daily PM2.5 versus weather scatter plot"></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fg">
+      <div>
+        <h4>AirLens</h4>
+        Data Science &amp; Data Visualization project, International University, VNU-HCM.<br><button type="button" id="openNotes" class="link" style="font-family:inherit;font-size:inherit">How to read the charts</button>
+      </div>
+      <div>
+        <h4>Data &amp; Attribution</h4>
+        <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo Air Quality API (CAMS global / ECMWF)</a>
+        <a href="https://github.com/oct1st68/Hanoi-air">GitHub repository</a>
+      </div>
+    </div>
+    <div class="copy">
+      Province outlines: Nguyễn Duy Liêm (2025), Vietnam GIS Data. All values are modelled output, not street sensor readings.
+    </div>
+  </footer>
+
+  <dialog id="guideModal" aria-labelledby="guideTitle">
+    <div class="modal-head">
+      <h2 id="guideTitle">How to read &amp; cross-filter AirLens</h2>
+      <button type="button" id="closeGuide" aria-label="Close guide">Close</button>
+    </div>
+    <div class="guide-grid">
+      <div>
+        <h4>Linked Interactions</h4>
+        <ul>
+          <li><b>Hover</b> any city marker/ranking bar to spotlight its trend line; <b>click</b> to switch city everywhere.</li>
+          <li><b>Click</b> any heatmap cell or row to filter Trend, Calendar, Scatter, Ranking, and Findings.</li>
+          <li><b>Drag</b> the brush window or handles to slice any date span; click Trend points to zoom in.</li>
+          <li><b>Click a season</b> on the scatter plot to filter matching months across all charts.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Thresholds &amp; Marks</h4>
+        <ul>
+          <li><b>WHO 24h guideline:</b> 15 µg/m³ daily mean PM2.5.</li>
+          <li><b>High-pollution day:</b> daily mean above 55 µg/m³.</li>
+          <li><b>Hatched cells:</b> hours/days with &lt;80% observation coverage.</li>
+          <li><b>Least bad:</b> cleanest hours in Hanoi still exceed 15 µg/m³.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Limits to Keep in Mind</h4>
+        <ul>
+          <li>Atmospheric model (~40 km CAMS grid), not ground street sensors.</li>
+          <li>Correlation measures co-movement, not causation — seasons drive both weather and PM2.5.</li>
+          <li>CO₂ starts Oct 2024 and mixing height has an early-2024 gap.</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="tip" role="tooltip"></div>
+  <script type="module" src="front/js/main.js"></script>
+</body>
+</html>

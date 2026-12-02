@@ -1,33 +1,49 @@
-# AirLens - data pipeline (Week 1-2 data tasks)
+# AirLens
 
-Install the dependencies with `pip install -r requirements.txt`, then run from the project folder, in order:
+Web dashboard and reproducible data pipeline exploring hourly modelled air quality and weather across four Vietnamese cities (**Hanoi**, **Ho Chi Minh City**, **Da Nang**, and **Hai Phong**) from `2023-01-01` to `2026-10-31` (`UTC+7`).
+
+## Run the dashboard
+
+From the repository root:
 
 ```bash
-python scripts/01_collect_data.py   # Week 1: download raw air-quality + weather data
-python scripts/02_inspect_raw.py    # Week 1: inspect raw data
-python scripts/03_clean_merge.py    # Week 2: clean, convert to UTC+7, merge
-python scripts/04_process_stats.py  # Week 2: time variables, daily/monthly stats, correlations
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-| Task | Deliverable | Where |
+Then open <http://127.0.0.1:8000/>.  
+If opening `index.html` directly via `file://` without a local server, use **Load CSVs** in the header and select the CSV files from `data/dashboard/`.
+
+## Run the data pipeline
+
+Install dependencies with `pip install -r requirements.txt`, then run in order from the project root:
+
+```bash
+python3 scripts/01_collect_data.py     # download raw air-quality + weather data
+python3 scripts/02_inspect_raw.py      # inspect raw data -> docs/data_inspection_summary.md
+python3 scripts/03_clean_merge.py      # clean, convert to UTC+7, merge -> data/clean/
+python3 scripts/04_process_stats.py    # compute daily/monthly/hourly stats & correlations -> data/processed/
+python3 scripts/05_export_dashboard.py # export compact dashboard CSVs -> data/dashboard/
+```
+
+| Stage | Deliverable | Where |
 |---|---|---|
 | W1 Review API | API/source notes and variable list | `docs/api_source_notes.md` |
-| W1 Collect air quality | Raw air-quality datasets | `data/raw/air_quality_<city>.csv` |
-| W1 Collect weather | Raw weather datasets | `data/raw/weather_<city>.csv` |
+| W1 Collect | Raw air-quality & weather datasets | `data/raw/air_quality_<city>.csv`, `weather_<city>.csv` |
 | W1 Inspect | Data inspection summary | `docs/data_inspection_summary.md` |
-| W2 Clean | Cleaning script and clean datasets | `scripts/03_clean_merge.py`, `data/clean/*_clean.csv`, `docs/cleaning_report.md`, `data/clean/outlier_review.csv` |
-| W2 Timestamps + align | Merged dataset with consistent timestamps | `data/clean/merged_hourly.csv` |
-| W2 Time variables + stats | Processed dataset and summary statistics | `data/processed/hourly_processed.csv`, `daily_stats.csv`, `monthly_stats.csv`, `hour_dow_pm25.csv`, `city_summary.csv`, `docs/summary_statistics.md` |
-| W2 Correlations | Correlation matrix/data | `data/processed/correlations_long.csv`, `correlation_matrix_<city>.csv`, `docs/correlation_notes.md` |
+| W2 Clean & Align | Cleaning script, merged hourly dataset, outlier log | `scripts/03_clean_merge.py`, `data/clean/outlier_review.csv`, `docs/cleaning_report.md` |
+| W2 Aggregate & Correlate | Processed tables, correlations, reports | `data/processed/*`, `docs/summary_statistics.md`, `docs/correlation_notes.md` |
+| Dashboard Export | Compact CSVs read by the web app | `data/dashboard/*.csv` |
 
-Settings (cities, period, variables, valid ranges) are in `scripts/config.py`.
+## Conventions
 
-Column conventions in the merged/processed files:
+- Settings (cities, period, variables, valid ranges) live in `scripts/config.py`.
+- `datetime_local`: ISO 8601 with explicit offset, Vietnam time (`2023-01-01T00:00:00+07:00`).
+- `aq_missing`, `wx_missing`, `aq_invalid`, `wx_invalid`, `aq_outlier`: `;`-separated variable names flagged per row. Missing/invalid values stay `NaN` (never replaced by `0`); outliers are flagged for review and kept.
+- `aq_source`, `weather_source`, `data_type`: provenance (all values are modelled CAMS / ECMWF output, not ground sensor readings).
+- `daily_stats.csv` / `monthly_stats.csv`: long tables (`city × period × variable`) with `mean, max, min, total, n_obs, expected_hours, coverage_pct, unit` (`total` is populated for cumulative variables such as `precipitation`).
 
-- `datetime_local`: ISO 8601 with offset, Vietnam time (`2023-01-01T00:00:00+07:00`).
-- `aq_missing`, `wx_missing`, `aq_invalid`, `wx_invalid`, `aq_outlier`: `;`-separated
-  variable names flagged in that row (empty = nothing flagged). Missing/invalid values
-  stay empty (NaN), they are never replaced by 0; outliers are kept.
-- `aq_source`, `weather_source`, `data_type`: provenance (all values are modelled).
-- `daily_stats.csv` / `monthly_stats.csv` are long tables: one row per
-  city x period x variable with `mean, max, min, n_obs, expected_hours, coverage_pct, unit`.
+## Tests
+
+```bash
+pytest
+```

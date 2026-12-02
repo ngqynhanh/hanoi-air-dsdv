@@ -2101,7 +2101,7 @@ All cities,daily_mean,spearman,pm2_5,us_aqi,0.8655,5600
 All cities,daily_mean,spearman,pm2_5,temperature_2m,-0.0931,5600
 All cities,daily_mean,spearman,pm2_5,relative_humidity_2m,-0.0594,5600
 All cities,daily_mean,spearman,pm2_5,dew_point_2m,-0.0125,5600
-All cities,daily_mean,spearman,pm2_5,precipitation,-0.1534,5600
+All cities,daily_mean,spearman,pm2_5,precipitation,-0.1535,5600
 All cities,daily_mean,spearman,pm2_5,surface_pressure,-0.0523,5600
 All cities,daily_mean,spearman,pm2_5,cloud_cover,-0.1046,5600
 All cities,daily_mean,spearman,pm2_5,wind_speed_10m,-0.3279,5600
@@ -2119,7 +2119,7 @@ All cities,daily_mean,spearman,pm10,us_aqi,0.796,5600
 All cities,daily_mean,spearman,pm10,temperature_2m,-0.0956,5600
 All cities,daily_mean,spearman,pm10,relative_humidity_2m,-0.0287,5600
 All cities,daily_mean,spearman,pm10,dew_point_2m,-0.0006,5600
-All cities,daily_mean,spearman,pm10,precipitation,-0.149,5600
+All cities,daily_mean,spearman,pm10,precipitation,-0.1491,5600
 All cities,daily_mean,spearman,pm10,surface_pressure,-0.0369,5600
 All cities,daily_mean,spearman,pm10,cloud_cover,-0.1113,5600
 All cities,daily_mean,spearman,pm10,wind_speed_10m,-0.2445,5600
@@ -2135,8 +2135,8 @@ All cities,daily_mean,spearman,carbon_monoxide,aerosol_optical_depth,0.281,5600
 All cities,daily_mean,spearman,carbon_monoxide,us_aqi,0.5667,5600
 All cities,daily_mean,spearman,carbon_monoxide,temperature_2m,-0.1675,5600
 All cities,daily_mean,spearman,carbon_monoxide,relative_humidity_2m,-0.1166,5600
-All cities,daily_mean,spearman,carbon_monoxide,dew_point_2m,-0.1595,5600
-All cities,daily_mean,spearman,carbon_monoxide,precipitation,-0.0893,5600
+All cities,daily_mean,spearman,carbon_monoxide,dew_point_2m,-0.1596,5600
+All cities,daily_mean,spearman,carbon_monoxide,precipitation,-0.0895,5600
 All cities,daily_mean,spearman,carbon_monoxide,surface_pressure,0.1204,5600
 All cities,daily_mean,spearman,carbon_monoxide,cloud_cover,-0.0194,5600
 All cities,daily_mean,spearman,carbon_monoxide,wind_speed_10m,-0.4665,5600
@@ -2152,7 +2152,7 @@ All cities,daily_mean,spearman,carbon_dioxide,us_aqi,0.3713,2944
 All cities,daily_mean,spearman,carbon_dioxide,temperature_2m,-0.1664,2944
 All cities,daily_mean,spearman,carbon_dioxide,relative_humidity_2m,-0.3,2944
 All cities,daily_mean,spearman,carbon_dioxide,dew_point_2m,-0.32,2944
-All cities,daily_mean,spearman,carbon_dioxide,precipitation,-0.3631,2944
+All cities,daily_mean,spearman,carbon_dioxide,precipitation,-0.3632,2944
 All cities,daily_mean,spearman,carbon_dioxide,surface_pressure,0.3095,2944
 All cities,daily_mean,spearman,carbon_dioxide,cloud_cover,-0.2434,2944
 All cities,daily_mean,spearman,carbon_dioxide,wind_speed_10m,-0.4921,2944
@@ -2167,7 +2167,7 @@ All cities,daily_mean,spearman,nitrogen_dioxide,us_aqi,0.4473,5600
 All cities,daily_mean,spearman,nitrogen_dioxide,temperature_2m,0.0356,5600
 All cities,daily_mean,spearman,nitrogen_dioxide,relative_humidity_2m,-0.0079,5600
 All cities,daily_mean,spearman,nitrogen_dioxide,dew_point_2m,0.077,5600
-All cities,daily_mean,spearman,nitrogen_dioxide,precipitation,0.0213,5600
+All cities,daily_mean,spearman,nitrogen_dioxide,precipitation,0.0212,5600
 All cities,daily_mean,spearman,nitrogen_dioxide,surface_pressure,-0.1034,5600
 All cities,daily_mean,spearman,nitrogen_dioxide,cloud_cover,0.0322,5600
 All cities,daily_mean,spearman,nitrogen_dioxide,wind_speed_10m,-0.3571,5600
@@ -2181,7 +2181,7 @@ All cities,daily_mean,spearman,sulphur_dioxide,us_aqi,0.52,5600
 All cities,daily_mean,spearman,sulphur_dioxide,temperature_2m,0.0191,5600
 All cities,daily_mean,spearman,sulphur_dioxide,relative_humidity_2m,0.0104,5600
 All cities,daily_mean,spearman,sulphur_dioxide,dew_point_2m,0.1499,5600
-All cities,daily_mean,spearman,sulphur_dioxide,precipitation,0.0354,5600
+All cities,daily_mean,spearman,sulphur_dioxide,precipitation,0.0352,5600
 All cities,daily_mean,spearman,sulphur_dioxide,surface_pressure,-0.1377,5600
 All cities,daily_mean,spearman,sulphur_dioxide,cloud_cover,0.0505,5600
 All cities,daily_mean,spearman,sulphur_dioxide,wind_speed_10m,-0.3239,5600
@@ -2194,7 +2194,7 @@ All cities,daily_mean,spearman,ozone,us_aqi,0.302,5600
 All cities,daily_mean,spearman,ozone,temperature_2m,0.2458,5600
 All cities,daily_mean,spearman,ozone,relative_humidity_2m,-0.1854,5600
 All cities,daily_mean,spearman,ozone,dew_point_2m,0.1258,5600
-All cities,daily_mean,spearman,ozone,precipitation,-0.1896,5600
+All cities,daily_mean,spearman,ozone,precipitation,-0.1897,5600
 All cities,daily_mean,spearman,ozone,surface_pressure,-0.191,5600
 All cities,daily_mean,spearman,ozone,cloud_cover,-0.256,5600
 All cities,daily_mean,spearman,ozone,wind_speed_10m,-0.0153,5600
@@ -2217,7 +2217,7 @@ All cities,daily_mean,spearman,aerosol_optical_depth,us_aqi,0.5413,5600
 All cities,daily_mean,spearman,aerosol_optical_depth,temperature_2m,-0.163,5600
 All cities,daily_mean,spearman,aerosol_optical_depth,relative_humidity_2m,0.1099,5600
 All cities,daily_mean,spearman,aerosol_optical_depth,dew_point_2m,-0.0196,5600
-All cities,daily_mean,spearman,aerosol_optical_depth,precipitation,-0.0548,5600
+All cities,daily_mean,spearman,aerosol_optical_depth,precipitation,-0.0547,5600
 All cities,daily_mean,spearman,aerosol_optical_depth,surface_pressure,-0.0323,5600
 All cities,daily_mean,spearman,aerosol_optical_depth,cloud_cover,-0.0008,5600
 All cities,daily_mean,spearman,aerosol_optical_depth,wind_speed_10m,-0.0021,5600
@@ -2227,7 +2227,7 @@ All cities,daily_mean,spearman,aerosol_optical_depth,boundary_layer_height,-0.09
 All cities,daily_mean,spearman,us_aqi,temperature_2m,0.072,5600
 All cities,daily_mean,spearman,us_aqi,relative_humidity_2m,-0.1295,5600
 All cities,daily_mean,spearman,us_aqi,dew_point_2m,0.0744,5600
-All cities,daily_mean,spearman,us_aqi,precipitation,-0.17,5600
+All cities,daily_mean,spearman,us_aqi,precipitation,-0.1701,5600
 All cities,daily_mean,spearman,us_aqi,surface_pressure,-0.1814,5600
 All cities,daily_mean,spearman,us_aqi,cloud_cover,-0.1233,5600
 All cities,daily_mean,spearman,us_aqi,wind_speed_10m,-0.3048,5600
@@ -2236,7 +2236,7 @@ All cities,daily_mean,spearman,us_aqi,shortwave_radiation,0.098,5600
 All cities,daily_mean,spearman,us_aqi,boundary_layer_height,-0.1818,4876
 All cities,daily_mean,spearman,temperature_2m,relative_humidity_2m,-0.2177,5600
 All cities,daily_mean,spearman,temperature_2m,dew_point_2m,0.7446,5600
-All cities,daily_mean,spearman,temperature_2m,precipitation,0.0603,5600
+All cities,daily_mean,spearman,temperature_2m,precipitation,0.0602,5600
 All cities,daily_mean,spearman,temperature_2m,surface_pressure,-0.7564,5600
 All cities,daily_mean,spearman,temperature_2m,cloud_cover,-0.0643,5600
 All cities,daily_mean,spearman,temperature_2m,wind_speed_10m,-0.0489,5600
@@ -2244,7 +2244,7 @@ All cities,daily_mean,spearman,temperature_2m,wind_gusts_10m,0.0864,5600
 All cities,daily_mean,spearman,temperature_2m,shortwave_radiation,0.7298,5600
 All cities,daily_mean,spearman,temperature_2m,boundary_layer_height,0.1675,4876
 All cities,daily_mean,spearman,relative_humidity_2m,dew_point_2m,0.3768,5600
-All cities,daily_mean,spearman,relative_humidity_2m,precipitation,0.6402,5600
+All cities,daily_mean,spearman,relative_humidity_2m,precipitation,0.6404,5600
 All cities,daily_mean,spearman,relative_humidity_2m,surface_pressure,-0.154,5600
 All cities,daily_mean,spearman,relative_humidity_2m,cloud_cover,0.3805,5600
 All cities,daily_mean,spearman,relative_humidity_2m,wind_speed_10m,-0.0491,5600
@@ -2258,11 +2258,11 @@ All cities,daily_mean,spearman,dew_point_2m,wind_speed_10m,-0.1187,5600
 All cities,daily_mean,spearman,dew_point_2m,wind_gusts_10m,-0.0544,5600
 All cities,daily_mean,spearman,dew_point_2m,shortwave_radiation,0.407,5600
 All cities,daily_mean,spearman,dew_point_2m,boundary_layer_height,-0.1852,4876
-All cities,daily_mean,spearman,precipitation,surface_pressure,-0.2658,5600
-All cities,daily_mean,spearman,precipitation,cloud_cover,0.5541,5600
-All cities,daily_mean,spearman,precipitation,wind_speed_10m,-0.0481,5600
-All cities,daily_mean,spearman,precipitation,wind_gusts_10m,0.0113,5600
-All cities,daily_mean,spearman,precipitation,shortwave_radiation,-0.2718,5600
+All cities,daily_mean,spearman,precipitation,surface_pressure,-0.2657,5600
+All cities,daily_mean,spearman,precipitation,cloud_cover,0.554,5600
+All cities,daily_mean,spearman,precipitation,wind_speed_10m,-0.0479,5600
+All cities,daily_mean,spearman,precipitation,wind_gusts_10m,0.0114,5600
+All cities,daily_mean,spearman,precipitation,shortwave_radiation,-0.2719,5600
 All cities,daily_mean,spearman,precipitation,boundary_layer_height,-0.1755,4876
 All cities,daily_mean,spearman,surface_pressure,cloud_cover,-0.1617,5600
 All cities,daily_mean,spearman,surface_pressure,wind_speed_10m,-0.0065,5600
@@ -2472,34 +2472,34 @@ Da Nang,daily_mean,pearson,shortwave_radiation,boundary_layer_height,-0.1559,121
 Da Nang,daily_mean,spearman,pm2_5,pm10,0.9049,1400
 Da Nang,daily_mean,spearman,pm2_5,carbon_monoxide,0.3433,1400
 Da Nang,daily_mean,spearman,pm2_5,carbon_dioxide,0.4765,736
-Da Nang,daily_mean,spearman,pm2_5,nitrogen_dioxide,0.2871,1400
+Da Nang,daily_mean,spearman,pm2_5,nitrogen_dioxide,0.287,1400
 Da Nang,daily_mean,spearman,pm2_5,sulphur_dioxide,0.3496,1400
 Da Nang,daily_mean,spearman,pm2_5,ozone,0.7003,1400
 Da Nang,daily_mean,spearman,pm2_5,dust,0.1989,1400
-Da Nang,daily_mean,spearman,pm2_5,aerosol_optical_depth,0.612,1400
+Da Nang,daily_mean,spearman,pm2_5,aerosol_optical_depth,0.6119,1400
 Da Nang,daily_mean,spearman,pm2_5,us_aqi,0.832,1400
 Da Nang,daily_mean,spearman,pm2_5,temperature_2m,0.1659,1400
 Da Nang,daily_mean,spearman,pm2_5,relative_humidity_2m,-0.3242,1400
 Da Nang,daily_mean,spearman,pm2_5,dew_point_2m,0.0776,1400
-Da Nang,daily_mean,spearman,pm2_5,precipitation,-0.314,1400
+Da Nang,daily_mean,spearman,pm2_5,precipitation,-0.3143,1400
 Da Nang,daily_mean,spearman,pm2_5,surface_pressure,-0.1086,1400
 Da Nang,daily_mean,spearman,pm2_5,cloud_cover,-0.161,1400
 Da Nang,daily_mean,spearman,pm2_5,wind_speed_10m,0.031,1400
 Da Nang,daily_mean,spearman,pm2_5,wind_gusts_10m,0.0378,1400
 Da Nang,daily_mean,spearman,pm2_5,shortwave_radiation,0.3131,1400
 Da Nang,daily_mean,spearman,pm2_5,boundary_layer_height,-0.0536,1219
-Da Nang,daily_mean,spearman,pm10,carbon_monoxide,0.0622,1400
+Da Nang,daily_mean,spearman,pm10,carbon_monoxide,0.0621,1400
 Da Nang,daily_mean,spearman,pm10,carbon_dioxide,0.3699,736
 Da Nang,daily_mean,spearman,pm10,nitrogen_dioxide,0.0579,1400
 Da Nang,daily_mean,spearman,pm10,sulphur_dioxide,0.2969,1400
 Da Nang,daily_mean,spearman,pm10,ozone,0.5251,1400
 Da Nang,daily_mean,spearman,pm10,dust,0.1035,1400
-Da Nang,daily_mean,spearman,pm10,aerosol_optical_depth,0.6289,1400
+Da Nang,daily_mean,spearman,pm10,aerosol_optical_depth,0.6288,1400
 Da Nang,daily_mean,spearman,pm10,us_aqi,0.663,1400
 Da Nang,daily_mean,spearman,pm10,temperature_2m,0.0477,1400
 Da Nang,daily_mean,spearman,pm10,relative_humidity_2m,-0.1922,1400
 Da Nang,daily_mean,spearman,pm10,dew_point_2m,0.0169,1400
-Da Nang,daily_mean,spearman,pm10,precipitation,-0.2574,1400
+Da Nang,daily_mean,spearman,pm10,precipitation,-0.2577,1400
 Da Nang,daily_mean,spearman,pm10,surface_pressure,0.0269,1400
 Da Nang,daily_mean,spearman,pm10,cloud_cover,-0.1644,1400
 Da Nang,daily_mean,spearman,pm10,wind_speed_10m,0.1645,1400
@@ -2516,7 +2516,7 @@ Da Nang,daily_mean,spearman,carbon_monoxide,us_aqi,0.3836,1400
 Da Nang,daily_mean,spearman,carbon_monoxide,temperature_2m,-0.0269,1400
 Da Nang,daily_mean,spearman,carbon_monoxide,relative_humidity_2m,-0.1587,1400
 Da Nang,daily_mean,spearman,carbon_monoxide,dew_point_2m,-0.077,1400
-Da Nang,daily_mean,spearman,carbon_monoxide,precipitation,-0.1268,1400
+Da Nang,daily_mean,spearman,carbon_monoxide,precipitation,-0.1269,1400
 Da Nang,daily_mean,spearman,carbon_monoxide,surface_pressure,-0.0255,1400
 Da Nang,daily_mean,spearman,carbon_monoxide,cloud_cover,-0.0491,1400
 Da Nang,daily_mean,spearman,carbon_monoxide,wind_speed_10m,-0.3063,1400
@@ -2527,15 +2527,15 @@ Da Nang,daily_mean,spearman,carbon_dioxide,nitrogen_dioxide,0.524,736
 Da Nang,daily_mean,spearman,carbon_dioxide,sulphur_dioxide,0.4562,736
 Da Nang,daily_mean,spearman,carbon_dioxide,ozone,0.4788,736
 Da Nang,daily_mean,spearman,carbon_dioxide,dust,0.0534,736
-Da Nang,daily_mean,spearman,carbon_dioxide,aerosol_optical_depth,0.0566,736
+Da Nang,daily_mean,spearman,carbon_dioxide,aerosol_optical_depth,0.0564,736
 Da Nang,daily_mean,spearman,carbon_dioxide,us_aqi,0.54,736
 Da Nang,daily_mean,spearman,carbon_dioxide,temperature_2m,0.2546,736
 Da Nang,daily_mean,spearman,carbon_dioxide,relative_humidity_2m,-0.2604,736
 Da Nang,daily_mean,spearman,carbon_dioxide,dew_point_2m,0.2647,736
-Da Nang,daily_mean,spearman,carbon_dioxide,precipitation,-0.3969,736
+Da Nang,daily_mean,spearman,carbon_dioxide,precipitation,-0.397,736
 Da Nang,daily_mean,spearman,carbon_dioxide,surface_pressure,-0.2356,736
 Da Nang,daily_mean,spearman,carbon_dioxide,cloud_cover,-0.2893,736
-Da Nang,daily_mean,spearman,carbon_dioxide,wind_speed_10m,-0.4898,736
+Da Nang,daily_mean,spearman,carbon_dioxide,wind_speed_10m,-0.4897,736
 Da Nang,daily_mean,spearman,carbon_dioxide,wind_gusts_10m,-0.4394,736
 Da Nang,daily_mean,spearman,carbon_dioxide,shortwave_radiation,0.4204,736
 Da Nang,daily_mean,spearman,carbon_dioxide,boundary_layer_height,-0.3204,736
@@ -2547,35 +2547,35 @@ Da Nang,daily_mean,spearman,nitrogen_dioxide,us_aqi,0.4723,1400
 Da Nang,daily_mean,spearman,nitrogen_dioxide,temperature_2m,0.5988,1400
 Da Nang,daily_mean,spearman,nitrogen_dioxide,relative_humidity_2m,-0.3318,1400
 Da Nang,daily_mean,spearman,nitrogen_dioxide,dew_point_2m,0.4976,1400
-Da Nang,daily_mean,spearman,nitrogen_dioxide,precipitation,-0.421,1400
+Da Nang,daily_mean,spearman,nitrogen_dioxide,precipitation,-0.4208,1400
 Da Nang,daily_mean,spearman,nitrogen_dioxide,surface_pressure,-0.6017,1400
 Da Nang,daily_mean,spearman,nitrogen_dioxide,cloud_cover,-0.1989,1400
 Da Nang,daily_mean,spearman,nitrogen_dioxide,wind_speed_10m,-0.3302,1400
 Da Nang,daily_mean,spearman,nitrogen_dioxide,wind_gusts_10m,-0.1315,1400
-Da Nang,daily_mean,spearman,nitrogen_dioxide,shortwave_radiation,0.5344,1400
+Da Nang,daily_mean,spearman,nitrogen_dioxide,shortwave_radiation,0.5343,1400
 Da Nang,daily_mean,spearman,nitrogen_dioxide,boundary_layer_height,-0.3044,1219
 Da Nang,daily_mean,spearman,sulphur_dioxide,ozone,0.3171,1400
 Da Nang,daily_mean,spearman,sulphur_dioxide,dust,0.0993,1400
-Da Nang,daily_mean,spearman,sulphur_dioxide,aerosol_optical_depth,0.016,1400
+Da Nang,daily_mean,spearman,sulphur_dioxide,aerosol_optical_depth,0.0159,1400
 Da Nang,daily_mean,spearman,sulphur_dioxide,us_aqi,0.4888,1400
-Da Nang,daily_mean,spearman,sulphur_dioxide,temperature_2m,0.625,1400
+Da Nang,daily_mean,spearman,sulphur_dioxide,temperature_2m,0.6251,1400
 Da Nang,daily_mean,spearman,sulphur_dioxide,relative_humidity_2m,-0.4464,1400
-Da Nang,daily_mean,spearman,sulphur_dioxide,dew_point_2m,0.5301,1400
-Da Nang,daily_mean,spearman,sulphur_dioxide,precipitation,-0.2476,1400
+Da Nang,daily_mean,spearman,sulphur_dioxide,dew_point_2m,0.5302,1400
+Da Nang,daily_mean,spearman,sulphur_dioxide,precipitation,-0.248,1400
 Da Nang,daily_mean,spearman,sulphur_dioxide,surface_pressure,-0.5865,1400
 Da Nang,daily_mean,spearman,sulphur_dioxide,cloud_cover,-0.053,1400
 Da Nang,daily_mean,spearman,sulphur_dioxide,wind_speed_10m,-0.2043,1400
-Da Nang,daily_mean,spearman,sulphur_dioxide,wind_gusts_10m,-0.1563,1400
-Da Nang,daily_mean,spearman,sulphur_dioxide,shortwave_radiation,0.4637,1400
-Da Nang,daily_mean,spearman,sulphur_dioxide,boundary_layer_height,0.0,1219
+Da Nang,daily_mean,spearman,sulphur_dioxide,wind_gusts_10m,-0.1564,1400
+Da Nang,daily_mean,spearman,sulphur_dioxide,shortwave_radiation,0.4638,1400
+Da Nang,daily_mean,spearman,sulphur_dioxide,boundary_layer_height,-0.0,1219
 Da Nang,daily_mean,spearman,ozone,dust,0.286,1400
-Da Nang,daily_mean,spearman,ozone,aerosol_optical_depth,0.31,1400
+Da Nang,daily_mean,spearman,ozone,aerosol_optical_depth,0.3099,1400
 Da Nang,daily_mean,spearman,ozone,us_aqi,0.8541,1400
 Da Nang,daily_mean,spearman,ozone,temperature_2m,0.303,1400
 Da Nang,daily_mean,spearman,ozone,relative_humidity_2m,-0.5155,1400
 Da Nang,daily_mean,spearman,ozone,dew_point_2m,0.0947,1400
-Da Nang,daily_mean,spearman,ozone,precipitation,-0.1751,1400
-Da Nang,daily_mean,spearman,ozone,surface_pressure,-0.2333,1400
+Da Nang,daily_mean,spearman,ozone,precipitation,-0.1754,1400
+Da Nang,daily_mean,spearman,ozone,surface_pressure,-0.2334,1400
 Da Nang,daily_mean,spearman,ozone,cloud_cover,-0.0787,1400
 Da Nang,daily_mean,spearman,ozone,wind_speed_10m,-0.1999,1400
 Da Nang,daily_mean,spearman,ozone,wind_gusts_10m,-0.0585,1400
@@ -2583,31 +2583,31 @@ Da Nang,daily_mean,spearman,ozone,shortwave_radiation,0.37,1400
 Da Nang,daily_mean,spearman,ozone,boundary_layer_height,0.1258,1219
 Da Nang,daily_mean,spearman,dust,aerosol_optical_depth,0.0883,1400
 Da Nang,daily_mean,spearman,dust,us_aqi,0.2879,1400
-Da Nang,daily_mean,spearman,dust,temperature_2m,0.1933,1400
+Da Nang,daily_mean,spearman,dust,temperature_2m,0.1932,1400
 Da Nang,daily_mean,spearman,dust,relative_humidity_2m,-0.3979,1400
 Da Nang,daily_mean,spearman,dust,dew_point_2m,-0.1153,1400
-Da Nang,daily_mean,spearman,dust,precipitation,-0.1386,1400
+Da Nang,daily_mean,spearman,dust,precipitation,-0.1387,1400
 Da Nang,daily_mean,spearman,dust,surface_pressure,-0.1974,1400
 Da Nang,daily_mean,spearman,dust,cloud_cover,-0.0028,1400
 Da Nang,daily_mean,spearman,dust,wind_speed_10m,-0.0603,1400
-Da Nang,daily_mean,spearman,dust,wind_gusts_10m,0.0541,1400
+Da Nang,daily_mean,spearman,dust,wind_gusts_10m,0.0542,1400
 Da Nang,daily_mean,spearman,dust,shortwave_radiation,0.1595,1400
 Da Nang,daily_mean,spearman,dust,boundary_layer_height,0.2082,1219
-Da Nang,daily_mean,spearman,aerosol_optical_depth,us_aqi,0.39,1400
+Da Nang,daily_mean,spearman,aerosol_optical_depth,us_aqi,0.3899,1400
 Da Nang,daily_mean,spearman,aerosol_optical_depth,temperature_2m,-0.1345,1400
-Da Nang,daily_mean,spearman,aerosol_optical_depth,relative_humidity_2m,-0.0009,1400
+Da Nang,daily_mean,spearman,aerosol_optical_depth,relative_humidity_2m,-0.0008,1400
 Da Nang,daily_mean,spearman,aerosol_optical_depth,dew_point_2m,-0.0838,1400
-Da Nang,daily_mean,spearman,aerosol_optical_depth,precipitation,-0.1519,1400
+Da Nang,daily_mean,spearman,aerosol_optical_depth,precipitation,-0.152,1400
 Da Nang,daily_mean,spearman,aerosol_optical_depth,surface_pressure,0.1734,1400
 Da Nang,daily_mean,spearman,aerosol_optical_depth,cloud_cover,-0.071,1400
 Da Nang,daily_mean,spearman,aerosol_optical_depth,wind_speed_10m,0.293,1400
 Da Nang,daily_mean,spearman,aerosol_optical_depth,wind_gusts_10m,0.2301,1400
-Da Nang,daily_mean,spearman,aerosol_optical_depth,shortwave_radiation,0.0021,1400
-Da Nang,daily_mean,spearman,aerosol_optical_depth,boundary_layer_height,0.0247,1219
+Da Nang,daily_mean,spearman,aerosol_optical_depth,shortwave_radiation,0.002,1400
+Da Nang,daily_mean,spearman,aerosol_optical_depth,boundary_layer_height,0.0246,1219
 Da Nang,daily_mean,spearman,us_aqi,temperature_2m,0.466,1400
 Da Nang,daily_mean,spearman,us_aqi,relative_humidity_2m,-0.5376,1400
 Da Nang,daily_mean,spearman,us_aqi,dew_point_2m,0.2794,1400
-Da Nang,daily_mean,spearman,us_aqi,precipitation,-0.3369,1400
+Da Nang,daily_mean,spearman,us_aqi,precipitation,-0.3371,1400
 Da Nang,daily_mean,spearman,us_aqi,surface_pressure,-0.4022,1400
 Da Nang,daily_mean,spearman,us_aqi,cloud_cover,-0.1497,1400
 Da Nang,daily_mean,spearman,us_aqi,wind_speed_10m,-0.1362,1400
@@ -2616,7 +2616,7 @@ Da Nang,daily_mean,spearman,us_aqi,shortwave_radiation,0.5248,1400
 Da Nang,daily_mean,spearman,us_aqi,boundary_layer_height,-0.0033,1219
 Da Nang,daily_mean,spearman,temperature_2m,relative_humidity_2m,-0.682,1400
 Da Nang,daily_mean,spearman,temperature_2m,dew_point_2m,0.7147,1400
-Da Nang,daily_mean,spearman,temperature_2m,precipitation,-0.2351,1400
+Da Nang,daily_mean,spearman,temperature_2m,precipitation,-0.2352,1400
 Da Nang,daily_mean,spearman,temperature_2m,surface_pressure,-0.8668,1400
 Da Nang,daily_mean,spearman,temperature_2m,cloud_cover,-0.0443,1400
 Da Nang,daily_mean,spearman,temperature_2m,wind_speed_10m,-0.1843,1400
@@ -2624,28 +2624,28 @@ Da Nang,daily_mean,spearman,temperature_2m,wind_gusts_10m,0.0267,1400
 Da Nang,daily_mean,spearman,temperature_2m,shortwave_radiation,0.7053,1400
 Da Nang,daily_mean,spearman,temperature_2m,boundary_layer_height,0.1031,1219
 Da Nang,daily_mean,spearman,relative_humidity_2m,dew_point_2m,-0.1369,1400
-Da Nang,daily_mean,spearman,relative_humidity_2m,precipitation,0.3641,1400
+Da Nang,daily_mean,spearman,relative_humidity_2m,precipitation,0.3645,1400
 Da Nang,daily_mean,spearman,relative_humidity_2m,surface_pressure,0.52,1400
 Da Nang,daily_mean,spearman,relative_humidity_2m,cloud_cover,0.1345,1400
 Da Nang,daily_mean,spearman,relative_humidity_2m,wind_speed_10m,0.0576,1400
 Da Nang,daily_mean,spearman,relative_humidity_2m,wind_gusts_10m,-0.1487,1400
 Da Nang,daily_mean,spearman,relative_humidity_2m,shortwave_radiation,-0.5839,1400
 Da Nang,daily_mean,spearman,relative_humidity_2m,boundary_layer_height,-0.4512,1219
-Da Nang,daily_mean,spearman,dew_point_2m,precipitation,-0.041,1400
+Da Nang,daily_mean,spearman,dew_point_2m,precipitation,-0.0406,1400
 Da Nang,daily_mean,spearman,dew_point_2m,surface_pressure,-0.6928,1400
 Da Nang,daily_mean,spearman,dew_point_2m,cloud_cover,0.0374,1400
-Da Nang,daily_mean,spearman,dew_point_2m,wind_speed_10m,-0.275,1400
+Da Nang,daily_mean,spearman,dew_point_2m,wind_speed_10m,-0.2751,1400
 Da Nang,daily_mean,spearman,dew_point_2m,wind_gusts_10m,-0.2028,1400
 Da Nang,daily_mean,spearman,dew_point_2m,shortwave_radiation,0.4994,1400
 Da Nang,daily_mean,spearman,dew_point_2m,boundary_layer_height,-0.3327,1219
-Da Nang,daily_mean,spearman,precipitation,surface_pressure,0.1922,1400
-Da Nang,daily_mean,spearman,precipitation,cloud_cover,0.5357,1400
-Da Nang,daily_mean,spearman,precipitation,wind_speed_10m,0.0209,1400
-Da Nang,daily_mean,spearman,precipitation,wind_gusts_10m,0.0706,1400
+Da Nang,daily_mean,spearman,precipitation,surface_pressure,0.1921,1400
+Da Nang,daily_mean,spearman,precipitation,cloud_cover,0.5358,1400
+Da Nang,daily_mean,spearman,precipitation,wind_speed_10m,0.0207,1400
+Da Nang,daily_mean,spearman,precipitation,wind_gusts_10m,0.0705,1400
 Da Nang,daily_mean,spearman,precipitation,shortwave_radiation,-0.529,1400
-Da Nang,daily_mean,spearman,precipitation,boundary_layer_height,0.1722,1219
+Da Nang,daily_mean,spearman,precipitation,boundary_layer_height,0.1718,1219
 Da Nang,daily_mean,spearman,surface_pressure,cloud_cover,-0.0662,1400
-Da Nang,daily_mean,spearman,surface_pressure,wind_speed_10m,0.2236,1400
+Da Nang,daily_mean,spearman,surface_pressure,wind_speed_10m,0.2237,1400
 Da Nang,daily_mean,spearman,surface_pressure,wind_gusts_10m,0.0447,1400
 Da Nang,daily_mean,spearman,surface_pressure,shortwave_radiation,-0.5623,1400
 Da Nang,daily_mean,spearman,surface_pressure,boundary_layer_height,0.0329,1219
@@ -2861,13 +2861,13 @@ Hai Phong,daily_mean,spearman,pm2_5,us_aqi,0.9008,1400
 Hai Phong,daily_mean,spearman,pm2_5,temperature_2m,-0.1595,1400
 Hai Phong,daily_mean,spearman,pm2_5,relative_humidity_2m,-0.1453,1400
 Hai Phong,daily_mean,spearman,pm2_5,dew_point_2m,-0.1732,1400
-Hai Phong,daily_mean,spearman,pm2_5,precipitation,-0.2724,1400
+Hai Phong,daily_mean,spearman,pm2_5,precipitation,-0.2726,1400
 Hai Phong,daily_mean,spearman,pm2_5,surface_pressure,0.093,1400
 Hai Phong,daily_mean,spearman,pm2_5,cloud_cover,-0.1609,1400
 Hai Phong,daily_mean,spearman,pm2_5,wind_speed_10m,-0.4286,1400
 Hai Phong,daily_mean,spearman,pm2_5,wind_gusts_10m,-0.437,1400
 Hai Phong,daily_mean,spearman,pm2_5,shortwave_radiation,0.047,1400
-Hai Phong,daily_mean,spearman,pm2_5,boundary_layer_height,-0.3368,1219
+Hai Phong,daily_mean,spearman,pm2_5,boundary_layer_height,-0.3367,1219
 Hai Phong,daily_mean,spearman,pm10,carbon_monoxide,0.6015,1400
 Hai Phong,daily_mean,spearman,pm10,carbon_dioxide,0.5156,736
 Hai Phong,daily_mean,spearman,pm10,nitrogen_dioxide,0.5174,1400
@@ -2875,11 +2875,11 @@ Hai Phong,daily_mean,spearman,pm10,sulphur_dioxide,0.5876,1400
 Hai Phong,daily_mean,spearman,pm10,ozone,0.3998,1400
 Hai Phong,daily_mean,spearman,pm10,dust,0.1364,1400
 Hai Phong,daily_mean,spearman,pm10,aerosol_optical_depth,0.5584,1400
-Hai Phong,daily_mean,spearman,pm10,us_aqi,0.8349,1400
+Hai Phong,daily_mean,spearman,pm10,us_aqi,0.8348,1400
 Hai Phong,daily_mean,spearman,pm10,temperature_2m,-0.1194,1400
-Hai Phong,daily_mean,spearman,pm10,relative_humidity_2m,-0.0885,1400
+Hai Phong,daily_mean,spearman,pm10,relative_humidity_2m,-0.0884,1400
 Hai Phong,daily_mean,spearman,pm10,dew_point_2m,-0.116,1400
-Hai Phong,daily_mean,spearman,pm10,precipitation,-0.2471,1400
+Hai Phong,daily_mean,spearman,pm10,precipitation,-0.2472,1400
 Hai Phong,daily_mean,spearman,pm10,surface_pressure,0.0519,1400
 Hai Phong,daily_mean,spearman,pm10,cloud_cover,-0.1506,1400
 Hai Phong,daily_mean,spearman,pm10,wind_speed_10m,-0.3219,1400
@@ -2896,7 +2896,7 @@ Hai Phong,daily_mean,spearman,carbon_monoxide,us_aqi,0.6382,1400
 Hai Phong,daily_mean,spearman,carbon_monoxide,temperature_2m,-0.3965,1400
 Hai Phong,daily_mean,spearman,carbon_monoxide,relative_humidity_2m,-0.3311,1400
 Hai Phong,daily_mean,spearman,carbon_monoxide,dew_point_2m,-0.432,1400
-Hai Phong,daily_mean,spearman,carbon_monoxide,precipitation,-0.2894,1400
+Hai Phong,daily_mean,spearman,carbon_monoxide,precipitation,-0.2897,1400
 Hai Phong,daily_mean,spearman,carbon_monoxide,surface_pressure,0.3603,1400
 Hai Phong,daily_mean,spearman,carbon_monoxide,cloud_cover,-0.1041,1400
 Hai Phong,daily_mean,spearman,carbon_monoxide,wind_speed_10m,-0.5118,1400
@@ -2912,7 +2912,7 @@ Hai Phong,daily_mean,spearman,carbon_dioxide,us_aqi,0.4878,736
 Hai Phong,daily_mean,spearman,carbon_dioxide,temperature_2m,-0.4849,736
 Hai Phong,daily_mean,spearman,carbon_dioxide,relative_humidity_2m,-0.4027,736
 Hai Phong,daily_mean,spearman,carbon_dioxide,dew_point_2m,-0.5569,736
-Hai Phong,daily_mean,spearman,carbon_dioxide,precipitation,-0.4332,736
+Hai Phong,daily_mean,spearman,carbon_dioxide,precipitation,-0.4331,736
 Hai Phong,daily_mean,spearman,carbon_dioxide,surface_pressure,0.5321,736
 Hai Phong,daily_mean,spearman,carbon_dioxide,cloud_cover,-0.3153,736
 Hai Phong,daily_mean,spearman,carbon_dioxide,wind_speed_10m,-0.4689,736
@@ -2927,8 +2927,8 @@ Hai Phong,daily_mean,spearman,nitrogen_dioxide,us_aqi,0.5545,1400
 Hai Phong,daily_mean,spearman,nitrogen_dioxide,temperature_2m,-0.0899,1400
 Hai Phong,daily_mean,spearman,nitrogen_dioxide,relative_humidity_2m,-0.0047,1400
 Hai Phong,daily_mean,spearman,nitrogen_dioxide,dew_point_2m,-0.065,1400
-Hai Phong,daily_mean,spearman,nitrogen_dioxide,precipitation,0.0107,1400
-Hai Phong,daily_mean,spearman,nitrogen_dioxide,surface_pressure,0.0017,1400
+Hai Phong,daily_mean,spearman,nitrogen_dioxide,precipitation,0.0105,1400
+Hai Phong,daily_mean,spearman,nitrogen_dioxide,surface_pressure,0.0016,1400
 Hai Phong,daily_mean,spearman,nitrogen_dioxide,cloud_cover,0.1304,1400
 Hai Phong,daily_mean,spearman,nitrogen_dioxide,wind_speed_10m,-0.6401,1400
 Hai Phong,daily_mean,spearman,nitrogen_dioxide,wind_gusts_10m,-0.6074,1400
@@ -2941,7 +2941,7 @@ Hai Phong,daily_mean,spearman,sulphur_dioxide,us_aqi,0.4634,1400
 Hai Phong,daily_mean,spearman,sulphur_dioxide,temperature_2m,-0.0541,1400
 Hai Phong,daily_mean,spearman,sulphur_dioxide,relative_humidity_2m,-0.2233,1400
 Hai Phong,daily_mean,spearman,sulphur_dioxide,dew_point_2m,-0.0805,1400
-Hai Phong,daily_mean,spearman,sulphur_dioxide,precipitation,-0.084,1400
+Hai Phong,daily_mean,spearman,sulphur_dioxide,precipitation,-0.0841,1400
 Hai Phong,daily_mean,spearman,sulphur_dioxide,surface_pressure,0.0302,1400
 Hai Phong,daily_mean,spearman,sulphur_dioxide,cloud_cover,0.0415,1400
 Hai Phong,daily_mean,spearman,sulphur_dioxide,wind_speed_10m,-0.4091,1400
@@ -2951,22 +2951,22 @@ Hai Phong,daily_mean,spearman,sulphur_dioxide,boundary_layer_height,-0.2349,1219
 Hai Phong,daily_mean,spearman,ozone,dust,0.2148,1400
 Hai Phong,daily_mean,spearman,ozone,aerosol_optical_depth,0.2911,1400
 Hai Phong,daily_mean,spearman,ozone,us_aqi,0.4839,1400
-Hai Phong,daily_mean,spearman,ozone,temperature_2m,0.3052,1400
+Hai Phong,daily_mean,spearman,ozone,temperature_2m,0.3051,1400
 Hai Phong,daily_mean,spearman,ozone,relative_humidity_2m,-0.226,1400
 Hai Phong,daily_mean,spearman,ozone,dew_point_2m,0.2153,1400
-Hai Phong,daily_mean,spearman,ozone,precipitation,-0.2075,1400
+Hai Phong,daily_mean,spearman,ozone,precipitation,-0.2074,1400
 Hai Phong,daily_mean,spearman,ozone,surface_pressure,-0.2393,1400
 Hai Phong,daily_mean,spearman,ozone,cloud_cover,-0.3796,1400
 Hai Phong,daily_mean,spearman,ozone,wind_speed_10m,0.0053,1400
 Hai Phong,daily_mean,spearman,ozone,wind_gusts_10m,0.0142,1400
 Hai Phong,daily_mean,spearman,ozone,shortwave_radiation,0.5019,1400
 Hai Phong,daily_mean,spearman,ozone,boundary_layer_height,0.1413,1219
-Hai Phong,daily_mean,spearman,dust,aerosol_optical_depth,0.2976,1400
+Hai Phong,daily_mean,spearman,dust,aerosol_optical_depth,0.2977,1400
 Hai Phong,daily_mean,spearman,dust,us_aqi,0.1673,1400
 Hai Phong,daily_mean,spearman,dust,temperature_2m,-0.0925,1400
 Hai Phong,daily_mean,spearman,dust,relative_humidity_2m,-0.1974,1400
 Hai Phong,daily_mean,spearman,dust,dew_point_2m,-0.1375,1400
-Hai Phong,daily_mean,spearman,dust,precipitation,-0.1681,1400
+Hai Phong,daily_mean,spearman,dust,precipitation,-0.1684,1400
 Hai Phong,daily_mean,spearman,dust,surface_pressure,0.0641,1400
 Hai Phong,daily_mean,spearman,dust,cloud_cover,-0.0993,1400
 Hai Phong,daily_mean,spearman,dust,wind_speed_10m,0.0203,1400
@@ -2975,20 +2975,20 @@ Hai Phong,daily_mean,spearman,dust,shortwave_radiation,0.0807,1400
 Hai Phong,daily_mean,spearman,dust,boundary_layer_height,0.1801,1219
 Hai Phong,daily_mean,spearman,aerosol_optical_depth,us_aqi,0.5074,1400
 Hai Phong,daily_mean,spearman,aerosol_optical_depth,temperature_2m,-0.1439,1400
-Hai Phong,daily_mean,spearman,aerosol_optical_depth,relative_humidity_2m,0.1698,1400
+Hai Phong,daily_mean,spearman,aerosol_optical_depth,relative_humidity_2m,0.1699,1400
 Hai Phong,daily_mean,spearman,aerosol_optical_depth,dew_point_2m,-0.071,1400
-Hai Phong,daily_mean,spearman,aerosol_optical_depth,precipitation,-0.0495,1400
-Hai Phong,daily_mean,spearman,aerosol_optical_depth,surface_pressure,-0.0224,1400
+Hai Phong,daily_mean,spearman,aerosol_optical_depth,precipitation,-0.0496,1400
+Hai Phong,daily_mean,spearman,aerosol_optical_depth,surface_pressure,-0.0225,1400
 Hai Phong,daily_mean,spearman,aerosol_optical_depth,cloud_cover,0.0993,1400
-Hai Phong,daily_mean,spearman,aerosol_optical_depth,wind_speed_10m,-0.0114,1400
+Hai Phong,daily_mean,spearman,aerosol_optical_depth,wind_speed_10m,-0.0113,1400
 Hai Phong,daily_mean,spearman,aerosol_optical_depth,wind_gusts_10m,0.0074,1400
 Hai Phong,daily_mean,spearman,aerosol_optical_depth,shortwave_radiation,-0.1431,1400
-Hai Phong,daily_mean,spearman,aerosol_optical_depth,boundary_layer_height,-0.1621,1219
+Hai Phong,daily_mean,spearman,aerosol_optical_depth,boundary_layer_height,-0.162,1219
 Hai Phong,daily_mean,spearman,us_aqi,temperature_2m,-0.0616,1400
 Hai Phong,daily_mean,spearman,us_aqi,relative_humidity_2m,-0.1416,1400
 Hai Phong,daily_mean,spearman,us_aqi,dew_point_2m,-0.0927,1400
-Hai Phong,daily_mean,spearman,us_aqi,precipitation,-0.2516,1400
-Hai Phong,daily_mean,spearman,us_aqi,surface_pressure,0.0083,1400
+Hai Phong,daily_mean,spearman,us_aqi,precipitation,-0.2518,1400
+Hai Phong,daily_mean,spearman,us_aqi,surface_pressure,0.0082,1400
 Hai Phong,daily_mean,spearman,us_aqi,cloud_cover,-0.1752,1400
 Hai Phong,daily_mean,spearman,us_aqi,wind_speed_10m,-0.3397,1400
 Hai Phong,daily_mean,spearman,us_aqi,wind_gusts_10m,-0.3436,1400
@@ -2996,7 +2996,7 @@ Hai Phong,daily_mean,spearman,us_aqi,shortwave_radiation,0.1212,1400
 Hai Phong,daily_mean,spearman,us_aqi,boundary_layer_height,-0.2431,1219
 Hai Phong,daily_mean,spearman,temperature_2m,relative_humidity_2m,0.1731,1400
 Hai Phong,daily_mean,spearman,temperature_2m,dew_point_2m,0.9428,1400
-Hai Phong,daily_mean,spearman,temperature_2m,precipitation,0.3686,1400
+Hai Phong,daily_mean,spearman,temperature_2m,precipitation,0.3685,1400
 Hai Phong,daily_mean,spearman,temperature_2m,surface_pressure,-0.8691,1400
 Hai Phong,daily_mean,spearman,temperature_2m,cloud_cover,0.0321,1400
 Hai Phong,daily_mean,spearman,temperature_2m,wind_speed_10m,0.0526,1400
@@ -3004,7 +3004,7 @@ Hai Phong,daily_mean,spearman,temperature_2m,wind_gusts_10m,0.1272,1400
 Hai Phong,daily_mean,spearman,temperature_2m,shortwave_radiation,0.6652,1400
 Hai Phong,daily_mean,spearman,temperature_2m,boundary_layer_height,0.1391,1219
 Hai Phong,daily_mean,spearman,relative_humidity_2m,dew_point_2m,0.4272,1400
-Hai Phong,daily_mean,spearman,relative_humidity_2m,precipitation,0.6207,1400
+Hai Phong,daily_mean,spearman,relative_humidity_2m,precipitation,0.621,1400
 Hai Phong,daily_mean,spearman,relative_humidity_2m,surface_pressure,-0.3828,1400
 Hai Phong,daily_mean,spearman,relative_humidity_2m,cloud_cover,0.3735,1400
 Hai Phong,daily_mean,spearman,relative_humidity_2m,wind_speed_10m,0.085,1400
@@ -3019,16 +3019,16 @@ Hai Phong,daily_mean,spearman,dew_point_2m,wind_gusts_10m,0.1205,1400
 Hai Phong,daily_mean,spearman,dew_point_2m,shortwave_radiation,0.5086,1400
 Hai Phong,daily_mean,spearman,dew_point_2m,boundary_layer_height,-0.0311,1219
 Hai Phong,daily_mean,spearman,precipitation,surface_pressure,-0.4515,1400
-Hai Phong,daily_mean,spearman,precipitation,cloud_cover,0.5413,1400
-Hai Phong,daily_mean,spearman,precipitation,wind_speed_10m,0.021,1400
+Hai Phong,daily_mean,spearman,precipitation,cloud_cover,0.5408,1400
+Hai Phong,daily_mean,spearman,precipitation,wind_speed_10m,0.0211,1400
 Hai Phong,daily_mean,spearman,precipitation,wind_gusts_10m,0.1008,1400
-Hai Phong,daily_mean,spearman,precipitation,shortwave_radiation,-0.1373,1400
-Hai Phong,daily_mean,spearman,precipitation,boundary_layer_height,-0.198,1219
+Hai Phong,daily_mean,spearman,precipitation,shortwave_radiation,-0.1371,1400
+Hai Phong,daily_mean,spearman,precipitation,boundary_layer_height,-0.1983,1219
 Hai Phong,daily_mean,spearman,surface_pressure,cloud_cover,-0.2032,1400
 Hai Phong,daily_mean,spearman,surface_pressure,wind_speed_10m,-0.115,1400
 Hai Phong,daily_mean,spearman,surface_pressure,wind_gusts_10m,-0.1945,1400
 Hai Phong,daily_mean,spearman,surface_pressure,shortwave_radiation,-0.4763,1400
-Hai Phong,daily_mean,spearman,surface_pressure,boundary_layer_height,0.0146,1219
+Hai Phong,daily_mean,spearman,surface_pressure,boundary_layer_height,0.0147,1219
 Hai Phong,daily_mean,spearman,cloud_cover,wind_speed_10m,0.0329,1400
 Hai Phong,daily_mean,spearman,cloud_cover,wind_gusts_10m,0.0578,1400
 Hai Phong,daily_mean,spearman,cloud_cover,shortwave_radiation,-0.5197,1400
@@ -3234,15 +3234,15 @@ Hanoi,daily_mean,spearman,pm2_5,carbon_monoxide,0.6618,1400
 Hanoi,daily_mean,spearman,pm2_5,carbon_dioxide,0.4422,736
 Hanoi,daily_mean,spearman,pm2_5,nitrogen_dioxide,0.7065,1400
 Hanoi,daily_mean,spearman,pm2_5,sulphur_dioxide,0.6572,1400
-Hanoi,daily_mean,spearman,pm2_5,ozone,0.3008,1400
+Hanoi,daily_mean,spearman,pm2_5,ozone,0.3007,1400
 Hanoi,daily_mean,spearman,pm2_5,dust,0.2519,1400
 Hanoi,daily_mean,spearman,pm2_5,aerosol_optical_depth,0.4315,1400
-Hanoi,daily_mean,spearman,pm2_5,us_aqi,0.8874,1400
-Hanoi,daily_mean,spearman,pm2_5,temperature_2m,-0.0062,1400
+Hanoi,daily_mean,spearman,pm2_5,us_aqi,0.8873,1400
+Hanoi,daily_mean,spearman,pm2_5,temperature_2m,-0.0063,1400
 Hanoi,daily_mean,spearman,pm2_5,relative_humidity_2m,-0.0935,1400
 Hanoi,daily_mean,spearman,pm2_5,dew_point_2m,-0.0279,1400
-Hanoi,daily_mean,spearman,pm2_5,precipitation,-0.2677,1400
-Hanoi,daily_mean,spearman,pm2_5,surface_pressure,0.0239,1400
+Hanoi,daily_mean,spearman,pm2_5,precipitation,-0.2682,1400
+Hanoi,daily_mean,spearman,pm2_5,surface_pressure,0.0238,1400
 Hanoi,daily_mean,spearman,pm2_5,cloud_cover,-0.3156,1400
 Hanoi,daily_mean,spearman,pm2_5,wind_speed_10m,-0.6266,1400
 Hanoi,daily_mean,spearman,pm2_5,wind_gusts_10m,-0.6167,1400
@@ -3250,22 +3250,22 @@ Hanoi,daily_mean,spearman,pm2_5,shortwave_radiation,0.2168,1400
 Hanoi,daily_mean,spearman,pm2_5,boundary_layer_height,-0.3481,1219
 Hanoi,daily_mean,spearman,pm10,carbon_monoxide,0.5686,1400
 Hanoi,daily_mean,spearman,pm10,carbon_dioxide,0.4351,736
-Hanoi,daily_mean,spearman,pm10,nitrogen_dioxide,0.5708,1400
+Hanoi,daily_mean,spearman,pm10,nitrogen_dioxide,0.5707,1400
 Hanoi,daily_mean,spearman,pm10,sulphur_dioxide,0.6301,1400
-Hanoi,daily_mean,spearman,pm10,ozone,0.2999,1400
+Hanoi,daily_mean,spearman,pm10,ozone,0.3,1400
 Hanoi,daily_mean,spearman,pm10,dust,0.1803,1400
 Hanoi,daily_mean,spearman,pm10,aerosol_optical_depth,0.4913,1400
 Hanoi,daily_mean,spearman,pm10,us_aqi,0.8099,1400
 Hanoi,daily_mean,spearman,pm10,temperature_2m,0.0071,1400
 Hanoi,daily_mean,spearman,pm10,relative_humidity_2m,-0.1047,1400
 Hanoi,daily_mean,spearman,pm10,dew_point_2m,-0.0168,1400
-Hanoi,daily_mean,spearman,pm10,precipitation,-0.2808,1400
+Hanoi,daily_mean,spearman,pm10,precipitation,-0.2813,1400
 Hanoi,daily_mean,spearman,pm10,surface_pressure,0.012,1400
 Hanoi,daily_mean,spearman,pm10,cloud_cover,-0.3098,1400
 Hanoi,daily_mean,spearman,pm10,wind_speed_10m,-0.5758,1400
 Hanoi,daily_mean,spearman,pm10,wind_gusts_10m,-0.6123,1400
 Hanoi,daily_mean,spearman,pm10,shortwave_radiation,0.2175,1400
-Hanoi,daily_mean,spearman,pm10,boundary_layer_height,-0.3888,1219
+Hanoi,daily_mean,spearman,pm10,boundary_layer_height,-0.3887,1219
 Hanoi,daily_mean,spearman,carbon_monoxide,carbon_dioxide,0.7,736
 Hanoi,daily_mean,spearman,carbon_monoxide,nitrogen_dioxide,0.633,1400
 Hanoi,daily_mean,spearman,carbon_monoxide,sulphur_dioxide,0.569,1400
@@ -3276,7 +3276,7 @@ Hanoi,daily_mean,spearman,carbon_monoxide,us_aqi,0.5345,1400
 Hanoi,daily_mean,spearman,carbon_monoxide,temperature_2m,-0.2538,1400
 Hanoi,daily_mean,spearman,carbon_monoxide,relative_humidity_2m,-0.2644,1400
 Hanoi,daily_mean,spearman,carbon_monoxide,dew_point_2m,-0.2879,1400
-Hanoi,daily_mean,spearman,carbon_monoxide,precipitation,-0.2878,1400
+Hanoi,daily_mean,spearman,carbon_monoxide,precipitation,-0.2886,1400
 Hanoi,daily_mean,spearman,carbon_monoxide,surface_pressure,0.2819,1400
 Hanoi,daily_mean,spearman,carbon_monoxide,cloud_cover,-0.2122,1400
 Hanoi,daily_mean,spearman,carbon_monoxide,wind_speed_10m,-0.6036,1400
@@ -3292,8 +3292,8 @@ Hanoi,daily_mean,spearman,carbon_dioxide,us_aqi,0.3839,736
 Hanoi,daily_mean,spearman,carbon_dioxide,temperature_2m,-0.3934,736
 Hanoi,daily_mean,spearman,carbon_dioxide,relative_humidity_2m,-0.4273,736
 Hanoi,daily_mean,spearman,carbon_dioxide,dew_point_2m,-0.479,736
-Hanoi,daily_mean,spearman,carbon_dioxide,precipitation,-0.4706,736
-Hanoi,daily_mean,spearman,carbon_dioxide,surface_pressure,0.479,736
+Hanoi,daily_mean,spearman,carbon_dioxide,precipitation,-0.4711,736
+Hanoi,daily_mean,spearman,carbon_dioxide,surface_pressure,0.4789,736
 Hanoi,daily_mean,spearman,carbon_dioxide,cloud_cover,-0.3119,736
 Hanoi,daily_mean,spearman,carbon_dioxide,wind_speed_10m,-0.3581,736
 Hanoi,daily_mean,spearman,carbon_dioxide,wind_gusts_10m,-0.4329,736
@@ -3307,7 +3307,7 @@ Hanoi,daily_mean,spearman,nitrogen_dioxide,us_aqi,0.5773,1400
 Hanoi,daily_mean,spearman,nitrogen_dioxide,temperature_2m,-0.0401,1400
 Hanoi,daily_mean,spearman,nitrogen_dioxide,relative_humidity_2m,0.0037,1400
 Hanoi,daily_mean,spearman,nitrogen_dioxide,dew_point_2m,-0.0453,1400
-Hanoi,daily_mean,spearman,nitrogen_dioxide,precipitation,-0.1846,1400
+Hanoi,daily_mean,spearman,nitrogen_dioxide,precipitation,-0.1851,1400
 Hanoi,daily_mean,spearman,nitrogen_dioxide,surface_pressure,0.0568,1400
 Hanoi,daily_mean,spearman,nitrogen_dioxide,cloud_cover,-0.2359,1400
 Hanoi,daily_mean,spearman,nitrogen_dioxide,wind_speed_10m,-0.5861,1400
@@ -3318,10 +3318,10 @@ Hanoi,daily_mean,spearman,sulphur_dioxide,ozone,0.1841,1400
 Hanoi,daily_mean,spearman,sulphur_dioxide,dust,0.0065,1400
 Hanoi,daily_mean,spearman,sulphur_dioxide,aerosol_optical_depth,0.0613,1400
 Hanoi,daily_mean,spearman,sulphur_dioxide,us_aqi,0.5771,1400
-Hanoi,daily_mean,spearman,sulphur_dioxide,temperature_2m,0.0691,1400
+Hanoi,daily_mean,spearman,sulphur_dioxide,temperature_2m,0.069,1400
 Hanoi,daily_mean,spearman,sulphur_dioxide,relative_humidity_2m,-0.0331,1400
 Hanoi,daily_mean,spearman,sulphur_dioxide,dew_point_2m,0.0715,1400
-Hanoi,daily_mean,spearman,sulphur_dioxide,precipitation,-0.173,1400
+Hanoi,daily_mean,spearman,sulphur_dioxide,precipitation,-0.1735,1400
 Hanoi,daily_mean,spearman,sulphur_dioxide,surface_pressure,0.0325,1400
 Hanoi,daily_mean,spearman,sulphur_dioxide,cloud_cover,-0.25,1400
 Hanoi,daily_mean,spearman,sulphur_dioxide,wind_speed_10m,-0.6707,1400
@@ -3334,7 +3334,7 @@ Hanoi,daily_mean,spearman,ozone,us_aqi,0.4254,1400
 Hanoi,daily_mean,spearman,ozone,temperature_2m,0.6655,1400
 Hanoi,daily_mean,spearman,ozone,relative_humidity_2m,-0.0372,1400
 Hanoi,daily_mean,spearman,ozone,dew_point_2m,0.5821,1400
-Hanoi,daily_mean,spearman,ozone,precipitation,-0.0026,1400
+Hanoi,daily_mean,spearman,ozone,precipitation,-0.0029,1400
 Hanoi,daily_mean,spearman,ozone,surface_pressure,-0.589,1400
 Hanoi,daily_mean,spearman,ozone,cloud_cover,-0.2934,1400
 Hanoi,daily_mean,spearman,ozone,wind_speed_10m,-0.1476,1400
@@ -3346,7 +3346,7 @@ Hanoi,daily_mean,spearman,dust,us_aqi,0.2048,1400
 Hanoi,daily_mean,spearman,dust,temperature_2m,-0.0335,1400
 Hanoi,daily_mean,spearman,dust,relative_humidity_2m,-0.237,1400
 Hanoi,daily_mean,spearman,dust,dew_point_2m,-0.1121,1400
-Hanoi,daily_mean,spearman,dust,precipitation,-0.193,1400
+Hanoi,daily_mean,spearman,dust,precipitation,-0.1928,1400
 Hanoi,daily_mean,spearman,dust,surface_pressure,0.0146,1400
 Hanoi,daily_mean,spearman,dust,cloud_cover,-0.1342,1400
 Hanoi,daily_mean,spearman,dust,wind_speed_10m,0.0351,1400
@@ -3356,27 +3356,27 @@ Hanoi,daily_mean,spearman,dust,boundary_layer_height,0.2162,1219
 Hanoi,daily_mean,spearman,aerosol_optical_depth,us_aqi,0.4225,1400
 Hanoi,daily_mean,spearman,aerosol_optical_depth,temperature_2m,-0.0452,1400
 Hanoi,daily_mean,spearman,aerosol_optical_depth,relative_humidity_2m,0.2225,1400
-Hanoi,daily_mean,spearman,aerosol_optical_depth,dew_point_2m,0.0372,1400
-Hanoi,daily_mean,spearman,aerosol_optical_depth,precipitation,0.0612,1400
+Hanoi,daily_mean,spearman,aerosol_optical_depth,dew_point_2m,0.0371,1400
+Hanoi,daily_mean,spearman,aerosol_optical_depth,precipitation,0.0614,1400
 Hanoi,daily_mean,spearman,aerosol_optical_depth,surface_pressure,-0.0685,1400
 Hanoi,daily_mean,spearman,aerosol_optical_depth,cloud_cover,0.0713,1400
-Hanoi,daily_mean,spearman,aerosol_optical_depth,wind_speed_10m,-0.0772,1400
-Hanoi,daily_mean,spearman,aerosol_optical_depth,wind_gusts_10m,-0.0613,1400
+Hanoi,daily_mean,spearman,aerosol_optical_depth,wind_speed_10m,-0.0771,1400
+Hanoi,daily_mean,spearman,aerosol_optical_depth,wind_gusts_10m,-0.0612,1400
 Hanoi,daily_mean,spearman,aerosol_optical_depth,shortwave_radiation,-0.1214,1400
 Hanoi,daily_mean,spearman,aerosol_optical_depth,boundary_layer_height,-0.151,1219
 Hanoi,daily_mean,spearman,us_aqi,temperature_2m,0.1291,1400
 Hanoi,daily_mean,spearman,us_aqi,relative_humidity_2m,-0.0533,1400
 Hanoi,daily_mean,spearman,us_aqi,dew_point_2m,0.0996,1400
-Hanoi,daily_mean,spearman,us_aqi,precipitation,-0.2156,1400
+Hanoi,daily_mean,spearman,us_aqi,precipitation,-0.216,1400
 Hanoi,daily_mean,spearman,us_aqi,surface_pressure,-0.0997,1400
 Hanoi,daily_mean,spearman,us_aqi,cloud_cover,-0.3197,1400
-Hanoi,daily_mean,spearman,us_aqi,wind_speed_10m,-0.4846,1400
+Hanoi,daily_mean,spearman,us_aqi,wind_speed_10m,-0.4847,1400
 Hanoi,daily_mean,spearman,us_aqi,wind_gusts_10m,-0.4617,1400
 Hanoi,daily_mean,spearman,us_aqi,shortwave_radiation,0.2965,1400
 Hanoi,daily_mean,spearman,us_aqi,boundary_layer_height,-0.2463,1219
 Hanoi,daily_mean,spearman,temperature_2m,relative_humidity_2m,0.2391,1400
 Hanoi,daily_mean,spearman,temperature_2m,dew_point_2m,0.9281,1400
-Hanoi,daily_mean,spearman,temperature_2m,precipitation,0.2536,1400
+Hanoi,daily_mean,spearman,temperature_2m,precipitation,0.2534,1400
 Hanoi,daily_mean,spearman,temperature_2m,surface_pressure,-0.8784,1400
 Hanoi,daily_mean,spearman,temperature_2m,cloud_cover,-0.0499,1400
 Hanoi,daily_mean,spearman,temperature_2m,wind_speed_10m,-0.0717,1400
@@ -3384,27 +3384,27 @@ Hanoi,daily_mean,spearman,temperature_2m,wind_gusts_10m,0.0048,1400
 Hanoi,daily_mean,spearman,temperature_2m,shortwave_radiation,0.7146,1400
 Hanoi,daily_mean,spearman,temperature_2m,boundary_layer_height,-0.0124,1219
 Hanoi,daily_mean,spearman,relative_humidity_2m,dew_point_2m,0.5206,1400
-Hanoi,daily_mean,spearman,relative_humidity_2m,precipitation,0.7529,1400
+Hanoi,daily_mean,spearman,relative_humidity_2m,precipitation,0.7531,1400
 Hanoi,daily_mean,spearman,relative_humidity_2m,surface_pressure,-0.4229,1400
 Hanoi,daily_mean,spearman,relative_humidity_2m,cloud_cover,0.4344,1400
 Hanoi,daily_mean,spearman,relative_humidity_2m,wind_speed_10m,-0.1031,1400
 Hanoi,daily_mean,spearman,relative_humidity_2m,wind_gusts_10m,-0.0421,1400
 Hanoi,daily_mean,spearman,relative_humidity_2m,shortwave_radiation,-0.2125,1400
 Hanoi,daily_mean,spearman,relative_humidity_2m,boundary_layer_height,-0.5073,1219
-Hanoi,daily_mean,spearman,dew_point_2m,precipitation,0.4843,1400
+Hanoi,daily_mean,spearman,dew_point_2m,precipitation,0.4841,1400
 Hanoi,daily_mean,spearman,dew_point_2m,surface_pressure,-0.8978,1400
 Hanoi,daily_mean,spearman,dew_point_2m,cloud_cover,0.1478,1400
 Hanoi,daily_mean,spearman,dew_point_2m,wind_speed_10m,-0.1299,1400
 Hanoi,daily_mean,spearman,dew_point_2m,wind_gusts_10m,-0.0372,1400
 Hanoi,daily_mean,spearman,dew_point_2m,shortwave_radiation,0.5403,1400
 Hanoi,daily_mean,spearman,dew_point_2m,boundary_layer_height,-0.2063,1219
-Hanoi,daily_mean,spearman,precipitation,surface_pressure,-0.3926,1400
-Hanoi,daily_mean,spearman,precipitation,cloud_cover,0.5824,1400
-Hanoi,daily_mean,spearman,precipitation,wind_speed_10m,-0.0068,1400
-Hanoi,daily_mean,spearman,precipitation,wind_gusts_10m,0.0863,1400
-Hanoi,daily_mean,spearman,precipitation,shortwave_radiation,-0.1842,1400
-Hanoi,daily_mean,spearman,precipitation,boundary_layer_height,-0.3216,1219
-Hanoi,daily_mean,spearman,surface_pressure,cloud_cover,-0.1374,1400
+Hanoi,daily_mean,spearman,precipitation,surface_pressure,-0.3924,1400
+Hanoi,daily_mean,spearman,precipitation,cloud_cover,0.5823,1400
+Hanoi,daily_mean,spearman,precipitation,wind_speed_10m,-0.0062,1400
+Hanoi,daily_mean,spearman,precipitation,wind_gusts_10m,0.087,1400
+Hanoi,daily_mean,spearman,precipitation,shortwave_radiation,-0.1845,1400
+Hanoi,daily_mean,spearman,precipitation,boundary_layer_height,-0.3212,1219
+Hanoi,daily_mean,spearman,surface_pressure,cloud_cover,-0.1373,1400
 Hanoi,daily_mean,spearman,surface_pressure,wind_speed_10m,0.0228,1400
 Hanoi,daily_mean,spearman,surface_pressure,wind_gusts_10m,-0.0636,1400
 Hanoi,daily_mean,spearman,surface_pressure,shortwave_radiation,-0.5155,1400
@@ -3612,27 +3612,27 @@ Ho Chi Minh City,daily_mean,pearson,shortwave_radiation,boundary_layer_height,0.
 Ho Chi Minh City,daily_mean,spearman,pm2_5,pm10,0.8947,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,carbon_monoxide,0.6763,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,carbon_dioxide,0.2293,736
-Ho Chi Minh City,daily_mean,spearman,pm2_5,nitrogen_dioxide,0.8155,1400
+Ho Chi Minh City,daily_mean,spearman,pm2_5,nitrogen_dioxide,0.8154,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,sulphur_dioxide,0.5035,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,ozone,0.093,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,dust,0.1391,1400
-Ho Chi Minh City,daily_mean,spearman,pm2_5,aerosol_optical_depth,0.5607,1400
+Ho Chi Minh City,daily_mean,spearman,pm2_5,aerosol_optical_depth,0.5608,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,us_aqi,0.9263,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,temperature_2m,-0.221,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,relative_humidity_2m,0.2294,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,dew_point_2m,0.2267,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,precipitation,0.1711,1400
-Ho Chi Minh City,daily_mean,spearman,pm2_5,surface_pressure,-0.0003,1400
+Ho Chi Minh City,daily_mean,spearman,pm2_5,surface_pressure,-0.0004,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,cloud_cover,0.1907,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,wind_speed_10m,-0.6405,1400
-Ho Chi Minh City,daily_mean,spearman,pm2_5,wind_gusts_10m,-0.5061,1400
-Ho Chi Minh City,daily_mean,spearman,pm2_5,shortwave_radiation,-0.1255,1400
+Ho Chi Minh City,daily_mean,spearman,pm2_5,wind_gusts_10m,-0.506,1400
+Ho Chi Minh City,daily_mean,spearman,pm2_5,shortwave_radiation,-0.1254,1400
 Ho Chi Minh City,daily_mean,spearman,pm2_5,boundary_layer_height,-0.4077,1219
 Ho Chi Minh City,daily_mean,spearman,pm10,carbon_monoxide,0.3991,1400
 Ho Chi Minh City,daily_mean,spearman,pm10,carbon_dioxide,0.2012,736
 Ho Chi Minh City,daily_mean,spearman,pm10,nitrogen_dioxide,0.6712,1400
 Ho Chi Minh City,daily_mean,spearman,pm10,sulphur_dioxide,0.5816,1400
-Ho Chi Minh City,daily_mean,spearman,pm10,ozone,0.0715,1400
+Ho Chi Minh City,daily_mean,spearman,pm10,ozone,0.0716,1400
 Ho Chi Minh City,daily_mean,spearman,pm10,dust,0.1455,1400
 Ho Chi Minh City,daily_mean,spearman,pm10,aerosol_optical_depth,0.6,1400
 Ho Chi Minh City,daily_mean,spearman,pm10,us_aqi,0.8097,1400
@@ -3641,7 +3641,7 @@ Ho Chi Minh City,daily_mean,spearman,pm10,relative_humidity_2m,0.2224,1400
 Ho Chi Minh City,daily_mean,spearman,pm10,dew_point_2m,0.2738,1400
 Ho Chi Minh City,daily_mean,spearman,pm10,precipitation,0.1604,1400
 Ho Chi Minh City,daily_mean,spearman,pm10,surface_pressure,0.0046,1400
-Ho Chi Minh City,daily_mean,spearman,pm10,cloud_cover,0.1695,1400
+Ho Chi Minh City,daily_mean,spearman,pm10,cloud_cover,0.1694,1400
 Ho Chi Minh City,daily_mean,spearman,pm10,wind_speed_10m,-0.5254,1400
 Ho Chi Minh City,daily_mean,spearman,pm10,wind_gusts_10m,-0.5995,1400
 Ho Chi Minh City,daily_mean,spearman,pm10,shortwave_radiation,-0.0948,1400
@@ -3651,13 +3651,13 @@ Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,nitrogen_dioxide,0.7495,140
 Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,sulphur_dioxide,0.2465,1400
 Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,ozone,0.079,1400
 Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,dust,-0.1305,1400
-Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,aerosol_optical_depth,0.2026,1400
+Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,aerosol_optical_depth,0.2027,1400
 Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,us_aqi,0.6514,1400
 Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,temperature_2m,-0.3211,1400
 Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,relative_humidity_2m,0.201,1400
 Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,dew_point_2m,0.0571,1400
-Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,precipitation,0.1221,1400
-Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,surface_pressure,0.181,1400
+Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,precipitation,0.122,1400
+Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,surface_pressure,0.1811,1400
 Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,cloud_cover,0.1653,1400
 Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,wind_speed_10m,-0.7271,1400
 Ho Chi Minh City,daily_mean,spearman,carbon_monoxide,wind_gusts_10m,-0.4369,1400
@@ -3667,16 +3667,16 @@ Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,nitrogen_dioxide,0.3685,736
 Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,sulphur_dioxide,0.0164,736
 Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,ozone,0.2167,736
 Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,dust,-0.513,736
-Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,aerosol_optical_depth,0.1102,736
+Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,aerosol_optical_depth,0.1104,736
 Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,us_aqi,0.2189,736
-Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,temperature_2m,-0.2304,736
+Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,temperature_2m,-0.2305,736
 Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,relative_humidity_2m,-0.0962,736
 Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,dew_point_2m,-0.2667,736
 Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,precipitation,-0.1927,736
-Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,surface_pressure,0.4771,736
+Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,surface_pressure,0.4772,736
 Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,cloud_cover,-0.0757,736
 Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,wind_speed_10m,-0.7312,736
-Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,wind_gusts_10m,-0.6956,736
+Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,wind_gusts_10m,-0.6955,736
 Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,shortwave_radiation,-0.0942,736
 Ho Chi Minh City,daily_mean,spearman,carbon_dioxide,boundary_layer_height,-0.3493,736
 Ho Chi Minh City,daily_mean,spearman,nitrogen_dioxide,sulphur_dioxide,0.5617,1400
@@ -3684,7 +3684,7 @@ Ho Chi Minh City,daily_mean,spearman,nitrogen_dioxide,ozone,-0.2667,1400
 Ho Chi Minh City,daily_mean,spearman,nitrogen_dioxide,dust,0.0154,1400
 Ho Chi Minh City,daily_mean,spearman,nitrogen_dioxide,aerosol_optical_depth,0.3273,1400
 Ho Chi Minh City,daily_mean,spearman,nitrogen_dioxide,us_aqi,0.7464,1400
-Ho Chi Minh City,daily_mean,spearman,nitrogen_dioxide,temperature_2m,-0.4205,1400
+Ho Chi Minh City,daily_mean,spearman,nitrogen_dioxide,temperature_2m,-0.4206,1400
 Ho Chi Minh City,daily_mean,spearman,nitrogen_dioxide,relative_humidity_2m,0.4751,1400
 Ho Chi Minh City,daily_mean,spearman,nitrogen_dioxide,dew_point_2m,0.3524,1400
 Ho Chi Minh City,daily_mean,spearman,nitrogen_dioxide,precipitation,0.3672,1400
@@ -3696,26 +3696,26 @@ Ho Chi Minh City,daily_mean,spearman,nitrogen_dioxide,shortwave_radiation,-0.358
 Ho Chi Minh City,daily_mean,spearman,nitrogen_dioxide,boundary_layer_height,-0.6302,1219
 Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,ozone,-0.3187,1400
 Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,dust,0.1592,1400
-Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,aerosol_optical_depth,0.2749,1400
+Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,aerosol_optical_depth,0.275,1400
 Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,us_aqi,0.4337,1400
-Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,temperature_2m,-0.2846,1400
+Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,temperature_2m,-0.2845,1400
 Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,relative_humidity_2m,0.5792,1400
-Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,dew_point_2m,0.5676,1400
-Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,precipitation,0.4764,1400
+Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,dew_point_2m,0.5675,1400
+Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,precipitation,0.4763,1400
 Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,surface_pressure,-0.1751,1400
-Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,cloud_cover,0.3888,1400
+Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,cloud_cover,0.3887,1400
 Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,wind_speed_10m,-0.3595,1400
 Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,wind_gusts_10m,-0.5,1400
 Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,shortwave_radiation,-0.2855,1400
 Ho Chi Minh City,daily_mean,spearman,sulphur_dioxide,boundary_layer_height,-0.5894,1219
 Ho Chi Minh City,daily_mean,spearman,ozone,dust,-0.1591,1400
-Ho Chi Minh City,daily_mean,spearman,ozone,aerosol_optical_depth,0.2923,1400
+Ho Chi Minh City,daily_mean,spearman,ozone,aerosol_optical_depth,0.2924,1400
 Ho Chi Minh City,daily_mean,spearman,ozone,us_aqi,0.1377,1400
 Ho Chi Minh City,daily_mean,spearman,ozone,temperature_2m,0.3038,1400
 Ho Chi Minh City,daily_mean,spearman,ozone,relative_humidity_2m,-0.6634,1400
 Ho Chi Minh City,daily_mean,spearman,ozone,dew_point_2m,-0.5496,1400
 Ho Chi Minh City,daily_mean,spearman,ozone,precipitation,-0.5992,1400
-Ho Chi Minh City,daily_mean,spearman,ozone,surface_pressure,0.4716,1400
+Ho Chi Minh City,daily_mean,spearman,ozone,surface_pressure,0.4715,1400
 Ho Chi Minh City,daily_mean,spearman,ozone,cloud_cover,-0.5329,1400
 Ho Chi Minh City,daily_mean,spearman,ozone,wind_speed_10m,-0.0915,1400
 Ho Chi Minh City,daily_mean,spearman,ozone,wind_gusts_10m,0.0406,1400
@@ -3726,7 +3726,7 @@ Ho Chi Minh City,daily_mean,spearman,dust,us_aqi,0.1262,1400
 Ho Chi Minh City,daily_mean,spearman,dust,temperature_2m,0.0545,1400
 Ho Chi Minh City,daily_mean,spearman,dust,relative_humidity_2m,0.1866,1400
 Ho Chi Minh City,daily_mean,spearman,dust,dew_point_2m,0.2882,1400
-Ho Chi Minh City,daily_mean,spearman,dust,precipitation,0.2404,1400
+Ho Chi Minh City,daily_mean,spearman,dust,precipitation,0.2405,1400
 Ho Chi Minh City,daily_mean,spearman,dust,surface_pressure,-0.3514,1400
 Ho Chi Minh City,daily_mean,spearman,dust,cloud_cover,0.1291,1400
 Ho Chi Minh City,daily_mean,spearman,dust,wind_speed_10m,0.236,1400
@@ -3737,8 +3737,8 @@ Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,us_aqi,0.5121,1400
 Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,temperature_2m,0.0664,1400
 Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,relative_humidity_2m,0.0651,1400
 Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,dew_point_2m,0.19,1400
-Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,precipitation,0.0787,1400
-Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,surface_pressure,-0.0486,1400
+Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,precipitation,0.0789,1400
+Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,surface_pressure,-0.0485,1400
 Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,cloud_cover,0.0042,1400
 Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,wind_speed_10m,-0.3498,1400
 Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,wind_gusts_10m,-0.3103,1400
@@ -3746,7 +3746,7 @@ Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,shortwave_radiation,0
 Ho Chi Minh City,daily_mean,spearman,aerosol_optical_depth,boundary_layer_height,-0.1312,1219
 Ho Chi Minh City,daily_mean,spearman,us_aqi,temperature_2m,-0.2304,1400
 Ho Chi Minh City,daily_mean,spearman,us_aqi,relative_humidity_2m,0.1918,1400
-Ho Chi Minh City,daily_mean,spearman,us_aqi,dew_point_2m,0.173,1400
+Ho Chi Minh City,daily_mean,spearman,us_aqi,dew_point_2m,0.1731,1400
 Ho Chi Minh City,daily_mean,spearman,us_aqi,precipitation,0.1441,1400
 Ho Chi Minh City,daily_mean,spearman,us_aqi,surface_pressure,0.0191,1400
 Ho Chi Minh City,daily_mean,spearman,us_aqi,cloud_cover,0.1502,1400
@@ -3756,45 +3756,45 @@ Ho Chi Minh City,daily_mean,spearman,us_aqi,shortwave_radiation,-0.1147,1400
 Ho Chi Minh City,daily_mean,spearman,us_aqi,boundary_layer_height,-0.3422,1219
 Ho Chi Minh City,daily_mean,spearman,temperature_2m,relative_humidity_2m,-0.5966,1400
 Ho Chi Minh City,daily_mean,spearman,temperature_2m,dew_point_2m,-0.014,1400
-Ho Chi Minh City,daily_mean,spearman,temperature_2m,precipitation,-0.3977,1400
-Ho Chi Minh City,daily_mean,spearman,temperature_2m,surface_pressure,-0.0688,1400
+Ho Chi Minh City,daily_mean,spearman,temperature_2m,precipitation,-0.3974,1400
+Ho Chi Minh City,daily_mean,spearman,temperature_2m,surface_pressure,-0.0689,1400
 Ho Chi Minh City,daily_mean,spearman,temperature_2m,cloud_cover,-0.4645,1400
 Ho Chi Minh City,daily_mean,spearman,temperature_2m,wind_speed_10m,0.2914,1400
 Ho Chi Minh City,daily_mean,spearman,temperature_2m,wind_gusts_10m,0.3143,1400
-Ho Chi Minh City,daily_mean,spearman,temperature_2m,shortwave_radiation,0.7043,1400
+Ho Chi Minh City,daily_mean,spearman,temperature_2m,shortwave_radiation,0.7042,1400
 Ho Chi Minh City,daily_mean,spearman,temperature_2m,boundary_layer_height,0.5605,1219
 Ho Chi Minh City,daily_mean,spearman,relative_humidity_2m,dew_point_2m,0.7354,1400
-Ho Chi Minh City,daily_mean,spearman,relative_humidity_2m,precipitation,0.835,1400
-Ho Chi Minh City,daily_mean,spearman,relative_humidity_2m,surface_pressure,-0.3985,1400
+Ho Chi Minh City,daily_mean,spearman,relative_humidity_2m,precipitation,0.8349,1400
+Ho Chi Minh City,daily_mean,spearman,relative_humidity_2m,surface_pressure,-0.3984,1400
 Ho Chi Minh City,daily_mean,spearman,relative_humidity_2m,cloud_cover,0.6005,1400
 Ho Chi Minh City,daily_mean,spearman,relative_humidity_2m,wind_speed_10m,-0.2487,1400
 Ho Chi Minh City,daily_mean,spearman,relative_humidity_2m,wind_gusts_10m,-0.343,1400
 Ho Chi Minh City,daily_mean,spearman,relative_humidity_2m,shortwave_radiation,-0.6102,1400
 Ho Chi Minh City,daily_mean,spearman,relative_humidity_2m,boundary_layer_height,-0.6589,1219
-Ho Chi Minh City,daily_mean,spearman,dew_point_2m,precipitation,0.7047,1400
-Ho Chi Minh City,daily_mean,spearman,dew_point_2m,surface_pressure,-0.5205,1400
-Ho Chi Minh City,daily_mean,spearman,dew_point_2m,cloud_cover,0.4065,1400
-Ho Chi Minh City,daily_mean,spearman,dew_point_2m,wind_speed_10m,-0.1333,1400
+Ho Chi Minh City,daily_mean,spearman,dew_point_2m,precipitation,0.7048,1400
+Ho Chi Minh City,daily_mean,spearman,dew_point_2m,surface_pressure,-0.5204,1400
+Ho Chi Minh City,daily_mean,spearman,dew_point_2m,cloud_cover,0.4066,1400
+Ho Chi Minh City,daily_mean,spearman,dew_point_2m,wind_speed_10m,-0.1334,1400
 Ho Chi Minh City,daily_mean,spearman,dew_point_2m,wind_gusts_10m,-0.2566,1400
 Ho Chi Minh City,daily_mean,spearman,dew_point_2m,shortwave_radiation,-0.2012,1400
-Ho Chi Minh City,daily_mean,spearman,dew_point_2m,boundary_layer_height,-0.3934,1219
-Ho Chi Minh City,daily_mean,spearman,precipitation,surface_pressure,-0.4288,1400
-Ho Chi Minh City,daily_mean,spearman,precipitation,cloud_cover,0.5537,1400
-Ho Chi Minh City,daily_mean,spearman,precipitation,wind_speed_10m,-0.1498,1400
-Ho Chi Minh City,daily_mean,spearman,precipitation,wind_gusts_10m,-0.1777,1400
-Ho Chi Minh City,daily_mean,spearman,precipitation,shortwave_radiation,-0.5099,1400
+Ho Chi Minh City,daily_mean,spearman,dew_point_2m,boundary_layer_height,-0.3935,1219
+Ho Chi Minh City,daily_mean,spearman,precipitation,surface_pressure,-0.4287,1400
+Ho Chi Minh City,daily_mean,spearman,precipitation,cloud_cover,0.5533,1400
+Ho Chi Minh City,daily_mean,spearman,precipitation,wind_speed_10m,-0.1497,1400
+Ho Chi Minh City,daily_mean,spearman,precipitation,wind_gusts_10m,-0.1776,1400
+Ho Chi Minh City,daily_mean,spearman,precipitation,shortwave_radiation,-0.5098,1400
 Ho Chi Minh City,daily_mean,spearman,precipitation,boundary_layer_height,-0.4625,1219
 Ho Chi Minh City,daily_mean,spearman,surface_pressure,cloud_cover,-0.3516,1400
 Ho Chi Minh City,daily_mean,spearman,surface_pressure,wind_speed_10m,-0.2352,1400
 Ho Chi Minh City,daily_mean,spearman,surface_pressure,wind_gusts_10m,-0.1904,1400
-Ho Chi Minh City,daily_mean,spearman,surface_pressure,shortwave_radiation,0.1308,1400
-Ho Chi Minh City,daily_mean,spearman,surface_pressure,boundary_layer_height,-0.0598,1219
+Ho Chi Minh City,daily_mean,spearman,surface_pressure,shortwave_radiation,0.1307,1400
+Ho Chi Minh City,daily_mean,spearman,surface_pressure,boundary_layer_height,-0.0599,1219
 Ho Chi Minh City,daily_mean,spearman,cloud_cover,wind_speed_10m,-0.1347,1400
 Ho Chi Minh City,daily_mean,spearman,cloud_cover,wind_gusts_10m,-0.1836,1400
 Ho Chi Minh City,daily_mean,spearman,cloud_cover,shortwave_radiation,-0.6286,1400
 Ho Chi Minh City,daily_mean,spearman,cloud_cover,boundary_layer_height,-0.4174,1219
-Ho Chi Minh City,daily_mean,spearman,wind_speed_10m,wind_gusts_10m,0.8405,1400
-Ho Chi Minh City,daily_mean,spearman,wind_speed_10m,shortwave_radiation,0.1696,1400
+Ho Chi Minh City,daily_mean,spearman,wind_speed_10m,wind_gusts_10m,0.8406,1400
+Ho Chi Minh City,daily_mean,spearman,wind_speed_10m,shortwave_radiation,0.1695,1400
 Ho Chi Minh City,daily_mean,spearman,wind_speed_10m,boundary_layer_height,0.601,1219
 Ho Chi Minh City,daily_mean,spearman,wind_gusts_10m,shortwave_radiation,0.2039,1400
 Ho Chi Minh City,daily_mean,spearman,wind_gusts_10m,boundary_layer_height,0.758,1219
