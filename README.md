@@ -10,8 +10,7 @@ From the repository root:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open <http://127.0.0.1:8000/>.  
-If opening `index.html` directly via `file://` without a local server, use **Load CSVs** in the header and select the CSV files from `data/dashboard/`.
+Then open <http://127.0.0.1:8000/>. Opening `index.html` directly via `file://` does not work because the browser blocks `fetch()`; always use a local server.
 
 ## Run the data pipeline
 

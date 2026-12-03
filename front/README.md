@@ -10,7 +10,7 @@ From the repository root (the folder containing `index.html`, `data/`, and `fron
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open <http://127.0.0.1:8000/>. Opening `index.html` directly via `file://` blocks `fetch()`, so use the **Load CSVs** button in the top navigation bar to select the files from `data/dashboard/`.
+Open <http://127.0.0.1:8000/>. Opening `index.html` directly via `file://` blocks `fetch()`, so always use the local server.
 
 ## Data files used
 
