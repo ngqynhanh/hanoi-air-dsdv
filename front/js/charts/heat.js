@@ -241,14 +241,6 @@ export function heat() {
   });
 
   const scope = activeScopeLabel();
-  $('#hnBase').textContent = `${[...yrs].sort().join(', ')} · Hatched = <80% coverage`;
-  const act = [scope, S.h != null ? `${hh(S.h)} (highlight only)` : ''].filter(Boolean).join(' · ');
-  $('#hnActive').hidden = !act;
-  $('#hnActiveB').textContent = act;
-  const sc = $('#hnScale');
-  sc.hidden = !rel;
-  sc.textContent = ' · Colours compare cells within this city only. Switch to the fixed WHO scale to judge safety.';
-
   const hs = hourStats(S.c);
   $('#hmTitle').textContent = hs
     ? `${S.c}: air is worst around ${hh(hs[0][0])} and cleanest around ${hh(hs[1][0])}${scope ? ` (${scope})` : ''}`

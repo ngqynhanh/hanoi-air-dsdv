@@ -181,6 +181,7 @@
           <div class="card-top">
             <div>
               <h3 id="hmTitle">PM2.5 by hour of day</h3>
+              <span class="sub">PM2.5 (µg/m³)</span>
             </div>
             <span class="seg-wrap">
               <span class="seg" id="hmMode" role="group" aria-label="Heatmap vertical axis">
@@ -202,7 +203,6 @@
             <span>55</span>
             <span>80+ µg/m³</span>
           </div>
-          <p class="cap" id="hnote" style="margin-top:6px;margin-bottom:0"><span id="hnBase"></span><span id="hnActive" hidden> · Active: <b id="hnActiveB"></b></span><span id="hnScale" hidden></span></p>
         </div>
 
         <div class="card card-tr" data-zoomable>
@@ -224,7 +224,10 @@
 
       <div class="card card-full card-cal">
         <div class="card-top">
-          <h3>Daily calendar heatmap</h3>
+          <div>
+            <h3>Daily calendar heatmap</h3>
+            <span class="sub">Daily mean PM2.5 (µg/m³)</span>
+          </div>
           <label class="inl">
             Year
             <select id="calyr"></select>
@@ -259,6 +262,7 @@
 
         <div class="card card-rank">
           <h3>City ranking &amp; snapshot</h3>
+          <span class="sub" id="rankSub">Average PM2.5 (µg/m³)</span>
           <div id="rank"></div>
           <div id="cityinfo" class="info"></div>
         </div>

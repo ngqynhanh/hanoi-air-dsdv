@@ -263,8 +263,7 @@ main[data-tab='timing'] .sec-head-full {
     column-gap: 24px;
     align-items: start;
   }
-  main[data-tab='timing'] .card-hm > .card-top,
-  main[data-tab='timing'] .card-hm > .cap:not(#hnote) {
+  main[data-tab='timing'] .card-hm > .card-top {
     grid-column: 1 / -1;
   }
   main[data-tab='timing'] #hm {
@@ -281,10 +280,6 @@ main[data-tab='timing'] .sec-head-full {
   main[data-tab='timing'] #legl {
     grid-column: 2;
     grid-row: 4;
-  }
-  main[data-tab='timing'] #hnote {
-    grid-column: 2;
-    grid-row: 5;
   }
 }
 
