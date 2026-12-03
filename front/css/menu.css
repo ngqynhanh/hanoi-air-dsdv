@@ -1,0 +1,157 @@
+/* Dropdown menu that replaces native selects (City, Trend, PM2.5). See front/js/menu.js */
+select.is-enhanced {
+  display: none !important;
+}
+
+.menu {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.menu-btn {
+  justify-content: space-between;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-sans);
+}
+
+.menu-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-btn svg {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  color: var(--muted);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.menu.is-open .menu-btn {
+  border-color: var(--accent);
+}
+
+.menu.is-open .menu-btn svg {
+  transform: rotate(180deg);
+}
+
+.menu-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: max-content;
+  max-width: min(320px, 86vw);
+  max-height: min(340px, 52vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px var(--rule),
+    0 12px 32px rgba(40, 32, 12, 0.16),
+    0 2px 6px rgba(40, 32, 12, 0.08);
+  will-change: transform, opacity;
+}
+
+.menu-panel.to-left {
+  left: auto;
+  right: 0;
+}
+
+.menu-panel[hidden] {
+  display: none;
+}
+
+/* One highlight shared by every row; it slides between them. */
+.menu-pill {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  right: 6px;
+  height: 0;
+  border-radius: 9px;
+  background: var(--surface-alt);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 170ms var(--ease-out),
+    height 170ms var(--ease-out),
+    opacity 120ms var(--ease-out);
+}
+
+.menu-pill.on {
+  opacity: 0.8;
+}
+
+.menu-pill.snap {
+  transition: none;
+}
+
+.menu-panel [role^='menuitem'] {
+  position: relative;
+  justify-content: flex-start;
+  gap: 18px;
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 9px;
+}
+
+.menu-panel [role^='menuitem']:hover:not(:disabled) {
+  border-color: transparent;
+}
+
+.menu-panel [role^='menuitem']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* The chosen row carries a tick at the right edge. */
+.menu-panel [aria-checked='true'] {
+  font-weight: 700;
+  padding-right: 34px;
+}
+
+.menu-panel [aria-checked='true']::after {
+  content: '';
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  width: 5px;
+  height: 9px;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-62%) rotate(45deg);
+}
+
+.menu-note {
+  position: relative;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-btn svg,
+  .menu-pill {
+    transition: none;
+  }
+}

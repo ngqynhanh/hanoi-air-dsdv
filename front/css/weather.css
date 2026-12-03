@@ -31,8 +31,40 @@ details.more summary:hover {
   color: var(--ink);
 }
 
+/* Options: Level and Method share a row (label above, equal width); the matrix toggle spans below. */
 details.more .inline-tools {
-  margin: 6px 0 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 10px 12px;
+  margin: 8px 0 6px;
+}
+
+details.more .inline-tools .inl {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+details.more .inline-tools .menu,
+details.more .inline-tools .menu-btn {
+  width: 100%;
+}
+
+details.more .inline-tools .menu-btn {
+  gap: 6px;
+  padding: 5px 9px;
+}
+
+details.more .inline-tools #toggleMatrix {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 5px 11px;
 }
 
 #rk .bar {

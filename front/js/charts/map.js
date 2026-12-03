@@ -194,6 +194,7 @@ function buildMarkers() {
 
 export function map() {
   const isPct = S.metric === 'above55';
+  $('#rankSub').textContent = isPct ? 'Share of days above 55 µg/m³ (%)' : 'Average PM2.5 (µg/m³)';
   const A = CONFIG.CITIES.map((c) => avg(c.name));
   const valOf = (a) => (isPct ? a.above55Pct : a.m);
   const colorOf = (v) => (isPct ? pctCol(v) : col(v));

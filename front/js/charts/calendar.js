@@ -88,7 +88,6 @@ export function calendar() {
     calKey = yr;
   }
 
-  let validDays = 0;
   calRefs.forEach(({ idx, dateStr, mo, dow, rect, hatch }) => {
     const v = DB.P[S.c][idx];
     const vmax = DB.PMax[S.c][idx];
@@ -101,7 +100,6 @@ export function calendar() {
       hatch.style.display = 'none';
       return;
     }
-    validDays++;
     const inSel = idx >= S.r[0] && idx <= S.r[1] && inc(idx);
     const whoMatch = !S.whoHighlight || v > CONFIG.WHO;
     const lowCov = obs < 19;
@@ -116,7 +114,6 @@ export function calendar() {
     );
     hatch.style.display = lowCov ? '' : 'none';
   });
-  $('#calcap').textContent = `Daily PM2.5 in ${S.c} (${yr}, ${validDays} days). Click a month or day to zoom; active weekday/season filters dim non-matching days.`;
 }
 
 

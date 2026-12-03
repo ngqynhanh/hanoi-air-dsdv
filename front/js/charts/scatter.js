@@ -97,6 +97,7 @@ export function scatter() {
     const anchor = idx === 0 ? 'start' : idx === 2 ? 'end' : 'middle';
     s += `<text x="${X(xv)}" y="${H - 15}" text-anchor="${anchor}" style="font-size:9.5px">${xv.toFixed(1)}</text>`;
   });
+  s += `<text x="${L}" y="${T - 4}" style="font-size:10px;fill:var(--ink-2)">PM2.5 (µg/m³)</text>`;
   s += `<text x="${(L + W - R) / 2}" y="${H - 2}" text-anchor="middle" style="font-size:10px;fill:var(--ink-2)">${wxLabel} (${wxUnit})</text>`;
   s += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--rule-strong)" stroke-width="1"/>`;
   s += `<line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="var(--rule-strong)" stroke-width="1"/>`;

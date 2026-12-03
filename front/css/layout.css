@@ -254,36 +254,50 @@ main[data-tab='timing'] .sec-head-full {
   display: none;
 }
 
-/* When tab: heatmap on the left, legend + note on the right, so the calendar
-   starts inside a 1280x800 window without scrolling. */
+/* When tab: heatmap on the left; its controls and colour legend sit together, centred, on the
+   right, so the calendar starts inside a 1280x800 window without scrolling. */
 @media (min-width: 920px) {
   main[data-tab='timing'] .card-hm {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
-    column-gap: 24px;
+    grid-template-columns: minmax(0, 520px) minmax(260px, 1fr);
+    grid-template-rows: auto 1fr auto auto auto 1fr;
+    column-gap: 32px;
     align-items: start;
   }
-  main[data-tab='timing'] .card-hm > .card-top,
-  main[data-tab='timing'] .card-hm > .cap:not(#hnote) {
+  main[data-tab='timing'] .card-hm > .card-top {
+    display: contents;
+  }
+  main[data-tab='timing'] .card-hm > .card-top > div:first-child {
     grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 10px;
+    padding-right: 40px;
+  }
+  main[data-tab='timing'] .card-hm .seg-wrap {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: center;
+    justify-content: flex-start;
+    width: min(100%, 340px);
+    gap: 8px;
   }
   main[data-tab='timing'] #hm {
     grid-column: 1;
-    grid-row: 3 / span 3;
+    grid-row: 2 / span 5;
     height: 190px;
     width: 100%;
   }
-  main[data-tab='timing'] #leg {
-    grid-column: 2;
-    grid-row: 3;
-    align-self: end;
-  }
+  main[data-tab='timing'] #leg,
   main[data-tab='timing'] #legl {
     grid-column: 2;
-    grid-row: 4;
+    justify-self: center;
+    width: min(100%, 340px);
   }
-  main[data-tab='timing'] #hnote {
-    grid-column: 2;
+  main[data-tab='timing'] #leg {
+    grid-row: 4;
+    margin-top: 26px;
+  }
+  main[data-tab='timing'] #legl {
     grid-row: 5;
   }
 }
