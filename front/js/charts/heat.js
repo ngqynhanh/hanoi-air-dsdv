@@ -253,5 +253,4 @@ export function heat() {
   $('#hmTitle').textContent = hs
     ? `${S.c}: air is worst around ${hh(hs[0][0])} and cleanest around ${hh(hs[1][0])}${scope ? ` (${scope})` : ''}`
     : `${S.c}: PM2.5 by hour of day`;
-  $('#hmSub').textContent = `PM2.5 by hour of day and ${mode === 'month' ? 'month' : 'weekday'} (µg/m³, ${rel ? "this city's range" : 'fixed WHO scale'})`;
 }

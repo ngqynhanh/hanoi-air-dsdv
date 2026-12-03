@@ -181,7 +181,6 @@
           <div class="card-top">
             <div>
               <h3 id="hmTitle">PM2.5 by hour of day</h3>
-              <span class="sub" id="hmSub">PM2.5 by hour of day (µg/m³)</span>
             </div>
             <span class="seg-wrap">
               <span class="seg" id="hmMode" role="group" aria-label="Heatmap vertical axis">
@@ -194,7 +193,6 @@
               </span>
             </span>
           </div>
-          <p class="cap">Click a cell or row to filter every chart; hover to highlight matching days.</p>
           <svg id="hm" role="img" aria-label="Hour by weekday or month heatmap"></svg>
           <div class="leg" id="leg"></div>
           <div class="legl" id="legl">
@@ -233,7 +231,6 @@
             <select id="calyr"></select>
           </label>
         </div>
-        <p class="cap" id="calcap"></p>
         <svg id="cal" role="img" aria-label="Daily PM2.5 calendar heatmap"></svg>
       </div>
     </section>
@@ -258,13 +255,11 @@
         <div class="card card-map" data-zoomable>
           <button type="button" class="zoom-btn" aria-label="Enlarge chart" title="Enlarge chart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
           <h3>City locations</h3>
-          <p class="cap">Markers sit at city coordinates (radius = data completeness). Hover to highlight trend; click to select.</p>
           <svg id="mp" viewBox="0 0 600 760" role="img" aria-label="Map of the four compared cities" style="max-width:520px;margin:auto"></svg>
         </div>
 
         <div class="card card-rank">
           <h3>City ranking &amp; snapshot</h3>
-          <p class="cap">Hover a row to highlight its trend line; click to select across all figures.</p>
           <div id="rank"></div>
           <div id="cityinfo" class="info"></div>
         </div>
