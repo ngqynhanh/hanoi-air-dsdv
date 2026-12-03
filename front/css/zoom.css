@@ -1,5 +1,6 @@
 /* Enlarge button and box */
-.card[data-zoomable] {
+.card[data-zoomable],
+.matrix-box[data-zoomable] {
   position: relative;
 }
 
@@ -115,8 +116,7 @@
 
 /* Heatmap, calendar and matrix keep their own aspect ratio inside the box (the page layout fixes #hm at 190px). */
 .zoom-body #hm,
-.zoom-body #cal,
-.zoom-body #ch {
+.zoom-body #cal {
   width: 100% !important;
   height: auto !important;
   max-height: calc(94vh - 200px) !important;
@@ -126,6 +126,15 @@
 .zoom-body #sc {
   max-height: calc(94vh - 200px) !important;
   width: 100% !important;
+}
+
+/* The correlation matrix is nearly square: size it by height, like the map. */
+.zoom-body #ch {
+  width: auto !important;
+  max-width: 100% !important;
+  height: calc(94vh - 150px) !important;
+  max-height: none !important;
+  margin: 0 auto;
 }
 
 /* Enlarged map: the figure alone (no title or caption), sized by height because it is portrait. */
