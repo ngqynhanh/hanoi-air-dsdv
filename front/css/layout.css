@@ -254,32 +254,43 @@ main[data-tab='timing'] .sec-head-full {
   display: none;
 }
 
-/* When tab: heatmap on the left, legend + note on the right, so the calendar
-   starts inside a 1280x800 window without scrolling. */
+/* When tab: heatmap on the left; controls and the colour legend on the right, legend level with
+   the bottom of the heatmap, so the calendar starts inside a 1280x800 window without scrolling. */
 @media (min-width: 920px) {
   main[data-tab='timing'] .card-hm {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+    grid-template-rows: auto auto 1fr auto auto;
     column-gap: 24px;
     align-items: start;
   }
   main[data-tab='timing'] .card-hm > .card-top {
+    display: contents;
+  }
+  main[data-tab='timing'] .card-hm > .card-top > div:first-child {
     grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 8px;
+    padding-right: 40px;
+  }
+  main[data-tab='timing'] .card-hm .seg-wrap {
+    grid-column: 2;
+    grid-row: 2;
   }
   main[data-tab='timing'] #hm {
     grid-column: 1;
-    grid-row: 3 / span 3;
+    grid-row: 2 / span 4;
     height: 190px;
     width: 100%;
   }
   main[data-tab='timing'] #leg {
     grid-column: 2;
-    grid-row: 3;
+    grid-row: 4;
     align-self: end;
   }
   main[data-tab='timing'] #legl {
     grid-column: 2;
-    grid-row: 4;
+    grid-row: 5;
   }
 }
 

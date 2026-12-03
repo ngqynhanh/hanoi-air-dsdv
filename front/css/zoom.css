@@ -113,6 +113,15 @@
   max-height: calc(94vh - 200px);
 }
 
+/* Heatmap, calendar and matrix keep their own aspect ratio inside the box (the page layout fixes #hm at 190px). */
+.zoom-body #hm,
+.zoom-body #cal,
+.zoom-body #ch {
+  width: 100% !important;
+  height: auto !important;
+  max-height: calc(94vh - 200px) !important;
+}
+
 .zoom-body #tr,
 .zoom-body #sc {
   max-height: calc(94vh - 200px) !important;
