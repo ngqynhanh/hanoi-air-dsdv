@@ -33,5 +33,5 @@ Open <http://127.0.0.1:8000/>. Opening `index.html` directly via `file://` block
 - `front/js/charts/` — One module per figure, re-exported by `index.js`: `shared` (formatting, colours, seasons, helpers) · `brush` · `heat` · `trend` · `calendar` · `corr` (correlation bars and matrix) · `scatter` · `map` (map and ranking) · `overview` (KPI cards, story) · `insights` · `linking` (cross-figure hover highlights).
 - `front/js/app/` — UI wiring, one module per area: `render` (draw, chrome, banner) · `tooltip` · `guide-modal` · `brush` · `tabs` · `controls` · `figures` · `weather` · `cities` · `kpi` · `filters`.
 - `front/js/tour.js`, `front/js/zoom.js` — Guided tour engine and the enlarge-chart box.
-- `front/js/menu.js` — Dropdown that replaces the City, Trend and PM2.5 selects: corner-anchored open, staggered items, gliding hover pill (plus FLIP insert/remove helpers). The native `<select>` stays in the DOM as the source of truth.
+- `front/js/menu.js` — Dropdown that replaces the City, Trend, PM2.5, Level and Method selects: corner-anchored open, staggered items, gliding hover pill (plus FLIP insert/remove helpers). The native `<select>` stays in the DOM as the source of truth.
 - `front/js/main.js` — Entry point: imports the `app/` modules, creates the tour, loads data, first draw.

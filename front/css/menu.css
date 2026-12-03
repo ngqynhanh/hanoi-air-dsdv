@@ -5,14 +5,17 @@ select.is-enhanced {
 
 .menu {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
 }
 
 .menu-btn {
   justify-content: space-between;
   gap: 10px;
-  min-width: 100%;
+  box-sizing: border-box;
+  width: 100%;
   text-align: left;
+  white-space: nowrap;
   text-transform: none;
   letter-spacing: 0;
   font-family: var(--font-sans);
