@@ -21,6 +21,12 @@ select.is-enhanced {
   font-family: var(--font-sans);
 }
 
+.menu-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .menu-btn svg {
   flex: none;
   width: 9px;
