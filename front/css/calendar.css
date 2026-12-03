@@ -1,0 +1,29 @@
+/* Daily calendar hover marker */
+#cal-ring {
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+#cal.hov .cal-day:not(.hot) {
+  filter: saturate(0.55);
+}
+
+#cal .cal-day {
+  transition:
+    fill var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out),
+    stroke var(--dur-fast) var(--ease-out),
+    filter var(--dur-fast) var(--ease-out);
+}
+
+#cal .cal-dl,
+#cal .cal-ml {
+  transition: fill var(--dur-fast) var(--ease-out);
+}
+
+#cal .cal-dl.hot,
+#cal .cal-ml.hot {
+  fill: var(--ink);
+  font-weight: 700;
+}

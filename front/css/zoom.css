@@ -1,0 +1,124 @@
+/* Enlarge button and box */
+.card[data-zoomable] {
+  position: relative;
+}
+
+.card[data-zoomable] .card-top {
+  padding-right: 40px;
+}
+
+.zoom-btn svg,
+.zoom-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.zoom-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--muted);
+  background: none;
+  border-color: transparent;
+}
+
+.zoom-btn:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--surface-alt);
+  border-color: transparent;
+}
+
+.zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  padding: 3vh 3vw;
+}
+
+.zoom[hidden] {
+  display: none;
+}
+
+.zoom-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 26, 18, 0.34);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+.zoom.open .zoom-backdrop {
+  opacity: 1;
+}
+
+.zoom-box {
+  position: relative;
+  width: min(1200px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 26px 30px 24px;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px var(--rule-2),
+    0 30px 80px rgba(20, 16, 8, 0.35);
+  opacity: 0;
+  transform: translateY(12px) scale(0.975);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.zoom.open .zoom-box {
+  opacity: 1;
+  transform: none;
+}
+
+.zoom-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--ink-2);
+  background: var(--surface-alt);
+  border-color: transparent;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.zoom-body .card-top {
+  padding-right: 44px;
+}
+
+.zoom-body h3 {
+  font-size: 22px;
+}
+
+.zoom-body svg {
+  width: 100%;
+  height: auto;
+  max-height: calc(94vh - 200px);
+}
+
+.zoom-body #tr,
+.zoom-body #sc {
+  max-height: calc(94vh - 200px) !important;
+  width: 100% !important;
+}
+
+body.zooming {
+  overflow: hidden;
+}
