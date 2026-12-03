@@ -35,7 +35,7 @@ const tour = createTour({
   },
 });
 initZoom();
-['#city', '#agg', '#cv', '#lv', '#cm'].forEach((id) => enhanceSelect($(id)));
+['#city', '#agg', '#cv', '#lv', '#cm', '#landCity', '#calyr'].forEach((id) => enhanceSelect($(id)));
 $('#openGuide')?.addEventListener('click', () => tour.start());
 $('#landGuide')?.addEventListener('click', () => tour.start());
 

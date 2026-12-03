@@ -23,6 +23,10 @@ export function initMenu(root, { beforeOpen } = {}) {
 
   /* Grow from the trigger's nearest bottom corner, not the panel centre. */
   function setOrigin() {
+    // Open towards the side with room: a trigger near the right edge gets a right-aligned panel.
+    panel.classList.remove('to-left');
+    const probe = btn.getBoundingClientRect();
+    if (probe.left + panel.offsetWidth > window.innerWidth - 12) panel.classList.add('to-left');
     const t = btn.getBoundingClientRect();
     const p = panel.getBoundingClientRect();
     const fromLeft = p.left + p.width / 2 > t.left + t.width / 2;

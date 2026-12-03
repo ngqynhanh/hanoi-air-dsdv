@@ -65,6 +65,11 @@ select.is-enhanced {
   will-change: transform, opacity;
 }
 
+.menu-panel.to-left {
+  left: auto;
+  right: 0;
+}
+
 .menu-panel[hidden] {
   display: none;
 }
