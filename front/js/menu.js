@@ -1,13 +1,13 @@
 /* ==========================================================================
    Dropdown menu: opens from the trigger's corner, items fade in one by one,
    a single highlight pill glides between rows, siblings FLIP on insert/remove.
-   Markup: [data-menu] > button.menu-btn + .menu-panel[role=menu] > button[role=menuitem]
+   Markup: .menu > button.menu-btn + .menu-panel[role=menu] > button[role^=menuitem]
    ========================================================================== */
 import { DUR, EASE, flip, reduced } from './motion.js';
 
 const STAGGER = 25; // ms between items, starting once the shell is half open
 
-export function initMenu(root) {
+export function initMenu(root, { beforeOpen } = {}) {
   const btn = root.querySelector('.menu-btn');
   const panel = root.querySelector('.menu-panel');
   if (!btn || !panel) return null;
@@ -18,8 +18,7 @@ export function initMenu(root) {
 
   let isOpen = false;
   let shellAnim = null;
-  let closeTimer = 0;
-  const items = () => [...panel.querySelectorAll('[role=menuitem]')];
+  const items = () => [...panel.querySelectorAll('[role^=menuitem]')];
   const rows = () => [...panel.children].filter((n) => n !== pill);
 
   /* Grow from the trigger's nearest bottom corner, not the panel centre. */
@@ -50,8 +49,8 @@ export function initMenu(root) {
 
   function open(focusFirst = false) {
     if (isOpen) return;
+    if (beforeOpen) beforeOpen();
     isOpen = true;
-    clearTimeout(closeTimer);
     if (shellAnim) shellAnim.cancel();
     panel.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
@@ -132,14 +131,14 @@ export function initMenu(root) {
 
   /* Shared highlight pill follows the pointer and the keyboard focus. */
   panel.addEventListener('pointermove', (e) => {
-    const el = e.target.closest('[role=menuitem]');
+    const el = e.target.closest('[role^=menuitem]');
     if (el) movePill(el);
   });
   panel.addEventListener('pointerleave', () => {
     if (!panel.contains(document.activeElement)) movePill(null);
   });
   panel.addEventListener('focusin', (e) => {
-    const el = e.target.closest('[role=menuitem]');
+    const el = e.target.closest('[role^=menuitem]');
     if (el) movePill(el);
   });
 
@@ -179,43 +178,84 @@ export function initMenu(root) {
   return { open, close, insertRow, removeRow, items, panel };
 }
 
-/* The header Actions menu: forwards to controls that already exist in the page. */
-export function initActionsMenu() {
-  const root = document.querySelector('#actionsMenu');
-  const menu = root && initMenu(root);
-  if (!menu) return;
+/* Replace a native <select> with this menu. The select stays in the DOM as the source of
+   truth: code that reads/sets select.value or listens to "change" keeps working. */
+export function enhanceSelect(select) {
+  if (!select || select.dataset.enhanced) return null;
+  select.dataset.enhanced = '1';
+  select.classList.add('is-enhanced');
+  select.tabIndex = -1;
+  select.setAttribute('aria-hidden', 'true');
 
-  menu.panel.addEventListener('click', (e) => {
-    const item = e.target.closest('[role=menuitem]');
-    if (!item) return;
-    if (item.dataset.copy !== undefined) {
-      copyLink(item);
-      return;
-    }
-    menu.close();
-    const target = item.dataset.forward && document.querySelector(item.dataset.forward);
-    if (target) target.click();
+  const root = document.createElement('span');
+  root.className = 'menu menu-select';
+  root.innerHTML =
+    '<button type="button" class="menu-btn" aria-haspopup="menu" aria-expanded="false">' +
+    '<span class="menu-label"></span>' +
+    '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '</button><div class="menu-panel" role="menu" hidden></div>';
+  select.after(root);
+  const label = root.querySelector('.menu-label');
+  const panel = root.querySelector('.menu-panel');
+  const btn = root.querySelector('.menu-btn');
+
+  const currentText = () => select.options[select.selectedIndex]?.text ?? '';
+  const refresh = () => {
+    label.textContent = currentText();
+  };
+
+  /* Keep the label in step when code assigns select.value or rebuilds the options. */
+  const desc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  Object.defineProperty(select, 'value', {
+    configurable: true,
+    get() {
+      return desc.get.call(this);
+    },
+    set(v) {
+      desc.set.call(this, v);
+      refresh();
+    },
+  });
+  new MutationObserver(refresh).observe(select, { childList: true });
+  select.addEventListener('change', refresh);
+
+  function build() {
+    panel.querySelectorAll('[role^=menuitem]').forEach((n) => n.remove());
+    [...select.options].forEach((o) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.setAttribute('role', 'menuitemradio');
+      item.setAttribute('aria-checked', String(o.selected));
+      item.dataset.value = o.value;
+      item.textContent = o.text;
+      panel.append(item);
+    });
+  }
+
+  const menu = initMenu(root, {
+    beforeOpen: () => {
+      build();
+      btn.style.minWidth = '';
+      panel.style.minWidth = `${btn.offsetWidth}px`;
+    },
   });
 
-  async function copyLink(item) {
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      ok = true;
-    } catch {
-      /* fall through to the existing prompt-based fallback */
-    }
-    if (!ok) {
-      menu.close();
-      document.querySelector('#copyLink')?.click();
-      return;
-    }
-    const note = document.createElement('div');
-    note.className = 'menu-note';
-    note.setAttribute('role', 'status');
-    note.textContent = 'Link copied to clipboard';
-    menu.insertRow(note, item.nextElementSibling);
-    setTimeout(() => menu.removeRow(note), 1300);
-    setTimeout(() => menu.close(), 1750);
-  }
+  /* Once open, bring the chosen row into view and onto the focus ring. */
+  btn.addEventListener('click', () => {
+    if (panel.hidden) return;
+    const cur = panel.querySelector('[aria-checked=true]');
+    if (cur) panel.scrollTop = Math.max(0, cur.offsetTop - panel.clientHeight / 2 + cur.offsetHeight / 2);
+  });
+
+  panel.addEventListener('click', (e) => {
+    const item = e.target.closest('[role^=menuitem]');
+    if (!item) return;
+    const changed = select.value !== item.dataset.value;
+    select.value = item.dataset.value;
+    menu.close(true);
+    if (changed) select.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
+  refresh();
+  return menu;
 }
