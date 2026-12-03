@@ -119,38 +119,23 @@
   width: 100% !important;
 }
 
-/* The map is portrait, so it is sized by height. Title and caption sit in a left column so the
-   map can use the full height of the box; narrow screens stack them instead. */
+/* Enlarged map: the figure alone (no title or caption), sized by height because it is portrait. */
+.zoom-body:has(#mp) h3,
+.zoom-body:has(#mp) .cap {
+  display: none;
+}
+
 .zoom-body #mp {
   width: auto !important;
   height: auto !important;
   max-width: 100% !important;
-  max-height: calc(94vh - 210px);
+  max-height: calc(94vh - 52px);
   margin: 0 auto;
 }
 
-.zoom-body .card-map .cap {
-  padding-right: 44px;
-}
-
 @media (min-width: 760px) {
-  .zoom-body:has(#mp) {
-    display: grid;
-    grid-template-columns: minmax(200px, 300px) 1fr;
-    column-gap: 32px;
-    align-content: start;
-  }
-
-  .zoom-body:has(#mp) h3,
-  .zoom-body:has(#mp) .cap {
-    grid-column: 1;
-    padding-right: 0;
-  }
-
-  .zoom-body:has(#mp) #mp {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    height: calc(94vh - 94px) !important;
+  .zoom-body #mp {
+    height: calc(94vh - 52px) !important;
     max-height: none;
   }
 }
