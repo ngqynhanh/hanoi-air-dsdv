@@ -3,7 +3,7 @@ import { DB } from '../data.js';
 import { S } from '../state.js';
 import { DUR, EASE, cancelTween, lerp, reduced, tween } from '../motion.js';
 import { clearLinkedHighlights, highlightCalendarKey } from './linking.js';
-import { $, CMP_PAL, MNAME, activeScopeLabel, f1, fi, hh, inc, shortCity } from './shared.js';
+import { $, CMP_PAL, MNAME, activeScopeLabel, f1, fi, inc, shortCity } from './shared.js';
 
 /* ============================================================================
    F4: Multi-city trend chart (clickable periods + hover city linking)
@@ -361,13 +361,6 @@ function trendText(m) {
   }
   $('#trTitle').textContent = title;
   $('#trSub').textContent = `Multi-city PM2.5 trend (µg/m³, ${S.agg} average)`;
-
-  const scope = activeScopeLabel();
-  $('#tcap').textContent =
-    `Average PM2.5 (µg/m³), ${S.agg}${scope ? ' · ' + scope : ''}.` +
-    (S.row != null || S.mon != null || S.season ? ' Filtered by the weekday/month/season chips above.' : '') +
-    (S.h != null ? ` The ${hh(S.h)} hour is highlighted on the heatmap only; this chart is not filtered by hour.` : '') +
-    (S.agg !== 'daily' ? ' Click any point to zoom in; click a city label to focus it.' : '');
 }
 
 function fadeGhost(svg, oldData) {
