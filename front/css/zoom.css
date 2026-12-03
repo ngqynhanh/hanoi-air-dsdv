@@ -119,6 +119,19 @@
   width: 100% !important;
 }
 
+/* The map is portrait: size it by height so it fills the box instead of the 520px page cap. */
+.zoom-body #mp {
+  width: auto !important;
+  max-width: 100% !important;
+  height: calc(94vh - 210px) !important;
+  max-height: none;
+  margin: 0 auto;
+}
+
+.zoom-body .card-map .cap {
+  padding-right: 44px;
+}
+
 body.zooming {
   overflow: hidden;
 }
