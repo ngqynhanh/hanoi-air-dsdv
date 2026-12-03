@@ -1,0 +1,92 @@
+/* Weather: fewer boxes, one row of controls per card */
+details.more {
+  margin: 4px 0 10px;
+}
+
+details.more summary {
+  display: inline-block;
+  padding: 2px 0;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+details.more summary::-webkit-details-marker {
+  display: none;
+}
+
+details.more summary::before {
+  content: '+';
+  display: inline-block;
+  width: 14px;
+  color: var(--muted);
+}
+
+details.more[open] summary::before {
+  content: '\2212';
+}
+
+details.more summary:hover {
+  color: var(--ink);
+}
+
+details.more .inline-tools {
+  margin: 6px 0 4px;
+}
+
+#rk .bar {
+  border-bottom: 0;
+  padding: 6px 4px;
+}
+
+#rk .bar .track {
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--surface-alt) 70%, transparent);
+}
+
+#rk .bar .track i {
+  border-radius: 3px;
+}
+
+.wx-seg {
+  margin: 6px 0 8px;
+}
+
+.wx-seg button {
+  padding: 3px 9px;
+  font-size: 12.5px;
+}
+
+.season-pills {
+  gap: 2px 10px;
+  margin: 0 0 6px;
+}
+
+.season-pill {
+  gap: 6px;
+  padding: 2px 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--ink-2);
+}
+
+.season-pill.on {
+  background: none;
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+}
+
+.season-pill:hover:not(:disabled) {
+  border-color: transparent;
+  border-bottom-color: var(--rule-2);
+}
+
+.season-pill.on:hover:not(:disabled) {
+  border-bottom-color: var(--ink);
+}

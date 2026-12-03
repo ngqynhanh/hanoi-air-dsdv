@@ -24,9 +24,13 @@ Open <http://127.0.0.1:8000/>. Opening `index.html` directly via `file://` block
 ## Architecture
 
 - [`index.html`](../index.html) — Editorial layout, controls, chart containers, and "How to read" modal.
-- `front/css/styles.css` — Warm Paper (light) & Ink Observatory (dark) design tokens, typography, and responsive layout.
+- `front/css/*.css` — Plain stylesheets loaded in this order from `index.html` (the order is the cascade, so keep it):
+  `base` (tokens, type, header, buttons) · `layout` (filter bar, KPI strip, tab visibility) · `charts` (figure sheets, legends, ranking, map, heatmap) · `story` (overview story, reduced motion) · `components` (tooltip, how-to modal, footer) · `landing` (docs layout, spec table, landing page) · `motion` (in-place chart transitions) · `tour` (guided tour) · `linking` (heatmap hover) · `header` · `weather` · `calendar` · `zoom` (enlarge box).
 - `front/js/config.js` — City metadata, file names, variable labels, and thresholds.
 - `front/js/data.js` — Parallel `fetch()`, RFC-4180 CSV parser, typed-array storage (`DB`).
 - `front/js/state.js` — Shared state (`S`), year range indexing, and URL query-parameter sync.
-- `front/js/charts.js` — Pure SVG visualizations (brush strip, heatmaps, trend chart, calendar grid, correlation matrix, scatter plot, Vietnam map, rankings, cards, insights).
-- `front/js/main.js` — Event wiring, scoped redraws, theme persistence, and offline CSV upload.
+- `front/js/motion.js` — Tween, count-up, FLIP and fade helpers; all respect `prefers-reduced-motion`.
+- `front/js/charts/` — One module per figure, re-exported by `index.js`: `shared` (formatting, colours, seasons, helpers) · `brush` · `heat` · `trend` · `calendar` · `corr` (correlation bars and matrix) · `scatter` · `map` (map and ranking) · `overview` (KPI cards, story) · `insights` · `linking` (cross-figure hover highlights).
+- `front/js/app/` — UI wiring, one module per area: `render` (draw, chrome, banner) · `tooltip` · `guide-modal` · `brush` · `tabs` · `controls` · `figures` · `weather` · `cities` · `kpi` · `filters`.
+- `front/js/tour.js`, `front/js/zoom.js` — Guided tour engine and the enlarge-chart box.
+- `front/js/main.js` — Entry point: imports the `app/` modules, creates the tour, loads data, first draw.

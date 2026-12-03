@@ -1,0 +1,152 @@
+/* ---------- Overview story (stepper Q1 -> Q3) ---------- */
+.story {
+  margin-bottom: 16px;
+}
+
+.story-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.story-step {
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  border-radius: 10px;
+  padding: 14px 16px 12px;
+  min-width: 0;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.story-q {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.story-a {
+  margin: 6px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.32;
+  color: var(--ink);
+  min-height: 4em;
+}
+
+.story-a b {
+  font-variant-numeric: tabular-nums;
+}
+
+
+.pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pl 1.8s ease-out infinite;
+}
+
+@keyframes pl {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+    opacity: 0.25;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  #tip {
+    transform: none;
+  }
+  .skel b,
+  .skel small,
+  .skel span,
+  body.loading .card {
+    animation: none;
+  }
+}
+
+#mp g:focus-visible {
+  outline: none;
+}
+
+#mp g:focus-visible .mk-dot {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.info {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+}
+
+.cityhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.cityhead h4 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+}
+
+.cityhead .mut {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.spark {
+  width: 130px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.info dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 14px;
+  font-size: 12.5px;
+}
+
+.info dt {
+  color: var(--muted);
+}
+
+.info dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

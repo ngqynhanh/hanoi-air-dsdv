@@ -1,0 +1,63 @@
+/* Calendar, scatter, matrix, map: in-place updates transition */
+#cal .cal-day {
+  cursor: pointer;
+  transition:
+    fill var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out),
+    stroke var(--dur-fast) var(--ease-out);
+}
+
+#cal .cal-day.nodata {
+  cursor: default;
+}
+
+#sc circle {
+  transition:
+    cx var(--dur-slow) var(--ease-out),
+    cy var(--dur-slow) var(--ease-out),
+    r var(--dur) var(--ease-out),
+    fill var(--dur) var(--ease-out),
+    fill-opacity var(--dur) var(--ease-out);
+}
+
+#ch .mx-cell {
+  transition:
+    fill var(--dur) var(--ease-out),
+    stroke var(--dur-fast) var(--ease-out);
+}
+
+#mp .mk-dot,
+#mp .mk-halo,
+#mp .pulse {
+  transition:
+    fill var(--dur) var(--ease-out),
+    r var(--dur) var(--ease-out),
+    stroke var(--dur-fast) var(--ease-out);
+}
+
+#mp g {
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+#mp .mk-lbl {
+  transition: stroke var(--dur-fast) var(--ease-out);
+}
+
+.tabs,
+.bar:hover {
+  background: var(--surface-alt);
+}
+
+.nav {
+  background: var(--surface);
+  border-bottom-color: var(--rule-2);
+}
+
+.chip {
+  background: var(--surface);
+  border-color: var(--rule-2);
+}
+
+.info {
+  background: var(--surface-alt);
+}

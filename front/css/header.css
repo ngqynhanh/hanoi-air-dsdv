@@ -1,0 +1,48 @@
+/* =====================================================================
+   Header polish, quieter weather cards, calendar hover, enlarge box
+   ===================================================================== */
+.brand {
+  gap: 9px;
+  line-height: 1;
+}
+
+.brand svg {
+  flex: none;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.brand-name {
+  display: block;
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.nav-actions {
+  gap: 8px;
+}
+
+.icon-link {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--ink);
+  border: 1px solid var(--rule-2);
+  border-radius: 6px;
+  background: var(--surface);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.icon-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-link:hover {
+  border-color: var(--ink);
+  background: var(--surface-alt);
+}

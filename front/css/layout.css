@@ -1,0 +1,354 @@
+/* ---------- Compact Editorial Masthead ---------- */
+/* ---------- Main Container & Slim Control Bar ---------- */
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 10px 16px 32px;
+}
+
+.controls-wrap {
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  border-radius: 10px;
+  padding: 10px 14px 8px;
+  margin-bottom: 12px;
+}
+
+.ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: flex-end;
+}
+
+.ctl label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.ctl label select,
+.ctl label .seg {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-sans);
+}
+
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.ctl-brush {
+  flex: 1 1 200px;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brush-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+#brush {
+  width: 100%;
+  height: 36px;
+  display: block;
+  touch-action: none;
+}
+
+.act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chips-active {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  font-size: 11.5px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.chip-primary {
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+/* Highlight-only (not a filter): dashed outline, no fill */
+.chip-ghost {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--muted);
+  color: var(--ink-2);
+}
+
+.chip-ghost em {
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.chip button {
+  padding: 0 3px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.chip button:hover {
+  color: var(--accent);
+}
+
+.act-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#stat {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Compact Reactive Clickable KPI Strip ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--rule-2);
+  border-bottom: 1px solid var(--rule-2);
+  margin-bottom: 18px;
+}
+
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.sc {
+  transition: background-color var(--dur-fast) var(--ease-out);
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.sc + .sc {
+  padding-left: 16px;
+}
+
+@media (min-width: 900px) {
+  .sc {
+    border-bottom: none;
+  }
+  .sc + .sc {
+    border-left: 1px solid var(--rule);
+  }
+}
+
+.sc.clickable {
+  cursor: pointer;
+}
+
+.sc.clickable:hover,
+.sc.sc-on {
+  background: var(--surface-alt);
+}
+
+.sc.clickable {
+  border-radius: 4px;
+}
+
+.sc.sc-on {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.sc small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.sc b {
+  display: block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.15;
+  margin: 2px 0;
+  color: var(--ink);
+}
+
+.sc span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ---------- Workspace Tab Visibility Rules (Progressive Focus) ---------- */
+main[data-tab='overview'] #causes,
+main[data-tab='overview'] .card-cal,
+main[data-tab='overview'] .card-map,
+main[data-tab='overview'] .sec-head-full {
+  display: none;
+}
+
+main[data-tab='overview'] .grid-compare {
+  grid-template-columns: 1fr;
+}
+
+main[data-tab='overview'] .ghost-btn {
+  display: inline-flex;
+}
+
+main:not([data-tab='overview']) .ghost-btn {
+  display: none;
+}
+
+main[data-tab='timing'] #compare,
+main[data-tab='timing'] #causes,
+main[data-tab='timing'] .card-tr {
+  display: none;
+}
+
+main[data-tab='timing'] .grid-when {
+  grid-template-columns: 1fr;
+}
+
+main[data-tab='timing'] .sec-head-full {
+  display: none;
+}
+
+/* When tab: heatmap on the left, legend + note on the right, so the calendar
+   starts inside a 1280x800 window without scrolling. */
+@media (min-width: 920px) {
+  main[data-tab='timing'] .card-hm {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+  main[data-tab='timing'] .card-hm > .card-top,
+  main[data-tab='timing'] .card-hm > .cap:not(#hnote) {
+    grid-column: 1 / -1;
+  }
+  main[data-tab='timing'] #hm {
+    grid-column: 1;
+    grid-row: 3 / span 3;
+    height: 190px;
+    width: 100%;
+  }
+  main[data-tab='timing'] #leg {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+  }
+  main[data-tab='timing'] #legl {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  main[data-tab='timing'] #hnote {
+    grid-column: 2;
+    grid-row: 5;
+  }
+}
+
+main[data-tab='timing'] .controls-wrap,
+main[data-tab='timing'] .cards {
+  margin-bottom: 8px;
+}
+
+main[data-tab='trends'] #compare,
+main[data-tab='trends'] #causes,
+main[data-tab='trends'] .card-hm,
+main[data-tab='trends'] .card-cal {
+  display: none;
+}
+
+main[data-tab='trends'] .grid-when {
+  grid-template-columns: 1fr;
+}
+
+main[data-tab='trends'] .cards {
+  display: none;
+}
+
+main[data-tab='trends'] #tr {
+  max-height: 330px;
+  width: 100%;
+}
+
+main[data-tab='trends'] .sec-head-full {
+  display: none;
+}
+
+main[data-tab='cities'] #when,
+main[data-tab='cities'] #causes,
+main[data-tab='cities'] #notes {
+  display: none;
+}
+
+main[data-tab='cities'] #mp {
+  max-height: 440px;
+  width: auto;
+  max-width: 100%;
+}
+
+main[data-tab='weather'] #when,
+main[data-tab='weather'] #compare,
+main[data-tab='weather'] #notes {
+  display: none;
+}
+
+/* Overview keeps the filter bar compact: city + period only. Brush, trend
+   granularity and overlays live in the other tabs (martini glass: stem first). */
+main[data-tab='overview'] .ctl-brush,
+main:not([data-tab='trends']):not([data-tab='all']) .ctl-agg,
+main:not([data-tab='trends']):not([data-tab='all']) .ctl-cmp {
+  display: none;
+}
+
+main:not([data-tab='overview']) #story {
+  display: none;
+}
+
+/* ---------- Tab change: one crossfade of the whole panel (see setTab) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur);
+}

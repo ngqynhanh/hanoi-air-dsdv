@@ -1,0 +1,383 @@
+/* ---------- Editorial Sections & Chart Sheets ---------- */
+section {
+  margin-bottom: 24px;
+}
+
+main[data-tab='all'] section + section {
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+
+.sec-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+section h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2.1vw, 23px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin-top: 2px;
+}
+
+.grid-when,
+.grid-compare,
+.grid-causes {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 920px) {
+  .grid-when {
+    grid-template-columns: 1fr 1.15fr;
+  }
+  .grid-compare {
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .grid-causes {
+    grid-template-columns: 1fr 1.1fr;
+  }
+}
+
+.card {
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  border-radius: 10px;
+  padding: 18px 20px 16px;
+  min-width: 0;
+}
+
+.card-full {
+  margin-top: 16px;
+}
+
+.card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.card h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.card .sub {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.seg-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.cap {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.inl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.inline-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 8px 0 10px;
+}
+
+svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+svg text {
+  fill: var(--muted);
+}
+
+/* Legends */
+.leg {
+  height: 7px;
+  margin: 10px 0 3px;
+  border-radius: 2px;
+}
+
+.legl {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ranked bars */
+.bar {
+  display: grid;
+  grid-template-columns: 138px 1fr 50px;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.bar:last-of-type {
+  border-bottom: none;
+}
+
+.bar:hover {
+  background: var(--surface-alt);
+}
+
+.bar.active-bar {
+  font-weight: 600;
+}
+
+.bar small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.bar .track {
+  display: block;
+  height: 11px;
+  background: var(--surface-alt);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bar .track i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  transition:
+    width var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out);
+}
+
+.bar .num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Insights */
+.insights-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px 24px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 820px) {
+  .insights-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.insights-list li {
+  padding: 6px 0 6px 12px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.insights-list li b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Season pills on scatter plot */
+.season-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.season-pill {
+  font-size: 11.5px;
+  padding: 3px 8px;
+}
+
+.season-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.season-pill.on {
+  border-color: var(--ink);
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.matrix-box {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Vietnam Map & City Detail Card */
+.prov {
+  fill: var(--land);
+  stroke: var(--rule);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+
+.gl {
+  stroke: var(--muted);
+  stroke-opacity: 0.22;
+  stroke-dasharray: 2 5;
+}
+
+.trend-line {
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    stroke-width var(--dur-fast) var(--ease-out);
+}
+
+.tr-annot {
+  pointer-events: none;
+  animation: annot-in var(--dur) var(--ease-out) both;
+  animation-delay: var(--annot-delay, 0ms);
+}
+
+@keyframes annot-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Heatmap: cells are updated in place so colour changes can transition */
+#hm .hm-cell {
+  cursor: pointer;
+  transition:
+    fill var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out),
+    stroke var(--dur) var(--ease-out);
+}
+
+#hm .hm-cell.nodata {
+  cursor: default;
+}
+
+#hm .lbl {
+  cursor: pointer;
+  font-size: 10px;
+  transition: fill var(--dur-fast) var(--ease-out), opacity var(--dur) var(--ease-out);
+}
+
+#hm .lbl.hr {
+  font-size: 9.5px;
+}
+
+#hm .lbl.sel {
+  fill: var(--accent);
+  font-weight: 700;
+}
+
+/* Map markers enter one after another on first render */
+.mk-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mk-in var(--dur) var(--ease-out) both;
+}
+
+@keyframes mk-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- Loading skeleton (6.3: show something while data loads) ---------- */
+.skel b,
+.skel small,
+.skel span {
+  background: linear-gradient(90deg, var(--surface-alt) 25%, var(--rule) 50%, var(--surface-alt) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  color: transparent !important;
+  border-radius: 3px;
+}
+
+body.loading .card svg,
+body.loading #rank {
+  visibility: hidden;
+}
+
+body.loading .card {
+  min-height: 160px;
+  background-image: linear-gradient(90deg, transparent 25%, var(--surface-alt) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
