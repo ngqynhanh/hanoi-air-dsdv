@@ -4,6 +4,7 @@ import { S } from './state.js';
 import { $, col } from './charts/index.js';
 import { createTour } from './tour.js';
 import { initZoom } from './zoom.js';
+import { initActionsMenu } from './menu.js';
 import { FULL_BRUSH } from './app/brush.js';
 import { ALL_PARTS, draw, setBanner, setup } from './app/render.js';
 import { setTab } from './app/tabs.js';
@@ -34,6 +35,7 @@ const tour = createTour({
   },
 });
 initZoom();
+initActionsMenu();
 $('#openGuide')?.addEventListener('click', () => tour.start());
 $('#landGuide')?.addEventListener('click', () => tour.start());
 
