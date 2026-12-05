@@ -1,0 +1,127 @@
+city,lat,lon,cell,weight,is_rep
+Bac Ninh,21.0,106.2,0,1,True
+Bac Ninh,21.2,106.0,1,1,True
+Bac Ninh,21.2,106.2,2,1,True
+Bac Ninh,21.2,106.6,3,1,True
+Bac Ninh,21.2,106.8,4,1,True
+Bac Ninh,21.4,106.0,5,1,True
+Bac Ninh,21.4,106.2,6,1,True
+Bac Ninh,21.4,106.4,7,1,True
+Bac Ninh,21.4,106.6,8,1,True
+Bac Ninh,21.4,106.8,9,1,True
+Bac Ninh,21.6,106.6,10,1,True
+Can Tho,9.4,105.8,0,1,True
+Can Tho,9.4,106.0,1,1,True
+Can Tho,9.6,105.4,2,1,True
+Can Tho,9.6,105.6,3,1,True
+Can Tho,9.6,105.8,4,1,True
+Can Tho,9.6,106.0,5,1,True
+Can Tho,9.6,106.2,6,1,True
+Can Tho,9.8,105.6,7,1,True
+Can Tho,9.8,105.8,8,1,True
+Can Tho,9.8,106.0,9,1,True
+Can Tho,10.0,105.6,10,1,True
+Can Tho,10.0,105.8,11,1,True
+Can Tho,10.2,105.4,12,1,True
+Can Tho,10.2,105.6,13,1,True
+Da Nang,15.2,108.0,0,1,True
+Da Nang,15.2,108.2,1,1,True
+Da Nang,15.4,107.8,2,1,True
+Da Nang,15.4,108.0,3,1,True
+Da Nang,15.4,108.2,4,1,True
+Da Nang,15.4,108.4,5,1,True
+Da Nang,15.4,108.6,6,1,True
+Da Nang,15.6,107.4,7,1,True
+Da Nang,15.6,107.6,8,1,True
+Da Nang,15.6,107.8,9,1,True
+Da Nang,15.6,108.0,10,1,True
+Da Nang,15.6,108.2,11,1,True
+Da Nang,15.6,108.4,12,1,True
+Da Nang,15.8,107.4,13,1,True
+Da Nang,15.8,107.6,14,1,True
+Da Nang,15.8,107.8,15,1,True
+Da Nang,15.8,108.0,16,1,True
+Da Nang,15.8,108.2,17,1,True
+Da Nang,15.8,108.4,18,1,True
+Da Nang,16.0,107.6,19,1,True
+Da Nang,16.0,107.8,20,1,True
+Da Nang,16.0,108.0,21,1,True
+Da Nang,16.0,108.2,22,1,True
+Da Nang,16.2,108.0,23,1,True
+Da Nang,16.2,111.6,24,1,True
+Dong Nai,10.8,107.0,0,1,True
+Dong Nai,10.8,107.2,1,1,True
+Dong Nai,10.8,107.4,2,1,True
+Dong Nai,11.0,106.8,3,1,True
+Dong Nai,11.0,107.0,4,1,True
+Dong Nai,11.0,107.2,5,1,True
+Dong Nai,11.0,107.4,6,1,True
+Dong Nai,11.2,107.0,7,1,True
+Dong Nai,11.2,107.2,8,1,True
+Dong Nai,11.2,107.4,9,1,True
+Dong Nai,11.4,106.6,10,1,True
+Dong Nai,11.4,106.8,11,1,True
+Dong Nai,11.4,107.0,12,1,True
+Dong Nai,11.4,107.2,13,1,True
+Dong Nai,11.4,107.4,14,1,True
+Dong Nai,11.6,106.6,15,1,True
+Dong Nai,11.6,106.8,16,1,True
+Dong Nai,11.6,107.0,17,1,True
+Dong Nai,11.6,107.2,18,1,True
+Dong Nai,11.8,106.6,19,1,True
+Dong Nai,11.8,106.8,20,1,True
+Dong Nai,11.8,107.0,21,1,True
+Dong Nai,11.8,107.2,22,1,True
+Dong Nai,11.8,107.4,23,1,True
+Dong Nai,12.0,106.8,24,1,True
+Dong Nai,12.0,107.0,25,1,True
+Dong Nai,12.0,107.2,26,1,True
+Dong Nai,12.2,107.2,27,1,True
+Hai Phong,20.8,106.2,0,1,True
+Hai Phong,20.8,106.4,1,1,True
+Hai Phong,20.8,106.6,2,1,True
+Hai Phong,20.8,106.8,3,1,True
+Hai Phong,20.8,107.0,4,1,True
+Hai Phong,21.0,106.4,5,1,True
+Hai Phong,21.0,106.6,6,1,True
+Hai Phong,21.2,106.4,7,1,True
+Hanoi,20.6,105.8,0,1,True
+Hanoi,20.8,105.8,1,1,True
+Hanoi,21.0,105.6,2,1,True
+Hanoi,21.0,105.8,3,1,True
+Hanoi,21.0,106.0,4,1,True
+Hanoi,21.2,105.4,5,1,True
+Hanoi,21.2,105.8,6,1,True
+Ho Chi Minh City,10.6,106.8,0,1,True
+Ho Chi Minh City,10.6,107.0,1,1,True
+Ho Chi Minh City,10.6,107.2,2,1,True
+Ho Chi Minh City,10.6,107.4,3,1,True
+Ho Chi Minh City,10.8,106.6,4,1,True
+Ho Chi Minh City,10.8,106.8,5,1,True
+Ho Chi Minh City,11.0,106.4,6,1,True
+Ho Chi Minh City,11.0,106.6,7,1,True
+Ho Chi Minh City,11.2,106.4,8,1,True
+Ho Chi Minh City,11.2,106.6,9,1,True
+Ho Chi Minh City,11.2,106.8,10,1,True
+Ho Chi Minh City,11.4,106.4,11,1,True
+Hue,16.2,107.2,0,1,True
+Hue,16.2,107.4,1,1,True
+Hue,16.2,107.6,2,1,True
+Hue,16.2,107.8,3,1,True
+Hue,16.4,107.2,4,1,True
+Hue,16.4,107.4,5,1,True
+Hue,16.4,107.6,6,1,True
+Hue,16.4,107.8,7,1,True
+Hue,16.6,107.4,8,1,True
+Quang Ninh,21.0,106.8,0,1,True
+Quang Ninh,21.0,107.0,1,1,True
+Quang Ninh,21.0,107.2,2,1,True
+Quang Ninh,21.2,107.0,3,1,True
+Quang Ninh,21.2,107.2,4,1,True
+Quang Ninh,21.2,107.4,5,1,True
+Quang Ninh,21.2,107.6,6,1,True
+Quang Ninh,21.4,107.4,7,1,True
+Quang Ninh,21.4,107.6,8,1,True
+Quang Ninh,21.6,107.4,9,1,True
+Quang Ninh,21.6,107.6,10,1,True
+Quang Ninh,21.6,107.8,11,1,True

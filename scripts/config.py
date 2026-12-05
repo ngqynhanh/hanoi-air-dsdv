@@ -18,16 +18,53 @@ CITIES = {
                 "aliases": ["Danang", "Đà Nẵng", "DN"]},
     "Hai Phong": {"lat": 20.8449, "lon": 106.6881,
                   "aliases": ["Haiphong", "Hải Phòng", "HP"]},
+    "Can Tho": {"lat": 10.0452, "lon": 105.7469,  # Ninh Kieu centre
+                "aliases": ["Cantho", "Cần Thơ", "CT"]},
+    "Hue": {"lat": 16.4637, "lon": 107.5909,  # Hue citadel / city centre
+            "aliases": ["Huế", "Thua Thien Hue", "Thừa Thiên Huế"]},
+    "Dong Nai": {"lat": 10.9574, "lon": 106.8427,  # Bien Hoa, provincial centre city
+                 "aliases": ["Đồng Nai", "Bien Hoa", "Biên Hòa"]},
+    "Quang Ninh": {"lat": 20.9517, "lon": 107.0800,  # Ha Long (Hon Gai)
+                   "aliases": ["Quảng Ninh", "Ha Long", "Hạ Long"]},
+    "Bac Ninh": {"lat": 21.1861, "lon": 106.0763,  # Bac Ninh city centre
+                 "aliases": ["Bắc Ninh"]},
 }
+
+# Date each place became a centrally-run city, where it falls inside the study
+# period. For documentation only: data is collected for the whole period
+# regardless, because the air above a place does not depend on its status.
+CITY_STATUS_SINCE = {
+    "Dong Nai": "2026-04-30",
+    "Quang Ninh": "2026-09-01",
+    "Bac Ninh": "2026-09-20",
+}
+
+# ---- Province-wide averaging -------------------------------------------------
+# Each city's series is the area-weighted mean over its whole province (post-2025
+# boundaries), not a single point. 01_collect_data.py lays a SAMPLE_STEP_DEG
+# lattice over the province polygon, probes the air-quality API to find which
+# lattice points share a CAMS model cell (~0.4 deg), fetches one representative
+# point per cell (air quality + weather) and weights it by its number of
+# lattice points. The lat/lon in CITIES above stay as the map-marker position.
+GEOJSON = ROOT / "front" / "assets" / "vn-provinces-34.geojson"
+PROVINCE_CODE = {  # "Ma" field in the GeoJSON
+    "Hanoi": 1, "Ho Chi Minh City": 79, "Da Nang": 21, "Hai Phong": 4,
+    "Can Tho": 33, "Hue": 20, "Dong Nai": 28, "Quang Ninh": 3, "Bac Ninh": 2,
+}
+SAMPLE_STEP_DEG = 0.2
+WEATHER_STEP_DEG = 0.4  # weather is spatially smoother: one point per 2x2 block of the lattice
+PROBE_DATES = ("2025-01-01", "2025-01-07")  # short window used to detect shared cells
+POINTS_DIR = RAW_DIR / "points"  # per-cell cache (git-ignored), lets a fetch resume
+MAX_WEIGHT_PER_HOUR = 4000  # Open-Meteo free tier allows 5,000 weighted calls/hour
 
 # The APIs are queried in UTC (GMT). We fetch one extra day at the start so
 # that, after converting to UTC+7, the analysis window is made of complete
-# local days: 2023-01-01 00:00 .. 2026-10-31 23:00 (Asia/Ho_Chi_Minh).
+# local days: 2023-01-01 00:00 .. 2026-11-30 23:00 (Asia/Ho_Chi_Minh).
 FETCH_START_UTC = "2022-12-31"
-FETCH_END_UTC = "2026-10-31"
+FETCH_END_UTC = "2026-11-30"
 LOCAL_TZ = "Asia/Ho_Chi_Minh"
 LOCAL_START = "2023-01-01 00:00"
-LOCAL_END = "2026-10-31 23:00"
+LOCAL_END = "2026-11-30 23:00"
 
 AQ_ENDPOINT = "https://air-quality-api.open-meteo.com/v1/air-quality"
 WEATHER_ENDPOINT = "https://archive-api.open-meteo.com/v1/archive"

@@ -22,8 +22,8 @@ Copernicus. The report and the AirLens footer should cite both.
 
 | Parameter | Value | Note |
 |---|---|---|
-| `latitude`, `longitude` | city-centre coordinates (table below) | API snaps to the nearest model grid cell |
-| `start_date`, `end_date` | `2022-12-31` to `2026-10-31` | requested per calendar year to keep calls small |
+| `latitude`, `longitude` | lattice points inside each province, several per request (section 3) | API snaps to the nearest model grid cell |
+| `start_date`, `end_date` | `2022-12-31` to `2026-11-30` | requested per calendar year to keep calls small |
 | `hourly` | comma-separated variable list (section 4) | |
 | `timezone` | `GMT` | raw files stay in UTC; conversion to UTC+7 is done in cleaning |
 
@@ -34,20 +34,48 @@ Other endpoints/parameters available but not used yet: `current=` (current condi
 Rate limit: the free tier counts weighted calls (long periods / many variables weigh more).
 The collector waits 3 s between calls and retries with back-off on HTTP 429.
 
-## 3. Cities and coordinates
+## 3. Cities and spatial averaging
 
-| City | Requested lat, lon | Air-quality grid cell | Weather grid cell |
-|---|---|---|---|
-| Hanoi | 21.0285, 105.8542 | 21.0, 105.9 | 21.0545, 105.8985 |
-| Ho Chi Minh City | 10.8231, 106.6297 | 10.8, 106.6 | 10.7909, 106.6313 |
-| Da Nang | 16.0544, 108.2022 | 16.1, 108.2 | 16.0633, 108.2386 |
-| Hai Phong | 20.8449, 106.6881 | 20.8, 106.7 | 20.8436, 106.6700 |
+Each "city" is a **province-wide, area-weighted mean**, not a single point. The nine
+centrally-run cities are their post-2025 provinces, with boundaries from
+`front/assets/vn-provinces-34.geojson`. Dong Nai, Quang Ninh and Bac Ninh became
+centrally-run cities on 30 Apr, 1 Sep and 20 Sep 2026; data covers the whole period
+anyway.
 
-Each city is represented by one model grid cell, so values describe the regional
-background, not a street or a single district. This matters for the optional
-"map of Hanoi with 8-12 districts": neighbouring district coordinates may fall into the
-same or adjacent cells and return near-identical series (the older
-`hanoi_air_quality_openmeteo.csv` should be checked for this before building that map).
+How `scripts/01_collect_data.py` builds each series:
+
+1. Lay a 0.2° lattice (about 22 km) over the province and keep the points inside the
+   boundary (`SAMPLE_STEP_DEG` in `scripts/config.py`).
+2. Probe the air-quality API for one week (1–7 Jan 2025) at every point. Points whose
+   PM2.5, O3 and CO series are identical are treated as one cell. In practice every 0.2°
+   point returned its own series (126 points → 126 cells), so no points were merged.
+3. Air quality: fetch the full period once per cell, at the lattice point nearest the
+   cell's centre.
+4. Weather: to keep within the free API quota, use a coarser 0.4° grid
+   (`WEATHER_STEP_DEG`): the lattice is grouped into 2×2 blocks and one point per block
+   is fetched (58 points in total), weighted by the number of lattice points in the block.
+   Weather varies more smoothly in space than pollution, so the loss of detail is small.
+5. Average hour by hour, weighting each cell/block by its number of lattice points (a proxy
+   for the share of the province's area). Wind direction is averaged as unit vectors.
+   Missing values are skipped and the weights renormalised.
+
+Every lattice point, its cell, and the cell weights are in `data/raw/sample_points.csv`;
+the per-city summary is in `docs/data_inspection_summary.md`.
+
+Why province means instead of centre points: sampled at their centre cities, Bac Ninh and
+Bien Hoa (Dong Nai) fall in the same CAMS cell as Hanoi and Ho Chi Minh City and got
+identical air-quality series. Averaging over the whole province gives each city its own
+series and puts all nine on the same definition.
+
+What this changes when reading the numbers:
+
+- A province mean includes rural and coastal areas, so it is usually lower than the
+  urban core. Ho Chi Minh City now includes the former Binh Duong and Ba Ria–Vung Tau,
+  Hanoi includes its outer districts.
+- Cells on a border count for each province they overlap.
+- `us_aqi` is averaged like the other variables. That is an approximation, since AQI is
+  not linear in concentration.
+- The lat/lon in `CITIES` (config) are only where the map marker sits.
 
 ## 4. Variable list
 
@@ -88,8 +116,8 @@ heatmap. CO2 only covers about half of the period, so any CO2 chart must show it
 
 ## 5. Period
 
-- Raw (UTC): 2022-12-31 00:00 to 2026-10-31 23:00, 33,624 hours per city.
-- Analysis window (UTC+7): 2023-01-01 00:00 to 2026-10-31 23:00, 33,600 hours (1,400 days)
+- Raw (UTC): 2022-12-31 00:00 to 2026-11-30 23:00, 34,344 hours per city.
+- Analysis window (UTC+7): 2023-01-01 00:00 to 2026-11-30 23:00, 34,320 hours (1,430 days)
   per city. Nearly four years gives 3-4 repetitions of every season for the
   "what patterns repeat" question.
 

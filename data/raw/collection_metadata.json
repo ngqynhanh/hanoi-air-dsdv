@@ -1,10 +1,11 @@
 {
-  "retrieved_at_utc": "2026-11-17T04:50:10+00:00",
+  "retrieved_at_utc": "2026-12-04T06:55:40+00:00",
   "period_utc": [
     "2022-12-31",
-    "2026-10-31"
+    "2026-11-30"
   ],
   "timezone_of_raw_timestamps": "GMT (UTC+0)",
+  "spatial_method": "Area-weighted mean over the province: 0.2 deg lattice inside the post-2025 boundary, one representative point per CAMS air-quality cell, weight = lattice points in that cell; weather uses one point per 0.4 deg block, weight = lattice points in that block",
   "air_quality": {
     "endpoint": "https://air-quality-api.open-meteo.com/v1/air-quality",
     "source": "open-meteo-air-quality/CAMS-global",
@@ -21,71 +22,871 @@
       "aerosol_optical_depth",
       "us_aqi"
     ],
-    "units": {
-      "time": "iso8601",
-      "pm2_5": "μg/m³",
-      "pm10": "μg/m³",
-      "carbon_monoxide": "μg/m³",
-      "carbon_dioxide": "ppm",
-      "nitrogen_dioxide": "μg/m³",
-      "sulphur_dioxide": "μg/m³",
-      "ozone": "μg/m³",
-      "dust": "μg/m³",
-      "aerosol_optical_depth": "",
-      "us_aqi": "USAQI"
-    },
+    "units": {},
     "cities": {
       "Hanoi": {
-        "requested": {
+        "marker": {
           "latitude": 21.0285,
           "longitude": 105.8542
         },
-        "grid_cell": {
-          "latitude": 21.0,
-          "longitude": 105.899994,
-          "elevation_m": 19.0
-        },
-        "rows": 33624,
+        "province_code": 1,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 20.6,
+            "longitude": 105.8,
+            "weight": 1
+          },
+          {
+            "cell": 1,
+            "latitude": 20.8,
+            "longitude": 105.8,
+            "weight": 1
+          },
+          {
+            "cell": 2,
+            "latitude": 21.0,
+            "longitude": 105.6,
+            "weight": 1
+          },
+          {
+            "cell": 3,
+            "latitude": 21.0,
+            "longitude": 105.8,
+            "weight": 1
+          },
+          {
+            "cell": 4,
+            "latitude": 21.0,
+            "longitude": 106.0,
+            "weight": 1
+          },
+          {
+            "cell": 5,
+            "latitude": 21.2,
+            "longitude": 105.4,
+            "weight": 1
+          },
+          {
+            "cell": 6,
+            "latitude": 21.2,
+            "longitude": 105.8,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 7,
+        "rows": 34344,
         "file": "air_quality_hanoi.csv"
       },
       "Ho Chi Minh City": {
-        "requested": {
+        "marker": {
           "latitude": 10.8231,
           "longitude": 106.6297
         },
-        "grid_cell": {
-          "latitude": 10.800003,
-          "longitude": 106.600006,
-          "elevation_m": 6.0
-        },
-        "rows": 33624,
+        "province_code": 79,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 10.6,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 1,
+            "latitude": 10.6,
+            "longitude": 107.0,
+            "weight": 1
+          },
+          {
+            "cell": 2,
+            "latitude": 10.6,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 3,
+            "latitude": 10.6,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 4,
+            "latitude": 10.8,
+            "longitude": 106.6,
+            "weight": 1
+          },
+          {
+            "cell": 5,
+            "latitude": 10.8,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 6,
+            "latitude": 11.0,
+            "longitude": 106.4,
+            "weight": 1
+          },
+          {
+            "cell": 7,
+            "latitude": 11.0,
+            "longitude": 106.6,
+            "weight": 1
+          },
+          {
+            "cell": 8,
+            "latitude": 11.2,
+            "longitude": 106.4,
+            "weight": 1
+          },
+          {
+            "cell": 9,
+            "latitude": 11.2,
+            "longitude": 106.6,
+            "weight": 1
+          },
+          {
+            "cell": 10,
+            "latitude": 11.2,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 11,
+            "latitude": 11.4,
+            "longitude": 106.4,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 12,
+        "rows": 34344,
         "file": "air_quality_ho_chi_minh_city.csv"
       },
       "Da Nang": {
-        "requested": {
+        "marker": {
           "latitude": 16.0544,
           "longitude": 108.2022
         },
-        "grid_cell": {
-          "latitude": 16.099998,
-          "longitude": 108.20001,
-          "elevation_m": 6.0
-        },
-        "rows": 33624,
+        "province_code": 21,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 15.2,
+            "longitude": 108.0,
+            "weight": 1
+          },
+          {
+            "cell": 1,
+            "latitude": 15.2,
+            "longitude": 108.2,
+            "weight": 1
+          },
+          {
+            "cell": 2,
+            "latitude": 15.4,
+            "longitude": 107.8,
+            "weight": 1
+          },
+          {
+            "cell": 3,
+            "latitude": 15.4,
+            "longitude": 108.0,
+            "weight": 1
+          },
+          {
+            "cell": 4,
+            "latitude": 15.4,
+            "longitude": 108.2,
+            "weight": 1
+          },
+          {
+            "cell": 5,
+            "latitude": 15.4,
+            "longitude": 108.4,
+            "weight": 1
+          },
+          {
+            "cell": 6,
+            "latitude": 15.4,
+            "longitude": 108.6,
+            "weight": 1
+          },
+          {
+            "cell": 7,
+            "latitude": 15.6,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 8,
+            "latitude": 15.6,
+            "longitude": 107.6,
+            "weight": 1
+          },
+          {
+            "cell": 9,
+            "latitude": 15.6,
+            "longitude": 107.8,
+            "weight": 1
+          },
+          {
+            "cell": 10,
+            "latitude": 15.6,
+            "longitude": 108.0,
+            "weight": 1
+          },
+          {
+            "cell": 11,
+            "latitude": 15.6,
+            "longitude": 108.2,
+            "weight": 1
+          },
+          {
+            "cell": 12,
+            "latitude": 15.6,
+            "longitude": 108.4,
+            "weight": 1
+          },
+          {
+            "cell": 13,
+            "latitude": 15.8,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 14,
+            "latitude": 15.8,
+            "longitude": 107.6,
+            "weight": 1
+          },
+          {
+            "cell": 15,
+            "latitude": 15.8,
+            "longitude": 107.8,
+            "weight": 1
+          },
+          {
+            "cell": 16,
+            "latitude": 15.8,
+            "longitude": 108.0,
+            "weight": 1
+          },
+          {
+            "cell": 17,
+            "latitude": 15.8,
+            "longitude": 108.2,
+            "weight": 1
+          },
+          {
+            "cell": 18,
+            "latitude": 15.8,
+            "longitude": 108.4,
+            "weight": 1
+          },
+          {
+            "cell": 19,
+            "latitude": 16.0,
+            "longitude": 107.6,
+            "weight": 1
+          },
+          {
+            "cell": 20,
+            "latitude": 16.0,
+            "longitude": 107.8,
+            "weight": 1
+          },
+          {
+            "cell": 21,
+            "latitude": 16.0,
+            "longitude": 108.0,
+            "weight": 1
+          },
+          {
+            "cell": 22,
+            "latitude": 16.0,
+            "longitude": 108.2,
+            "weight": 1
+          },
+          {
+            "cell": 23,
+            "latitude": 16.2,
+            "longitude": 108.0,
+            "weight": 1
+          },
+          {
+            "cell": 24,
+            "latitude": 16.2,
+            "longitude": 111.6,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 25,
+        "rows": 34344,
         "file": "air_quality_da_nang.csv"
       },
       "Hai Phong": {
-        "requested": {
+        "marker": {
           "latitude": 20.8449,
           "longitude": 106.6881
         },
-        "grid_cell": {
-          "latitude": 20.800003,
-          "longitude": 106.70001,
-          "elevation_m": 8.0
-        },
-        "rows": 33624,
+        "province_code": 4,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 20.8,
+            "longitude": 106.2,
+            "weight": 1
+          },
+          {
+            "cell": 1,
+            "latitude": 20.8,
+            "longitude": 106.4,
+            "weight": 1
+          },
+          {
+            "cell": 2,
+            "latitude": 20.8,
+            "longitude": 106.6,
+            "weight": 1
+          },
+          {
+            "cell": 3,
+            "latitude": 20.8,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 4,
+            "latitude": 20.8,
+            "longitude": 107.0,
+            "weight": 1
+          },
+          {
+            "cell": 5,
+            "latitude": 21.0,
+            "longitude": 106.4,
+            "weight": 1
+          },
+          {
+            "cell": 6,
+            "latitude": 21.0,
+            "longitude": 106.6,
+            "weight": 1
+          },
+          {
+            "cell": 7,
+            "latitude": 21.2,
+            "longitude": 106.4,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 8,
+        "rows": 34344,
         "file": "air_quality_hai_phong.csv"
+      },
+      "Can Tho": {
+        "marker": {
+          "latitude": 10.0452,
+          "longitude": 105.7469
+        },
+        "province_code": 33,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 9.4,
+            "longitude": 105.8,
+            "weight": 1
+          },
+          {
+            "cell": 1,
+            "latitude": 9.4,
+            "longitude": 106.0,
+            "weight": 1
+          },
+          {
+            "cell": 2,
+            "latitude": 9.6,
+            "longitude": 105.4,
+            "weight": 1
+          },
+          {
+            "cell": 3,
+            "latitude": 9.6,
+            "longitude": 105.6,
+            "weight": 1
+          },
+          {
+            "cell": 4,
+            "latitude": 9.6,
+            "longitude": 105.8,
+            "weight": 1
+          },
+          {
+            "cell": 5,
+            "latitude": 9.6,
+            "longitude": 106.0,
+            "weight": 1
+          },
+          {
+            "cell": 6,
+            "latitude": 9.6,
+            "longitude": 106.2,
+            "weight": 1
+          },
+          {
+            "cell": 7,
+            "latitude": 9.8,
+            "longitude": 105.6,
+            "weight": 1
+          },
+          {
+            "cell": 8,
+            "latitude": 9.8,
+            "longitude": 105.8,
+            "weight": 1
+          },
+          {
+            "cell": 9,
+            "latitude": 9.8,
+            "longitude": 106.0,
+            "weight": 1
+          },
+          {
+            "cell": 10,
+            "latitude": 10.0,
+            "longitude": 105.6,
+            "weight": 1
+          },
+          {
+            "cell": 11,
+            "latitude": 10.0,
+            "longitude": 105.8,
+            "weight": 1
+          },
+          {
+            "cell": 12,
+            "latitude": 10.2,
+            "longitude": 105.4,
+            "weight": 1
+          },
+          {
+            "cell": 13,
+            "latitude": 10.2,
+            "longitude": 105.6,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 14,
+        "rows": 34344,
+        "file": "air_quality_can_tho.csv"
+      },
+      "Hue": {
+        "marker": {
+          "latitude": 16.4637,
+          "longitude": 107.5909
+        },
+        "province_code": 20,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 16.2,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 1,
+            "latitude": 16.2,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 2,
+            "latitude": 16.2,
+            "longitude": 107.6,
+            "weight": 1
+          },
+          {
+            "cell": 3,
+            "latitude": 16.2,
+            "longitude": 107.8,
+            "weight": 1
+          },
+          {
+            "cell": 4,
+            "latitude": 16.4,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 5,
+            "latitude": 16.4,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 6,
+            "latitude": 16.4,
+            "longitude": 107.6,
+            "weight": 1
+          },
+          {
+            "cell": 7,
+            "latitude": 16.4,
+            "longitude": 107.8,
+            "weight": 1
+          },
+          {
+            "cell": 8,
+            "latitude": 16.6,
+            "longitude": 107.4,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 9,
+        "rows": 34344,
+        "file": "air_quality_hue.csv"
+      },
+      "Dong Nai": {
+        "marker": {
+          "latitude": 10.9574,
+          "longitude": 106.8427
+        },
+        "province_code": 28,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 10.8,
+            "longitude": 107.0,
+            "weight": 1
+          },
+          {
+            "cell": 1,
+            "latitude": 10.8,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 2,
+            "latitude": 10.8,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 3,
+            "latitude": 11.0,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 4,
+            "latitude": 11.0,
+            "longitude": 107.0,
+            "weight": 1
+          },
+          {
+            "cell": 5,
+            "latitude": 11.0,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 6,
+            "latitude": 11.0,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 7,
+            "latitude": 11.2,
+            "longitude": 107.0,
+            "weight": 1
+          },
+          {
+            "cell": 8,
+            "latitude": 11.2,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 9,
+            "latitude": 11.2,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 10,
+            "latitude": 11.4,
+            "longitude": 106.6,
+            "weight": 1
+          },
+          {
+            "cell": 11,
+            "latitude": 11.4,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 12,
+            "latitude": 11.4,
+            "longitude": 107.0,
+            "weight": 1
+          },
+          {
+            "cell": 13,
+            "latitude": 11.4,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 14,
+            "latitude": 11.4,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 15,
+            "latitude": 11.6,
+            "longitude": 106.6,
+            "weight": 1
+          },
+          {
+            "cell": 16,
+            "latitude": 11.6,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 17,
+            "latitude": 11.6,
+            "longitude": 107.0,
+            "weight": 1
+          },
+          {
+            "cell": 18,
+            "latitude": 11.6,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 19,
+            "latitude": 11.8,
+            "longitude": 106.6,
+            "weight": 1
+          },
+          {
+            "cell": 20,
+            "latitude": 11.8,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 21,
+            "latitude": 11.8,
+            "longitude": 107.0,
+            "weight": 1
+          },
+          {
+            "cell": 22,
+            "latitude": 11.8,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 23,
+            "latitude": 11.8,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 24,
+            "latitude": 12.0,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 25,
+            "latitude": 12.0,
+            "longitude": 107.0,
+            "weight": 1
+          },
+          {
+            "cell": 26,
+            "latitude": 12.0,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 27,
+            "latitude": 12.2,
+            "longitude": 107.2,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 28,
+        "rows": 34344,
+        "file": "air_quality_dong_nai.csv"
+      },
+      "Quang Ninh": {
+        "marker": {
+          "latitude": 20.9517,
+          "longitude": 107.08
+        },
+        "province_code": 3,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 21.0,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 1,
+            "latitude": 21.0,
+            "longitude": 107.0,
+            "weight": 1
+          },
+          {
+            "cell": 2,
+            "latitude": 21.0,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 3,
+            "latitude": 21.2,
+            "longitude": 107.0,
+            "weight": 1
+          },
+          {
+            "cell": 4,
+            "latitude": 21.2,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 5,
+            "latitude": 21.2,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 6,
+            "latitude": 21.2,
+            "longitude": 107.6,
+            "weight": 1
+          },
+          {
+            "cell": 7,
+            "latitude": 21.4,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 8,
+            "latitude": 21.4,
+            "longitude": 107.6,
+            "weight": 1
+          },
+          {
+            "cell": 9,
+            "latitude": 21.6,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 10,
+            "latitude": 21.6,
+            "longitude": 107.6,
+            "weight": 1
+          },
+          {
+            "cell": 11,
+            "latitude": 21.6,
+            "longitude": 107.8,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 12,
+        "rows": 34344,
+        "file": "air_quality_quang_ninh.csv"
+      },
+      "Bac Ninh": {
+        "marker": {
+          "latitude": 21.1861,
+          "longitude": 106.0763
+        },
+        "province_code": 2,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 21.0,
+            "longitude": 106.2,
+            "weight": 1
+          },
+          {
+            "cell": 1,
+            "latitude": 21.2,
+            "longitude": 106.0,
+            "weight": 1
+          },
+          {
+            "cell": 2,
+            "latitude": 21.2,
+            "longitude": 106.2,
+            "weight": 1
+          },
+          {
+            "cell": 3,
+            "latitude": 21.2,
+            "longitude": 106.6,
+            "weight": 1
+          },
+          {
+            "cell": 4,
+            "latitude": 21.2,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 5,
+            "latitude": 21.4,
+            "longitude": 106.0,
+            "weight": 1
+          },
+          {
+            "cell": 6,
+            "latitude": 21.4,
+            "longitude": 106.2,
+            "weight": 1
+          },
+          {
+            "cell": 7,
+            "latitude": 21.4,
+            "longitude": 106.4,
+            "weight": 1
+          },
+          {
+            "cell": 8,
+            "latitude": 21.4,
+            "longitude": 106.6,
+            "weight": 1
+          },
+          {
+            "cell": 9,
+            "latitude": 21.4,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 10,
+            "latitude": 21.6,
+            "longitude": 106.6,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 11,
+        "rows": 34344,
+        "file": "air_quality_bac_ninh.csv"
       }
     }
   },
@@ -122,56 +923,460 @@
     },
     "cities": {
       "Hanoi": {
-        "requested": {
+        "marker": {
           "latitude": 21.0285,
           "longitude": 105.8542
         },
-        "grid_cell": {
-          "latitude": 21.05448,
-          "longitude": 105.898476,
-          "elevation_m": 19.0
-        },
-        "rows": 33624,
+        "province_code": 1,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 20.6,
+            "longitude": 105.8,
+            "weight": 1
+          },
+          {
+            "cell": 3,
+            "latitude": 21.0,
+            "longitude": 105.8,
+            "weight": 3
+          },
+          {
+            "cell": 4,
+            "latitude": 21.0,
+            "longitude": 106.0,
+            "weight": 1
+          },
+          {
+            "cell": 5,
+            "latitude": 21.2,
+            "longitude": 105.4,
+            "weight": 1
+          },
+          {
+            "cell": 6,
+            "latitude": 21.2,
+            "longitude": 105.8,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 7,
+        "rows": 34344,
         "file": "weather_hanoi.csv"
       },
       "Ho Chi Minh City": {
-        "requested": {
+        "marker": {
           "latitude": 10.8231,
           "longitude": 106.6297
         },
-        "grid_cell": {
-          "latitude": 10.790861,
-          "longitude": 106.6313,
-          "elevation_m": 6.0
-        },
-        "rows": 33624,
+        "province_code": 79,
+        "cells": [
+          {
+            "cell": 1,
+            "latitude": 10.6,
+            "longitude": 107.0,
+            "weight": 2
+          },
+          {
+            "cell": 3,
+            "latitude": 10.6,
+            "longitude": 107.4,
+            "weight": 2
+          },
+          {
+            "cell": 5,
+            "latitude": 10.8,
+            "longitude": 106.8,
+            "weight": 1
+          },
+          {
+            "cell": 7,
+            "latitude": 11.0,
+            "longitude": 106.6,
+            "weight": 3
+          },
+          {
+            "cell": 8,
+            "latitude": 11.2,
+            "longitude": 106.4,
+            "weight": 3
+          },
+          {
+            "cell": 10,
+            "latitude": 11.2,
+            "longitude": 106.8,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 12,
+        "rows": 34344,
         "file": "weather_ho_chi_minh_city.csv"
       },
       "Da Nang": {
-        "requested": {
+        "marker": {
           "latitude": 16.0544,
           "longitude": 108.2022
         },
-        "grid_cell": {
-          "latitude": 16.063269,
-          "longitude": 108.23864,
-          "elevation_m": 6.0
-        },
-        "rows": 33624,
+        "province_code": 21,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 15.2,
+            "longitude": 108.0,
+            "weight": 4
+          },
+          {
+            "cell": 2,
+            "latitude": 15.4,
+            "longitude": 107.8,
+            "weight": 1
+          },
+          {
+            "cell": 5,
+            "latitude": 15.4,
+            "longitude": 108.4,
+            "weight": 2
+          },
+          {
+            "cell": 7,
+            "latitude": 15.6,
+            "longitude": 107.4,
+            "weight": 2
+          },
+          {
+            "cell": 9,
+            "latitude": 15.6,
+            "longitude": 107.8,
+            "weight": 4
+          },
+          {
+            "cell": 10,
+            "latitude": 15.6,
+            "longitude": 108.0,
+            "weight": 4
+          },
+          {
+            "cell": 12,
+            "latitude": 15.6,
+            "longitude": 108.4,
+            "weight": 2
+          },
+          {
+            "cell": 19,
+            "latitude": 16.0,
+            "longitude": 107.6,
+            "weight": 2
+          },
+          {
+            "cell": 21,
+            "latitude": 16.0,
+            "longitude": 108.0,
+            "weight": 3
+          },
+          {
+            "cell": 24,
+            "latitude": 16.2,
+            "longitude": 111.6,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 25,
+        "rows": 34344,
         "file": "weather_da_nang.csv"
       },
       "Hai Phong": {
-        "requested": {
+        "marker": {
           "latitude": 20.8449,
           "longitude": 106.6881
         },
-        "grid_cell": {
-          "latitude": 20.843584,
-          "longitude": 106.67004,
-          "elevation_m": 8.0
-        },
-        "rows": 33624,
+        "province_code": 4,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 20.8,
+            "longitude": 106.2,
+            "weight": 1
+          },
+          {
+            "cell": 1,
+            "latitude": 20.8,
+            "longitude": 106.4,
+            "weight": 4
+          },
+          {
+            "cell": 4,
+            "latitude": 20.8,
+            "longitude": 107.0,
+            "weight": 2
+          },
+          {
+            "cell": 7,
+            "latitude": 21.2,
+            "longitude": 106.4,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 8,
+        "rows": 34344,
         "file": "weather_hai_phong.csv"
+      },
+      "Can Tho": {
+        "marker": {
+          "latitude": 10.0452,
+          "longitude": 105.7469
+        },
+        "province_code": 33,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 9.4,
+            "longitude": 105.8,
+            "weight": 1
+          },
+          {
+            "cell": 1,
+            "latitude": 9.4,
+            "longitude": 106.0,
+            "weight": 1
+          },
+          {
+            "cell": 2,
+            "latitude": 9.6,
+            "longitude": 105.4,
+            "weight": 1
+          },
+          {
+            "cell": 4,
+            "latitude": 9.6,
+            "longitude": 105.8,
+            "weight": 4
+          },
+          {
+            "cell": 5,
+            "latitude": 9.6,
+            "longitude": 106.0,
+            "weight": 3
+          },
+          {
+            "cell": 10,
+            "latitude": 10.0,
+            "longitude": 105.6,
+            "weight": 3
+          },
+          {
+            "cell": 12,
+            "latitude": 10.2,
+            "longitude": 105.4,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 14,
+        "rows": 34344,
+        "file": "weather_can_tho.csv"
+      },
+      "Hue": {
+        "marker": {
+          "latitude": 16.4637,
+          "longitude": 107.5909
+        },
+        "province_code": 20,
+        "cells": [
+          {
+            "cell": 1,
+            "latitude": 16.2,
+            "longitude": 107.4,
+            "weight": 2
+          },
+          {
+            "cell": 2,
+            "latitude": 16.2,
+            "longitude": 107.6,
+            "weight": 2
+          },
+          {
+            "cell": 5,
+            "latitude": 16.4,
+            "longitude": 107.4,
+            "weight": 3
+          },
+          {
+            "cell": 6,
+            "latitude": 16.4,
+            "longitude": 107.6,
+            "weight": 2
+          }
+        ],
+        "lattice_points": 9,
+        "rows": 34344,
+        "file": "weather_hue.csv"
+      },
+      "Dong Nai": {
+        "marker": {
+          "latitude": 10.9574,
+          "longitude": 106.8427
+        },
+        "province_code": 28,
+        "cells": [
+          {
+            "cell": 2,
+            "latitude": 10.8,
+            "longitude": 107.4,
+            "weight": 4
+          },
+          {
+            "cell": 4,
+            "latitude": 11.0,
+            "longitude": 107.0,
+            "weight": 3
+          },
+          {
+            "cell": 9,
+            "latitude": 11.2,
+            "longitude": 107.4,
+            "weight": 4
+          },
+          {
+            "cell": 10,
+            "latitude": 11.4,
+            "longitude": 106.6,
+            "weight": 1
+          },
+          {
+            "cell": 12,
+            "latitude": 11.4,
+            "longitude": 107.0,
+            "weight": 3
+          },
+          {
+            "cell": 15,
+            "latitude": 11.6,
+            "longitude": 106.6,
+            "weight": 2
+          },
+          {
+            "cell": 17,
+            "latitude": 11.6,
+            "longitude": 107.0,
+            "weight": 4
+          },
+          {
+            "cell": 22,
+            "latitude": 11.8,
+            "longitude": 107.2,
+            "weight": 3
+          },
+          {
+            "cell": 25,
+            "latitude": 12.0,
+            "longitude": 107.0,
+            "weight": 2
+          },
+          {
+            "cell": 26,
+            "latitude": 12.0,
+            "longitude": 107.2,
+            "weight": 2
+          }
+        ],
+        "lattice_points": 28,
+        "rows": 34344,
+        "file": "weather_dong_nai.csv"
+      },
+      "Quang Ninh": {
+        "marker": {
+          "latitude": 20.9517,
+          "longitude": 107.08
+        },
+        "province_code": 3,
+        "cells": [
+          {
+            "cell": 1,
+            "latitude": 21.0,
+            "longitude": 107.0,
+            "weight": 2
+          },
+          {
+            "cell": 2,
+            "latitude": 21.0,
+            "longitude": 107.2,
+            "weight": 1
+          },
+          {
+            "cell": 3,
+            "latitude": 21.2,
+            "longitude": 107.0,
+            "weight": 1
+          },
+          {
+            "cell": 5,
+            "latitude": 21.2,
+            "longitude": 107.4,
+            "weight": 3
+          },
+          {
+            "cell": 6,
+            "latitude": 21.2,
+            "longitude": 107.6,
+            "weight": 2
+          },
+          {
+            "cell": 9,
+            "latitude": 21.6,
+            "longitude": 107.4,
+            "weight": 1
+          },
+          {
+            "cell": 10,
+            "latitude": 21.6,
+            "longitude": 107.6,
+            "weight": 2
+          }
+        ],
+        "lattice_points": 12,
+        "rows": 34344,
+        "file": "weather_quang_ninh.csv"
+      },
+      "Bac Ninh": {
+        "marker": {
+          "latitude": 21.1861,
+          "longitude": 106.0763
+        },
+        "province_code": 2,
+        "cells": [
+          {
+            "cell": 0,
+            "latitude": 21.0,
+            "longitude": 106.2,
+            "weight": 1
+          },
+          {
+            "cell": 1,
+            "latitude": 21.2,
+            "longitude": 106.0,
+            "weight": 4
+          },
+          {
+            "cell": 4,
+            "latitude": 21.2,
+            "longitude": 106.8,
+            "weight": 2
+          },
+          {
+            "cell": 8,
+            "latitude": 21.4,
+            "longitude": 106.6,
+            "weight": 3
+          },
+          {
+            "cell": 10,
+            "latitude": 21.6,
+            "longitude": 106.6,
+            "weight": 1
+          }
+        ],
+        "lattice_points": 11,
+        "rows": 34344,
+        "file": "weather_bac_ninh.csv"
       }
     }
   }
