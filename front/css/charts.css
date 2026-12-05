@@ -278,6 +278,29 @@ svg text {
   stroke-linejoin: round;
 }
 
+.prov,
+.gl {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Map zoom and pan */
+#mp {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#mp.zoomed {
+  cursor: grab;
+}
+#mp.panning {
+  cursor: grabbing;
+}
+#mp .mp-hint {
+  font-size: 10px;
+  fill: var(--muted);
+  pointer-events: none;
+}
+
 .gl {
   stroke: var(--muted);
   stroke-opacity: 0.22;
