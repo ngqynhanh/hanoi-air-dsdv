@@ -29,6 +29,3 @@
   font-weight: 700;
 }
 
-#chips button:disabled {
-  border-color: var(--chip-c, var(--ink));
-}

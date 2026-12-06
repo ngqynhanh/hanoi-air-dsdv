@@ -91,15 +91,19 @@ export function createTour(ctx) {
     },
     {
       target: () => q('#chips'),
-      point: () => q('#chips [data-t="Da Nang"]'),
+      point: () => q('#chips .menu-btn'),
       act: async () => {
-        const b = q('#chips [data-t="Da Nang"]');
+        click(q('#chips .menu-btn'));
+        await sleep(500);
+        const b = q('#chips [data-t="Can Tho"]');
         click(b);
-        await sleep(700);
+        await sleep(900);
         click(b);
+        await sleep(400);
+        click(q('#chips .menu-btn'));
       },
       title: 'Compare cities',
-      text: 'Toggle city overlays to compare. A removed line fades out and a new one draws in. The thick line is always your selected city.',
+      text: 'Open the list and tick any of the other cities to overlay them. A removed line fades out and a new one draws in. The thick line is always your selected city.',
     },
     {
       target: () => q('.ctl-brush'),

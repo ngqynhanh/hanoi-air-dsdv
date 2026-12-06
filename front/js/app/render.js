@@ -4,6 +4,9 @@ import { DB } from '../data.js';
 import { S, YR, hydrateStateFromUrl, initYearRanges, resetState, syncUrlFromState } from '../state.js';
 import { $, DNAME, MNAME, brush, calendar, cards, corr, fi, fullRange, heat, hh, insights, map, mapInit, rangeLabel, scatter, lineColor, shortCity, story, trend, trendNames } from '../charts/index.js';
 import { fadeIn } from '../motion.js';
+import { compareMenu } from '../menu.js';
+
+let cmpMenu = null;
 
 export const ALL_PARTS = {
   brush: true,
@@ -71,15 +74,13 @@ export function renderControlsChrome() {
   });
 
   const shownNames = trendNames();
-  document.querySelectorAll('#chips button').forEach((b) => {
-    const n = b.dataset.t;
-    const idx = shownNames.indexOf(n);
-    if (idx >= 0) b.style.setProperty('--chip-c', lineColor(idx));
-    else b.style.removeProperty('--chip-c');
-    const on = S.cmp.has(n) || n === S.c;
-    b.classList.toggle('on', on);
-    b.disabled = n === S.c;
-    b.title = n === S.c ? 'Selected city (always shown)' : 'Click to toggle comparison line';
+  cmpMenu.sync({
+    primary: S.c,
+    selected: S.cmp,
+    colorFor: (n) => {
+      const idx = shownNames.indexOf(n);
+      return idx >= 0 ? lineColor(idx) : '';
+    },
   });
 
   document.querySelectorAll('#hmMode button').forEach((b) => {
@@ -199,9 +200,18 @@ export function setup() {
         }</button>`
     )
     .join('');
-  $('#chips').innerHTML = CONFIG.CITIES.map(
-    (c) => `<button type="button" data-t="${c.name}">${shortCity(c.name)}</button>`
-  ).join('');
+  cmpMenu = compareMenu($('#chips'), {
+    cities: CONFIG.CITIES.map((c) => ({ name: c.name, label: shortCity(c.name) })),
+    onToggle: (n) => {
+      if (n === S.c) return;
+      S.cmp.has(n) ? S.cmp.delete(n) : S.cmp.add(n);
+      draw({ trend: true, map: true });
+    },
+    onBulk: (act) => {
+      S.cmp = new Set(act === 'all' ? CONFIG.CITIES.map((c) => c.name).filter((n) => n !== S.c) : []);
+      draw({ trend: true, map: true });
+    },
+  });
 
   const lcSel = $('#landCity');
   if (lcSel) lcSel.innerHTML = CONFIG.CITIES.map((c) => `<option value="${c.name}">${c.name}</option>`).join('');

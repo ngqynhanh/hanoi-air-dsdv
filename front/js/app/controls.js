@@ -31,13 +31,6 @@ $('#yrs').onclick = (e) => {
   });
 };
 
-$('#chips').onclick = (e) => {
-  const n = e.target.dataset.t;
-  if (!n || n === S.c) return;
-  S.cmp.has(n) ? S.cmp.delete(n) : S.cmp.add(n);
-  draw({ trend: true, map: true });
-};
-
 $('#hmMode').onclick = (e) => {
   const m = e.target.dataset.hm;
   if (!m || m === S.hmMode) return;
