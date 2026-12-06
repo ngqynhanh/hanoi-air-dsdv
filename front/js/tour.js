@@ -48,6 +48,17 @@ export function createTour(ctx) {
       text: 'This table states the city, period and filters in play, plus a one-line finding that updates with them.',
     },
     {
+      target: () => q('#city + .menu'),
+      point: () => q('#city + .menu .menu-btn'),
+      act: async () => {
+        click(q('#city + .menu .menu-btn'));
+        await sleep(1100);
+        click(q('#city + .menu .menu-btn'));
+      },
+      title: 'Choose a city',
+      text: 'Nine cities are available. Open the list, pick one, and every chart switches to it. The other pickers (Trend, PM2.5, Level, Method) open the same way.',
+    },
+    {
       target: () => q('#yrs'),
       point: () => q('#yrs [data-y="2025"]'),
       act: async () => click(q('#yrs [data-y="2025"]')),
@@ -103,7 +114,7 @@ export function createTour(ctx) {
         click(q('#chips .menu-btn'));
       },
       title: 'Compare cities',
-      text: 'Open the list and tick any of the other cities to overlay them. A removed line fades out and a new one draws in. The thick line is always your selected city.',
+      text: 'Open Compare with and tick up to eight other cities, or use Select all and Clear. Each city keeps its own colour, a removed line fades out and a new one draws in. The thick line is always your selected city.',
     },
     {
       target: () => q('.ctl-brush'),
@@ -118,14 +129,20 @@ export function createTour(ctx) {
       point: () => q('#metricToggle [data-metric="above55"]'),
       act: async () => click(q('#metricToggle [data-metric="above55"]')),
       title: 'Rank the cities two ways',
-      text: 'Switch to days above 55 µg/m³ and watch the bars slide to their new positions.',
+      text: 'Switch to days above 55 µg/m³ and the ranking of all nine cities re-sorts, with the bars sliding to their new positions.',
     },
     {
       target: () => q('.card-map'),
       point: () => q('#mk g[data-c="Da Nang"]'),
       act: async () => click(q('#mk g[data-c="Da Nang"]')),
       title: 'Click the map to switch city',
-      text: 'Selecting a city here changes every chart. The ring pulses on the city you are viewing.',
+      text: 'Selecting a city here changes every chart. Scroll to zoom into crowded areas like the north, and drag to pan. The ring pulses on the city you are viewing.',
+    },
+    {
+      target: () => q('.card-map .zoom-btn'),
+      point: () => q('.card-map .zoom-btn'),
+      title: 'Enlarge any chart',
+      text: 'The magnifier in a card corner opens that chart full size. The map, heatmap, calendar and correlation views all have one.',
     },
     {
       tab: 'weather',
