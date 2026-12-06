@@ -48,7 +48,7 @@ export const CONFIG = {
     ['precipitation', 'Daily rainfall', 'mm'],
   ],
   GEO_URL: 'front/assets/vn-provinces-34.geojson',
-  PROVENANCE: 'Modelled data (Open-Meteo / CAMS), not station readings',
+  PROVENANCE: 'Modelled data (Open-Meteo / CAMS), province-wide average, not station readings',
   WHO: 15, // WHO 2021 24-hour guideline for PM2.5 (µg/m³)
   HIGH_THRESHOLD: 55, // High-pollution day threshold (µg/m³)
   CITIES: [
@@ -56,6 +56,11 @@ export const CONFIG = {
     { name: 'Hai Phong', ma: 4, lat: 20.8449, lon: 106.6881 },
     { name: 'Da Nang', ma: 21, lat: 16.0544, lon: 108.2022 },
     { name: 'Ho Chi Minh City', ma: 79, lat: 10.8231, lon: 106.6297 },
+    { name: 'Can Tho', ma: 33, lat: 10.0452, lon: 105.7469 },
+    { name: 'Hue', ma: 20, lat: 16.4637, lon: 107.5909 },
+    { name: 'Dong Nai', ma: 28, lat: 10.9574, lon: 106.8427 },
+    { name: 'Quang Ninh', ma: 3, lat: 20.9517, lon: 107.08 },
+    { name: 'Bac Ninh', ma: 2, lat: 21.1861, lon: 106.0763 },
   ],
   COMPARE: ['Hanoi', 'Ho Chi Minh City', 'Da Nang', 'Hai Phong'],
   ALL_VARS: [

@@ -1,6 +1,6 @@
 # AirLens
 
-Web dashboard and reproducible data pipeline exploring hourly modelled air quality and weather across four Vietnamese cities (**Hanoi**, **Ho Chi Minh City**, **Da Nang**, and **Hai Phong**) from `2023-01-01` to `2026-10-31` (`UTC+7`).
+Web dashboard and reproducible data pipeline exploring hourly modelled air quality and weather across nine Vietnamese centrally-run cities (**Hanoi**, **Ho Chi Minh City**, **Hai Phong**, **Da Nang**, **Can Tho**, **Hue**, **Dong Nai**, **Quang Ninh** and **Bac Ninh**) from `2023-01-01` to `2026-11-30` (`UTC+7`).
 
 ## Run the dashboard
 

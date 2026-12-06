@@ -47,7 +47,7 @@ def test_daily_schema_and_cities():
     assert required_cols.issubset(df.columns)
     assert set(df["city"].unique()) == set(C.CITIES.keys())
     assert df["date"].min() == "2023-01-01"
-    assert df["date"].max() == "2026-10-31"
+    assert df["date"].max() == "2026-11-30"
     assert (df["pm2_5_mean"] >= 0).all()
     assert (df["pm2_5_n_obs"] <= 24).all()
 
@@ -99,7 +99,8 @@ def test_merged_hourly_completeness_flags_when_present():
         merged_path,
         usecols=["city", "datetime_local", "has_air_quality", "has_weather", "pm2_5"],
     )
-    assert len(sample) == 4 * 33600
+    hours = len(pd.date_range(C.LOCAL_START, C.LOCAL_END, freq="h"))
+    assert len(sample) == len(C.CITIES) * hours
     assert sample["datetime_local"].str.endswith("+07:00").all()
     assert sample["has_air_quality"].dtype == bool
     assert sample["has_weather"].dtype == bool

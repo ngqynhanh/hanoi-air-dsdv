@@ -17,10 +17,112 @@ let px = () => [0, 0];
 let MP = null;
 let mkShown = false;
 
+/* Zoom and pan: mouse wheel zooms around the cursor, drag moves, double-click resets.
+   Provinces and grid scale with the zoom; markers and labels keep their size and only move. */
+const ZMAX = 8;
+const Z = { k: 1, x: 0, y: 0 };
+const zclamp = () => {
+  Z.k = Math.min(ZMAX, Math.max(1, Z.k));
+  Z.x = Math.min(0, Math.max(MW - MW * Z.k, Z.x));
+  Z.y = Math.min(0, Math.max(MH - MH * Z.k, Z.y));
+};
+function applyZoom() {
+  const svg = $('#mp');
+  const layer = svg && svg.querySelector('#mpz');
+  if (!layer) return;
+  layer.setAttribute('transform', `translate(${Z.x.toFixed(2)},${Z.y.toFixed(2)}) scale(${Z.k.toFixed(4)})`);
+  svg.querySelectorAll('.gtx').forEach((t) => {
+    t.style.fontSize = `${(9.5 / Z.k).toFixed(2)}px`;
+  });
+  mkRefs.forEach((m) => {
+    m.pos.setAttribute('transform', `translate(${((Z.k - 1) * m.bx + Z.x).toFixed(2)},${((Z.k - 1) * m.by + Z.y).toFixed(2)})`);
+  });
+  svg.classList.toggle('zoomed', Z.k > 1.001);
+}
+function svgPoint(svg, e) {
+  const m = svg.getScreenCTM();
+  if (!m) return null;
+  const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+  return { x: pt.x, y: pt.y, unit: 1 / m.a };
+}
+function bindZoom(svg) {
+  if (svg.dataset.zoomBound) return;
+  svg.dataset.zoomBound = '1';
+  svg.addEventListener(
+    'wheel',
+    (e) => {
+      if (!svg.querySelector('#mpz')) return;
+      const p = svgPoint(svg, e);
+      if (!p) return;
+      const k = Math.min(ZMAX, Math.max(1, Z.k * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015))));
+      if (k === Z.k) return; // already fully in or out: let the page scroll
+      e.preventDefault();
+      Z.x = p.x - ((p.x - Z.x) * k) / Z.k;
+      Z.y = p.y - ((p.y - Z.y) * k) / Z.k;
+      Z.k = k;
+      zclamp();
+      applyZoom();
+    },
+    { passive: false }
+  );
+  let drag = null;
+  let dragged = false;
+  svg.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || Z.k <= 1.001) return;
+    const p = svgPoint(svg, e);
+    if (p) drag = { id: e.pointerId, cx: e.clientX, cy: e.clientY, x: Z.x, y: Z.y, unit: p.unit };
+    dragged = false;
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.cx;
+    const dy = e.clientY - drag.cy;
+    if (!dragged && Math.hypot(dx, dy) < 4) return;
+    if (!dragged) {
+      dragged = true;
+      svg.setPointerCapture(e.pointerId);
+      svg.classList.add('panning');
+    }
+    Z.x = drag.x + dx * drag.unit;
+    Z.y = drag.y + dy * drag.unit;
+    zclamp();
+    applyZoom();
+  });
+  const end = () => {
+    drag = null;
+    svg.classList.remove('panning');
+  };
+  svg.addEventListener('pointerup', end);
+  svg.addEventListener('pointercancel', end);
+  // A drag must not also select the city under the pointer
+  svg.addEventListener(
+    'click',
+    (e) => {
+      if (dragged) {
+        dragged = false;
+        e.stopImmediatePropagation();
+        e.preventDefault();
+      }
+    },
+    true
+  );
+  svg.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+    Z.k = 1;
+    Z.x = 0;
+    Z.y = 0;
+    applyZoom();
+  });
+}
+
 export function mapInit() {
   const svg = $('#mp');
   mkShown = false;
   mkBuilt = false;
+  Z.k = 1;
+  Z.x = 0;
+  Z.y = 0;
+  bindZoom(svg);
   if (!DB.geo) {
     svg.innerHTML = `<text x="20" y="40">Map outline not loaded (${CONFIG.GEO_URL}).</text>`;
     return;
@@ -64,11 +166,11 @@ export function mapInit() {
   let grid = '';
   [22, 18, 14, 10].forEach((la) => {
     const y = px(100, la)[1];
-    grid += `<line x1="0" x2="${MW}" y1="${y}" y2="${y}" class="gl"/><text x="6" y="${y - 4}" style="font-size:9.5px;opacity:.7">${la}°N</text>`;
+    grid += `<line x1="0" x2="${MW}" y1="${y}" y2="${y}" class="gl"/><text class="gtx" x="6" y="${y - 4}" style="font-size:9.5px;opacity:.7">${la}°N</text>`;
   });
   [104, 108, 112, 116].forEach((lo) => {
     const x = px(lo, 0)[0];
-    grid += `<line y1="0" y2="${MH}" x1="${x}" x2="${x}" class="gl"/><text x="${x + 4}" y="${MH - 6}" style="font-size:9.5px;opacity:.7">${lo}°E</text>`;
+    grid += `<line y1="0" y2="${MH}" x1="${x}" x2="${x}" class="gl"/><text class="gtx" x="${x + 4}" y="${MH - 6}" style="font-size:9.5px;opacity:.7">${lo}°E</text>`;
   });
 
   svg.setAttribute('viewBox', `0 0 ${MW} ${MH}`);
@@ -78,7 +180,10 @@ export function mapInit() {
       `<linearGradient id="lg-pct">${[0, 10, 25, 45, 70].map((v, i) => `<stop offset="${i * 25}%" stop-color="${pctCol(v)}"/>`).join('')}</linearGradient>` +
       `<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-opacity=".28"/></filter>` +
     `</defs>` +
-    `<rect width="${MW}" height="${MH}" rx="4" fill="var(--sea)"/>${grid}<g id="pv">${paths}</g><g id="mk"></g><g id="mplg"></g>`;
+    `<rect width="${MW}" height="${MH}" rx="4" fill="var(--sea)"/>` +
+    `<g id="mpz"><rect width="${MW}" height="${MH}" fill="none"/>${grid}<g id="pv">${paths}</g></g>` +
+    `<g id="mk"></g><g id="mplg"></g>` +
+    `<text class="mp-hint" x="${MW - 10}" y="${MH - 22}" text-anchor="end">Scroll to zoom · drag to move · double-click to reset</text>`;
 }
 
 function cityMonthlySparkline(city) {
@@ -166,21 +271,26 @@ function buildMarkers() {
     const w = nm.length * 6.5 + 14;
     const lx = left ? x - 13 - 7 - w : x + 13 + 7;
     h +=
-      `<g data-c="${c.name}" data-city-hover="${c.name}" tabindex="0" role="button" style="cursor:pointer">` +
+      `<g data-c="${c.name}" data-city-hover="${c.name}" tabindex="0" role="button" style="cursor:pointer"><g class="mk-pos">` +
       `<circle class="pulse" cx="${x}" cy="${y}" r="12" style="display:none"/>` +
       `<circle class="mk-halo" cx="${x}" cy="${y}" r="15" fill="var(--surface)" filter="url(#sh)"/>` +
       `<circle class="mk-dot" cx="${x}" cy="${y}" r="12" stroke-width="2.5"/>` +
       `<text class="mk-val" x="${x}" y="${y + 3.5}" text-anchor="middle" style="font-size:10.5px;font-weight:700;pointer-events:none"></text>` +
       `<rect class="mk-lbl" x="${lx}" y="${y - 9}" width="${w}" height="18" rx="3" fill="var(--surface)" fill-opacity=".95"/>` +
       `<text class="mk-name" x="${lx + w / 2}" y="${y + 3.5}" text-anchor="middle" style="font-size:10.5px;fill:var(--ink);pointer-events:none">${nm}</text>` +
-      `</g>`;
+      `</g></g>`;
   });
   const mk = $('#mk');
   mk.innerHTML = h;
   mkRefs = new Map();
   mk.querySelectorAll(':scope > g').forEach((g) => {
+    const c = CONFIG.CITIES.find((x) => x.name === g.dataset.c);
+    const [bx, by] = px(c.lon, c.lat);
     mkRefs.set(g.dataset.c, {
       g,
+      pos: g.querySelector('.mk-pos'),
+      bx,
+      by,
       pulse: g.querySelector('.pulse'),
       halo: g.querySelector('.mk-halo'),
       dot: g.querySelector('.mk-dot'),
@@ -190,6 +300,7 @@ function buildMarkers() {
     });
   });
   mkBuilt = true;
+  applyZoom();
 }
 
 export function map() {

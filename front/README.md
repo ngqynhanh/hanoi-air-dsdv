@@ -1,6 +1,6 @@
 # AirLens — Frontend (`front/`)
 
-Zero-dependency ES-module dashboard built over `data/dashboard/*.csv` (four cities, `2023-01-01` to `2026-10-31`, `UTC+7`, modelled data).
+Zero-dependency ES-module dashboard built over `data/dashboard/*.csv` (nine cities, `2023-01-01` to `2026-11-30`, `UTC+7`, modelled data).
 
 ## Run locally
 

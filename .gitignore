@@ -27,3 +27,6 @@ env/
 Thumbs.db
 desktop.ini
 ~$*
+
+# Per-cell download cache of scripts/01_collect_data.py (large, rebuildable)
+data/raw/points/

@@ -59,7 +59,7 @@
     <!-- LANDING: what this project is and which problem it answers -->
     <article id="landing" class="landing" aria-labelledby="landTitle">
       <h1 id="landTitle">When is the air worst in Vietnam&rsquo;s cities, and is it getting better?</h1>
-      <p class="land-lede">AirLens turns almost four years of hourly PM2.5 and weather data for Hanoi, Ho Chi Minh City, Da Nang and Hai Phong into one place where you can see the pattern, then check it yourself.</p>
+      <p class="land-lede">AirLens turns almost four years of hourly PM2.5 and weather data for nine Vietnamese cities, from Hanoi and Ho Chi Minh City to Can Tho and Bac Ninh, into one place where you can see the pattern, then check it yourself.</p>
       <div class="land-cta">
         <button type="button" class="on" id="exploreBtn">Explore the data</button>
         <button type="button" id="landGuide">Take the guided tour</button>
@@ -67,9 +67,9 @@
 
       <table class="spec" aria-label="Project at a glance">
         <tbody>
-          <tr><th scope="row">Question</th><td>Which hours, weekdays and seasons have the highest PM2.5, and how do the four cities compare?</td></tr>
-          <tr><th scope="row">Data</th><td><span id="landData">Hourly modelled PM2.5 and weather variables, four cities.</span> <span class="note banner" id="banner">Loading dataset…</span></td></tr>
-          <tr><th scope="row">Source</th><td>Open-Meteo Air Quality API (CAMS global / ECMWF). Modelled output on a ~40 km grid, not street sensors.</td></tr>
+          <tr><th scope="row">Question</th><td>Which hours, weekdays and seasons have the highest PM2.5, and how do the cities compare?</td></tr>
+          <tr><th scope="row">Data</th><td><span id="landData">Hourly modelled PM2.5 and weather variables, nine cities.</span> <span class="note banner" id="banner">Loading dataset…</span></td></tr>
+          <tr><th scope="row">Source</th><td>Open-Meteo Air Quality API (CAMS global / ECMWF). Modelled output averaged over each whole province (pollutants on a 0.2&deg; grid, weather on 0.4&deg;), not street sensors.</td></tr>
           <tr><th scope="row">Yardstick</th><td>WHO 2021 daily guideline of 15 &micro;g/m&sup3;. The charts also mark 35 and 55 &micro;g/m&sup3;.</td></tr>
         </tbody>
       </table>
@@ -100,7 +100,7 @@
       <h2>How to explore</h2>
       <ol class="views">
         <li><button type="button" class="link" data-go="timing">1. When</button><span>Heatmap of PM2.5 by hour and weekday or month, plus a calendar of every day.</span></li>
-        <li><button type="button" class="link" data-go="trends">2. Trends</button><span>Monthly, daily or yearly lines for up to four cities against the WHO line.</span></li>
+        <li><button type="button" class="link" data-go="trends">2. Trends</button><span>Monthly, daily or yearly lines for the cities you pick against the WHO line.</span></li>
         <li><button type="button" class="link" data-go="cities">3. Cities</button><span>Map and ranking by average PM2.5 or by days above 55 &micro;g/m&sup3;.</span></li>
         <li><button type="button" class="link" data-go="weather">4. Weather</button><span>What moves together with PM2.5: wind, rain, humidity, mixing height.</span></li>
       </ol>
@@ -392,7 +392,7 @@
       <div>
         <h4>Limits to Keep in Mind</h4>
         <ul>
-          <li>Atmospheric model (~40 km CAMS grid), not ground street sensors.</li>
+          <li>Atmospheric model (CAMS), averaged over the whole province, not ground street sensors.</li>
           <li>Correlation measures co-movement, not causation — seasons drive both weather and PM2.5.</li>
           <li>CO₂ starts Oct 2024 and mixing height has an early-2024 gap.</li>
         </ul>
