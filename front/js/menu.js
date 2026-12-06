@@ -263,3 +263,58 @@ export function enhanceSelect(select) {
   refresh();
   return menu;
 }
+
+/* Multi-choice menu for picking which cities to overlay. Rows are built once and stay open
+   while ticking; `sync()` repaints ticks, swatches and the button summary from app state. */
+export function compareMenu(root, { cities, onToggle, onBulk }) {
+  root.classList.add('menu', 'menu-multi');
+  root.innerHTML =
+    '<button type="button" class="menu-btn" aria-haspopup="menu" aria-expanded="false">' +
+    '<span class="menu-dots" aria-hidden="true"></span><span class="menu-label"></span>' +
+    '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '</button><div class="menu-panel" role="menu" aria-multiselectable="true" hidden>' +
+    '<div class="menu-bulk"><button type="button" role="menuitem" data-act="all">Select all</button>' +
+    '<button type="button" role="menuitem" data-act="none">Clear</button></div>' +
+    cities
+      .map(
+        (c) =>
+          `<button type="button" role="menuitemcheckbox" aria-checked="false" data-t="${c.name}"><i class="menu-sw"></i>${c.label}</button>`
+      )
+      .join('') +
+    '</div>';
+  const btn = root.querySelector('.menu-btn');
+  const panel = root.querySelector('.menu-panel');
+  const dots = root.querySelector('.menu-dots');
+  const label = root.querySelector('.menu-label');
+  const menu = initMenu(root, { beforeOpen: () => (panel.style.minWidth = `${btn.offsetWidth}px`) });
+
+  panel.addEventListener('click', (e) => {
+    const item = e.target.closest('[role^=menuitem]');
+    if (!item) return;
+    if (item.dataset.act) onBulk(item.dataset.act);
+    else if (item.getAttribute('aria-disabled') !== 'true') onToggle(item.dataset.t);
+  });
+
+  function sync({ primary, selected, colorFor }) {
+    let shown = 0;
+    let html = '';
+    panel.querySelectorAll('[data-t]').forEach((el) => {
+      const n = el.dataset.t;
+      const isPrimary = n === primary;
+      const on = isPrimary || selected.has(n);
+      const c = colorFor(n);
+      el.setAttribute('aria-checked', String(on));
+      el.setAttribute('aria-disabled', String(isPrimary));
+      el.title = isPrimary ? 'Selected city (always shown)' : 'Show or hide this line';
+      el.style.setProperty('--sw', c || 'transparent');
+      if (on) {
+        shown += 1;
+        html += `<i style="background:${c}"></i>`;
+      }
+    });
+    dots.innerHTML = html;
+    const others = shown - 1;
+    label.textContent = others <= 0 ? 'Only this city' : `+${others} ${others === 1 ? 'city' : 'cities'}`;
+  }
+  return { menu, sync };
+}

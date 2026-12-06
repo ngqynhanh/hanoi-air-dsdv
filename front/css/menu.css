@@ -149,6 +149,65 @@ select.is-enhanced {
   color: var(--ink-2);
 }
 
+/* City overlay picker: colour swatch per row, dots + count on the button */
+.menu-dots {
+  display: inline-flex;
+  flex: none;
+}
+
+.menu-dots i {
+  width: 9px;
+  height: 9px;
+  margin-right: -2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--surface);
+}
+
+.menu-dots + .menu-label {
+  margin-left: 4px;
+}
+
+.menu-multi .menu-panel {
+  max-height: min(420px, 60vh);
+}
+
+.menu-multi .menu-panel [data-t] {
+  padding-block: 7px;
+}
+
+.menu-bulk {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.menu-panel .menu-bulk [role^='menuitem'] {
+  justify-content: center;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.menu-sw {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sw, var(--muted));
+  background: transparent;
+}
+
+.menu-panel [aria-checked='true'] .menu-sw {
+  background: var(--sw);
+}
+
+.menu-panel [aria-disabled='true'] {
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .menu-btn svg,
   .menu-pill {

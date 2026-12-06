@@ -162,33 +162,3 @@ button:disabled {
   opacity: 0.52;
   cursor: default;
 }
-
-/* Overlay chips: a swatch of the line colour instead of a solid accent fill */
-#chips button::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: transparent;
-  border: 1.5px solid var(--chip-c, var(--muted));
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-
-#chips button.on {
-  background: var(--surface);
-  color: var(--ink);
-  border-color: var(--chip-c, var(--ink));
-  font-weight: 600;
-}
-
-#chips button.on::before {
-  background: var(--chip-c, var(--ink));
-}
-
-#chips button:disabled {
-  opacity: 1;
-  background: var(--surface-alt);
-  color: var(--ink);
-  border-color: var(--ink);
-  font-weight: 700;
-}

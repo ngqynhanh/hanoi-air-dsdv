@@ -25,7 +25,7 @@ export function seasonOfMonth(m0) {
 }
 
 // Overlay lines avoid red/orange (pollution colours) and the primary blue.
-export const CMP_PAL = ['#0d8f83', '#b7508a', '#8a6f3b'];
+export const CMP_PAL = ['#0d8f83', '#b7508a', '#8a6f3b', '#7a5cc4', '#4f9d2f', '#2f8fc9', '#5d6b78', '#c7a000'];
 
 const PM_STOPS = [
   [10, [79, 143, 122]],

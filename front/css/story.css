@@ -119,6 +119,7 @@
 .cityhead h4 {
   font-family: var(--font-serif);
   font-size: 18px;
+  white-space: nowrap;
 }
 
 .cityhead .mut {
@@ -127,7 +128,7 @@
 }
 
 .spark {
-  width: 130px;
+  width: 110px;
   height: 32px;
   flex-shrink: 0;
 }

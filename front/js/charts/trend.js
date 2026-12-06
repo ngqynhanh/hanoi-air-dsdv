@@ -142,9 +142,13 @@ function trendMarkup(m, ser, mx, grow, opts = {}) {
     }
   });
   labs.sort((a, b) => a.y - b.y);
+  // Push labels apart downwards, then back up where the bottom edge squeezed them.
   labs.forEach((l, i) => {
     if (i > 0 && l.y < labs[i - 1].y + 13) l.y = labs[i - 1].y + 13;
     l.y = Math.min(TH - TB - 2, Math.max(14, l.y));
+  });
+  for (let k = labs.length - 2; k >= 0; k--) if (labs[k].y > labs[k + 1].y - 13) labs[k].y = labs[k + 1].y - 13;
+  labs.forEach((l) => {
     dt += `<text class="trend-label" data-c="${l.c}" data-city-hover="${l.c}" x="${l.x}" y="${l.y}" style="cursor:pointer;fill:${l.color};font-weight:${l.b ? 700 : 500};font-size:10.5px">${l.t}</text>`;
   });
 
@@ -284,7 +288,18 @@ export function trend() {
   const oldData = svg.querySelector('.tr-data');
 
   // Same number of points: the lines slide. Otherwise: crossfade.
-  const sameCount = !!old && old.n === m.G.length && !reduced();
+  // Different lengths (12 months -> 11) are resampled onto the new x positions, so every
+  // period change slides instead of crossfading.
+  const sameCount = !!old && old.n >= 2 && m.G.length >= 2 && !reduced();
+  const resample = (vals, n) => {
+    if (vals.length === n) return vals;
+    return Array.from({ length: n }, (_, i) => {
+      const u = (i / (n - 1)) * (vals.length - 1);
+      const a = vals[Math.floor(u)];
+      const b = vals[Math.ceil(u)];
+      return Number.isFinite(a) && Number.isFinite(b) ? lerp(a, b, u - Math.floor(u)) : Number.isFinite(a) ? a : b;
+    });
+  };
   const overlays = m.names.slice(1);
   const oldOverlays = old ? old.names.slice(1) : [];
   // Slot mapping: primary slot always follows the primary city (slides Hanoi -> Da Nang);
@@ -303,7 +318,7 @@ export function trend() {
         .filter((n) => !overlays.includes(n))
         .map((n) => {
           const k = old.names.indexOf(n);
-          return { vals: old.ser[k].map((p) => p.v), color: lineColor(k) };
+          return { vals: resample(old.ser[k].map((p) => p.v), m.G.length), color: lineColor(k) };
         })
     : [];
 
@@ -311,8 +326,9 @@ export function trend() {
     const ser = m.ser.map((s, j) => {
       const k = src(j);
       if (k < 0 || !old) return s;
+      const prev = resample(old.ser[k].map((q) => q.v), s.length);
       return s.map((p, i) => {
-        const a = old.ser[k][i] ? old.ser[k][i].v : NaN;
+        const a = prev[i];
         return { v: Number.isFinite(a) && Number.isFinite(p.v) ? lerp(a, p.v, t) : p.v, o: p.o };
       });
     });
